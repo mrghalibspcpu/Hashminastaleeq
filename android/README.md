@@ -4,7 +4,11 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
-**Version 1.3** — “Add to phone fonts (no root)” + **“Send to zFont”** (installer app ko file handover), aur saaf hidayat ke kaun sa rasta aap ke phone par chalega.
+**Version 1.4** — **“Direct apply — no zFont”**: Infinix / Tecno / itel par app
+khud font phone ke apne font folder mein likh deti hai (SAF se), phir **My fonts**
+usay laga deta hai. Na root, na zFont — aur asli file ka backup bhi rehta hai.
+Iske ilawa “Add to phone fonts (no root)” + **“Send to zFont”** handover bhi
+mojood hain.
 
 **Download (sideload):**
 https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk
@@ -19,7 +23,8 @@ mein aa jati hai (workflow: `.github/workflows/android.yml`).
 |---|---|
 | Home | apna Urdu text Hashmi Nastaleeq mein likhein/dekhein, size slider, 3 sample buttons |
 | Home → Export | `.ttf` ko **Downloads** mein save, ya `Share` se kisi bhi app (Canva, Word, WhatsApp) ko bhejna |
-| Home → **Add to phone fonts (no root)** | font ko Downloads mein save karta hai, 4 taps ke steps dikhata hai, aur seedha phone ke font screen par le jata hai |
+| Home → **Direct apply — no zFont** | Infinix/Tecno/itel: phone ka font folder chun kar us mein font likh deti hai (asli file ka backup, “Restore” se wapas) — phir My fonts apply karta hai |
+| Home → **Add to phone fonts (no root)** | font ko Downloads mein save karta hai, steps dikhata hai, aur seedha phone ke font screen par le jata hai |
 | Home → Set up system font | root check, `Magisk module` banana (rooted), aur baghair root per-brand hidayat |
 
 ## System font: sach kya hai
@@ -35,6 +40,11 @@ Isi liye:
 - **Bina root, installer app (zFont waghera):** “Send to zFont” se file installer
   ko chali jati hai; wahan *My Fonts → Import* se apply — wohi tareeqa jo pehle
   kisi font ke sath chala tha.
+- **Bina root, Infinix / Tecno / itel (Hi Theme / MagicFonts):** phone apne
+  download kiye fonts `Android/data/com.transsion.magicfont/files/MagicFonts/download/fonts/en`
+  mein rakhta hai. “Direct apply” us folder ko SAF se khol kar aap ke download
+  kiye font ki jagah Hashmi Nastaleeq likh deti hai, phir **My fonts → Apply**.
+  Yeh wohi trick hai jo zFont Infinix par lagata hai — magar seedha iss app se.
 - **Bina root, magar phone ka apna font picker maujood ho** (Infinix / Tecno /
   itel “My Fonts”, Xiaomi Themes → Fonts, Realme / Oppo / Vivo Display → Font):
   app font ko Downloads mein save karke seedha us screen par le jati hai — wahan
@@ -61,8 +71,9 @@ Android Studio mein folder khol kar Run bhi kar sakte hain.
 ```
 android/
 ├── app/src/main/java/com/hashmi/nastaleeq/
-│   ├── MainActivity.kt      preview, export, share
-│   └── InstallActivity.kt   root check, Magisk module, instructions
+│   ├── MainActivity.kt         preview, export, share
+│   ├── DirectInstallActivity.kt Infinix/Tecno: font folder (SAF) mein likhna, backup, restore
+│   └── InstallActivity.kt      root check, Magisk module, instructions
 ├── app/src/main/assets/fonts/HashmiNastaleeq-Regular.ttf
 ├── app/src/main/res/        layouts, strings, theme, icon
 └── app/build.gradle.kts
