@@ -39,7 +39,7 @@ CACHE = os.path.join(ROOT, "analysis", "reauthor_cache.pkl")
 
 FAMILY = "Hashmi Nastaleeq"
 STYLE = "Regular"
-VERSION = "Version 1.000"
+VERSION = "Version 1.001"
 VENDOR_URL = "https://github.com/mrghalibspcpu/Hashminastaleeq"
 COPYRIGHT = ("Copyright (c) 2026 The Hashmi Nastaleeq Project Authors\n"
              "https://github.com/mrghalibspcpu/Hashminastaleeq")

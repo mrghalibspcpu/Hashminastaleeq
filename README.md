@@ -2,9 +2,17 @@
 
 **اردو کے لیے ایک نستعلیق فونٹ — مکمل OpenType shaping کے ساتھ۔**
 
-A complete Nastaleeq typeface for Urdu: **19,658 glyphs**, full contextual
-shaping (`init` / `medi` / `fina` / `curs` / `rlig` / `calt` / `mark` / `mkmk`),
-and a React tester app to preview and compare it.
+**Download:** [TTF](fonts/HashmiNastaleeq-Regular.ttf) ·
+[WOFF2](fonts/HashmiNastaleeq-Regular.woff2) ·
+[latest release](https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest) ·
+[web page](https://mrghalibspcpu.github.io/Hashminastaleeq/)
+
+Hashmi Nastaleeq is a **free, open-source Urdu Nastaleeq font** (SIL Open Font
+License 1.1) — a complete Nastaleeq typeface with **19,658 glyphs**, full
+contextual shaping (`init` / `medi` / `fina` / `curs` / `rlig` / `calt` /
+`mark` / `mkmk`), a measured **99.3% letter match** with Jameel Noori
+Nastaleeq, and a React tester app to preview and compare it. Free for personal
+and commercial use: install it, embed it in websites and apps, print with it.
 
 | | |
 |---|---|
@@ -14,7 +22,7 @@ and a React tester app to preview and compare it.
 | **Mapped characters** | 352 |
 | **Units per em** | 2048 |
 | **Family / Style** | Hashmi Nastaleeq / Regular |
-| **Version** | 1.000 |
+| **Version** | 1.001 |
 | **Licence** | **SIL Open Font License 1.1** (free for any use, commercial bhi) — `OFL.txt` |
 | **Code licence** | MIT (`LICENSE`) |
 
