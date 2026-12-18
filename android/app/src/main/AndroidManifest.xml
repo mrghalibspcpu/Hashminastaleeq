@@ -19,6 +19,11 @@
         </activity>
 
         <activity
+            android:name=".DirectInstallActivity"
+            android:exported="false"
+            android:label="@string/direct_title" />
+
+        <activity
             android:name=".InstallActivity"
             android:exported="false"
             android:label="@string/install_title" />

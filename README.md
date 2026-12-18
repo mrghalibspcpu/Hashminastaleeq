@@ -400,20 +400,26 @@ source: [`android/`](android/) · CI: [`.github/workflows/android.yml`](.github/
 
 App kya karti hai:
 
+- **“Direct apply — no zFont”** (Infinix / Tecno / itel) — phone ka apna font
+  screen jo fonts download karta hai, unhein
+  `Android/data/com.transsion.magicfont/files/MagicFonts/download/fonts/en` mein
+  rakhta hai. App us folder ko Android ke apne folder picker se khol kar aap ke
+  download kiye font ki jagah **Hashmi Nastaleeq** likh deti hai (asli file ka
+  backup app ke andar), phir **My fonts → Apply** — **na root, na zFont**,
 - **“Add to phone fonts (no root)”** — font ko Downloads mein save karke
-  seedha phone ke font screen par le jati hai (Infinix/Tecno/itel *My Fonts*,
-  Xiaomi *Themes → Fonts*, Realme/Oppo/Vivo *Display → Font*); wahan “+” tile se
-  file chun kar apply — wohi tareeqa jo zFont karta hai,
+  seedha phone ke font screen par le jati hai (Xiaomi *Themes → Fonts*,
+  Realme/Oppo/Vivo *Display → Font*, aur woh phones jahan “+” file browser
+  kholta hai); wahan “+” tile se file chun kar apply,
 - apna Urdu text **Hashmi Nastaleeq** mein preview (size slider + samples),
 - `.ttf` ko **Downloads** mein save karna aur doosri apps ke sath share karna,
 - **rooted phone**: ek tap par **Magisk module** banati hai jo Android ka system
   Urdu (Nastaliq) font replace kar deta hai — reboot ke baad poore phone par.
 
 **Imaandaar baat:** Android system fonts read-only partition mein hote hain, is
-liye **baghair root koi app system font nahi badal sakti** (Samsung/Xiaomi waghera
-apni font store se hi allow karte hain). Baghair root app preview + export +
-brand ke hisaab se hidayat deti hai; root ke sath system-wide replacement asli
-mein kaam karta hai.
+liye **koi aam app unhein khud replace nahi kar sakti**. Bina root jo kaam karta
+hai woh sirf do cheezein hain: phone ka apna font engine (uska folder ya store) —
+jise yeh app seedha istemal karti hai — ya koi installer app (zFont). Root ke
+sath Magisk module asli system-wide replacement karta hai.
 
 APK GitHub Actions se banti hai (JDK 17 + Android SDK), is liye har change par
 nayi build automatically release `android-latest` mein aa jati hai.
