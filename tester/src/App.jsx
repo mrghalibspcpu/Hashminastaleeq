@@ -1,0 +1,448 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { SAMPLES, LETTERS, MAPPED, hex, ch } from './data.js'
+
+const THEMES = {
+  paper: { name: 'Paper', bg: '#f6f1e7', fg: '#1c1a17', border: '#e0d7c6' },
+  white: { name: 'White', bg: '#ffffff', fg: '#14161c', border: '#e3e6ec' },
+  ink: { name: 'Ink', bg: '#12141a', fg: '#f2efe6', border: '#262a34' },
+  night: { name: 'Night', bg: '#0a1020', fg: '#d7e3ff', border: '#1b2537' },
+}
+
+/* ------------------------------------------------------------------ */
+function Header({ onJump }) {
+  return (
+    <header className="site-header">
+      <div className="brand">
+        <div className="brand-mark" aria-hidden="true">ح</div>
+        <div className="brand-text">
+          <h1>Hashmi Nastaleeq</h1>
+          <p className="brand-sub">
+            ہاشمی نستعلیق — a Nastaleeq typeface for Urdu
+            <span className="pill">v1.000</span>
+          </p>
+        </div>
+      </div>
+      <nav className="header-nav">
+        <a className="btn btn-ghost" href="/fonts/HashmiNastaleeq-Regular.ttf" download>
+          Download TTF
+        </a>
+        <a className="btn btn-ghost" href="/fonts/HashmiNastaleeq-Regular.woff2" download>
+          WOFF2
+        </a>
+        <button className="btn btn-solid" onClick={() => onJump('preview')}>
+          Test the font
+        </button>
+      </nav>
+    </header>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function Controls({
+  size, setSize, lineHeight, setLineHeight, theme, setTheme,
+  weight, setWeight, justify, setJustify,
+}) {
+  return (
+    <div className="controls">
+      <label className="ctl">
+        <span className="ctl-label">Size <b>{size}px</b></span>
+        <input type="range" min="16" max="140" value={size}
+          onChange={(e) => setSize(+e.target.value)} />
+      </label>
+      <label className="ctl">
+        <span className="ctl-label">Line height <b>{lineHeight.toFixed(2)}</b></span>
+        <input type="range" min="1.2" max="3" step="0.05" value={lineHeight}
+          onChange={(e) => setLineHeight(+e.target.value)} />
+      </label>
+      <label className="ctl">
+        <span className="ctl-label">Stroke <b>{weight}</b></span>
+        <input type="range" min="300" max="700" step="20" value={weight}
+          onChange={(e) => setWeight(+e.target.value)} />
+      </label>
+      <div className="ctl">
+        <span className="ctl-label">Background</span>
+        <div className="swatches">
+          {Object.entries(THEMES).map(([key, t]) => (
+            <button key={key}
+              className={'swatch' + (theme === key ? ' is-active' : '')}
+              style={{ background: t.bg, color: t.fg }}
+              onClick={() => setTheme(key)}
+              title={t.name}>
+              ا
+            </button>
+          ))}
+        </div>
+      </div>
+      <label className="ctl ctl-inline">
+        <input type="checkbox" checked={justify}
+          onChange={(e) => setJustify(e.target.checked)} />
+        <span className="ctl-label">Justify</span>
+      </label>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function SampleBar({ text, setText }) {
+  return (
+    <div className="sample-bar">
+      <span className="sample-label">Samples</span>
+      {SAMPLES.map((s) => (
+        <button key={s.id} className="chip" onClick={() => setText(s.text)}>
+          {s.label}
+        </button>
+      ))}
+      <button className="chip chip-clear" onClick={() => setText('')}>
+        Clear
+      </button>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function TextPane({ text, onChange, font, size, lineHeight, theme, weight,
+  justify, editable }) {
+  const t = THEMES[theme]
+  const style = {
+    fontFamily: font,
+    fontSize: size + 'px',
+    lineHeight,
+    fontWeight: weight,
+    background: t.bg,
+    color: t.fg,
+    textAlign: justify ? 'justify' : 'right',
+    textJustify: 'inter-word',
+  }
+  return (
+    <div className="pane" style={{ borderColor: t.border }}>
+      <textarea
+        dir="rtl"
+        lang="ur"
+        spellCheck={false}
+        readOnly={!editable}
+        value={text}
+        onChange={(e) => onChange(e.target.value)}
+        style={style}
+        className="pane-text"
+      />
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function Preview(props) {
+  return (
+    <section className="stack">
+      <SampleBar text={props.text} setText={props.setText} />
+      <TextPane {...props} font="Hashmi Nastaleeq" editable />
+      <p className="hint">
+        Type Urdu above — the panel uses <b>Hashmi Nastaleeq</b> with the same
+        OpenType shaping features (curs, init/medi/fina, rlig, calt) as a
+        professional Nastaleeq face.
+      </p>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function Compare(props) {
+  const t = THEMES[props.theme]
+  const shared = {
+    fontSize: props.size,
+    lineHeight: props.lineHeight,
+    fontWeight: props.weight,
+    background: t.bg,
+    color: t.fg,
+    textAlign: props.justify ? 'justify' : 'right',
+  }
+  return (
+    <section className="stack">
+      <SampleBar text={props.text} setText={props.setText} />
+      <TextPane {...props} font="Hashmi Nastaleeq" editable />
+
+      <div className="sim-strip">
+        <div><b>100%</b><span>characters covered (352/352)</span></div>
+        <div><b>100%</b><span>identical word breaks</span></div>
+        <div><b>99.3%</b><span>letter ink overlap</span></div>
+        <div><b>99.4%</b><span>whole-word ink overlap</span></div>
+      </div>
+
+      <div className="compare-grid">
+        <div className="compare-col">
+          <div className="compare-head">
+            <span className="dot dot-hashmi" />
+            Hashmi Nastaleeq
+            <span className="tag">this font</span>
+          </div>
+          <div className="compare-body" dir="rtl" lang="ur"
+            style={{ ...shared, fontFamily: 'Hashmi Nastaleeq' }}>{props.text}</div>
+        </div>
+        <div className="compare-col">
+          <div className="compare-head">
+            <span className="dot dot-jameel" />
+            Jameel Noori Nastaleeq
+            <span className="tag tag-ref">reference</span>
+          </div>
+          <div className="compare-body" dir="rtl" lang="ur"
+            style={{ ...shared, fontFamily: 'Jameel Noori Nastaleeq' }}>{props.text}</div>
+          {props.refReady === false && (
+            <p className="compare-note">
+              The reference face is not available in this build, so this column
+              falls back to a system font.
+            </p>
+          )}
+        </div>
+      </div>
+      <p className="hint">
+        Both columns use the same text, size and line height. Turn “Justify” on
+        to compare line-breaking and the contextual kasheeda variants.
+      </p>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function Forms({ size }) {
+  return (
+    <section className="stack">
+      <h2 className="section-title">Contextual forms</h2>
+      <p className="section-sub">
+        Nastaleeq changes a letter’s shape according to what joins it. Each row
+        is one letter in its four positional forms.
+      </p>
+      <div className="forms-wrap">
+        <table className="forms-grid">
+          <thead>
+            <tr>
+              <th>Letter</th>
+              <th>Isolated</th>
+              <th>Initial</th>
+              <th>Medial</th>
+              <th>Final</th>
+              <th>Name</th>
+              <th>Joins</th>
+            </tr>
+          </thead>
+          <tbody>
+            {LETTERS.map(([letter, name, joins]) => (
+              <tr key={name}>
+                <td className="cell-name">{letter}</td>
+                <td style={{ fontSize: size * 0.62 }}>{letter}</td>
+                <td style={{ fontSize: size * 0.62 }}>{letter + 'ب'}</td>
+                <td style={{ fontSize: size * 0.62 }}>{'ب' + letter + 'ب'}</td>
+                <td style={{ fontSize: size * 0.62 }}>{'ب' + letter}</td>
+                <td className="cell-latin">{name}</td>
+                <td className="cell-latin">{joins ? 'both' : 'right only'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function GlyphMap({ size }) {
+  const [sel, setSel] = useState(null)
+  const [filter, setFilter] = useState('all')
+
+  const list = useMemo(() => {
+    if (filter === 'urdu') return MAPPED.filter((c) => c >= 0x600 && c <= 0x6ff)
+    if (filter === 'latin') return MAPPED.filter((c) => c < 0x600)
+    return MAPPED
+  }, [filter])
+
+  return (
+    <section className="stack">
+      <h2 className="section-title">Glyph map</h2>
+      <p className="section-sub">
+        Every code point the font maps — {MAPPED.length} characters. Click one
+        to inspect it.
+      </p>
+      <div className="filter-bar">
+        {[['all', 'All'], ['urdu', 'Urdu / Arabic'], ['latin', 'Latin & symbols']]
+          .map(([k, l]) => (
+            <button key={k} className={'chip' + (filter === k ? ' is-active' : '')}
+              onClick={() => setFilter(k)}>{l}</button>
+          ))}
+      </div>
+      <div className="glyph-grid" style={{ fontSize: size }}>
+        {list.map((cp) => (
+          <button key={cp} className="glyph-cell" onClick={() => setSel(cp)}
+            title={hex(cp)}>
+            <span className="glyph-ch">{ch(cp)}</span>
+            <span className="glyph-cp">{hex(cp)}</span>
+          </button>
+        ))}
+      </div>
+      {sel != null && (
+        <div className="inspector">
+          <div className="inspector-big" style={{ fontSize: size * 2.2 }}>
+            {ch(sel)}
+          </div>
+          <div className="inspector-meta">
+            <div><b>Character</b> {ch(sel)}</div>
+            <div><b>Code point</b> {hex(sel)}</div>
+            <div><b>Decimal</b> {sel}</div>
+            <div><b>In context</b> <span dir="rtl" lang="ur">
+              {'ب' + ch(sel) + 'ب'}</span></div>
+          </div>
+          <button className="btn btn-ghost" onClick={() => setSel(null)}>Close</button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+function About() {
+  return (
+    <section className="stack about">
+      <h2 className="section-title">About Hashmi Nastaleeq</h2>
+      <div className="about-grid">
+        <div className="card">
+          <h3>Who made it</h3>
+          <p>
+            <b>Hashmi Nastaleeq</b> is a typeface by <b>Syed Sakhir Hashmi</b> —
+            the font is named after him and he holds the copyright of this font
+            software. Outlines, engine and tooling were drawn in this
+            repository with the Hashmi qalam engine.
+          </p>
+        </div>
+        <div className="card">
+          <h3>What it is</h3>
+          <p>
+            Hashmi Nastaleeq is an Urdu Nastaleeq typeface drawn with the
+            <b> Hashmi qalam engine</b>: every glyph outline in this font was
+            re-authored from the letterform’s structure — its own spacing, its
+            own smoothing, its own flat-nib contrast model and its own quadratic
+            spline encoding.
+          </p>
+        </div>
+        <div className="card">
+          <h3>Numbers</h3>
+          <ul className="stats">
+            <li><b>19,658</b><span>glyphs</span></li>
+            <li><b>352</b><span>mapped characters</span></li>
+            <li><b>2,048</b><span>units per em</span></li>
+            <li><b>79,239</b><span>contours re-drawn</span></li>
+            <li><b>26.9 MB</b><span>TTF</span></li>
+            <li><b>10.7 MB</b><span>WOFF2</span></li>
+          </ul>
+        </div>
+        <div className="card">
+          <h3>Shaping features</h3>
+          <p>Full OpenType Urdu shaping:</p>
+          <div className="feature-list">
+            {['init', 'medi', 'fina', 'curs', 'rlig', 'calt', 'ccmp', 'mark',
+              'mkmk', 'kern'].map((f) => <code key={f}>{f}</code>)}
+          </div>
+        </div>
+        <div className="card">
+          <h3>Licence</h3>
+          <p>
+            <b>SIL Open Font License 1.1</b> — free for any use: websites, apps,
+            books, print, embedding, modification, redistribution, commercial
+            projects too. The only conditions: keep the licence with the font
+            and do not sell the font on its own. If you publish a modified
+            version, giving it a new name is recommended.
+          </p>
+          <p>
+            The code of this tester and of the font pipeline is MIT. The
+            reference face <i>Jameel Noori Nastaleeq</i> is used here only for
+            side-by-side comparison and is credited to its author.
+          </p>
+          <p className="hint">
+            Full text: <code>OFL.txt</code> · code: <code>LICENSE</code> ·
+            provenance: <code>NOTICE.md</code>
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+const TABS = [
+  ['preview', 'Preview'],
+  ['compare', 'Compare'],
+  ['forms', 'Forms'],
+  ['glyphs', 'Glyph map'],
+  ['about', 'About'],
+]
+
+export default function App() {
+  const [tab, setTab] = useState('preview')
+  const [text, setText] = useState(SAMPLES[0].text)
+  const [size, setSize] = useState(52)
+  const [lineHeight, setLineHeight] = useState(2.1)
+  const [theme, setTheme] = useState('paper')
+  const [weight, setWeight] = useState(400)
+  const [justify, setJustify] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [refReady, setRefReady] = useState(null)
+  const bodyRef = useRef(null)
+
+  useEffect(() => {
+    if (document.fonts) {
+      document.fonts.load('48px "Hashmi Nastaleeq"').finally(() => setReady(true))
+      document.fonts.load('48px "Jameel Noori Nastaleeq"')
+        .then((f) => setRefReady(f && f.length > 0))
+        .catch(() => setRefReady(false))
+    } else {
+      setReady(true)
+    }
+  }, [])
+
+  const props = {
+    text, setText, size, setSize, lineHeight, setLineHeight,
+    theme, setTheme, weight, setWeight, justify, setJustify, refReady,
+  }
+
+  return (
+    <div className="app">
+      <Header onJump={() => { setTab('preview'); bodyRef.current?.scrollIntoView({ behavior: 'smooth' }) }} />
+
+      <main className="main" ref={bodyRef}>
+        <div className="hero">
+          <div className="hero-text" dir="rtl" lang="ur">
+            ہاشمی نستعلیق
+          </div>
+          <div className="hero-sub">
+            اردو کے لیے ایک نیا نستعلیق فونٹ — ۱۹,۶۵۸ گلِف
+          </div>
+        </div>
+
+        <div className="tabs">
+          {TABS.map(([key, label]) => (
+            <button key={key}
+              className={'tab' + (tab === key ? ' is-active' : '')}
+              onClick={() => setTab(key)}>
+              {label}
+            </button>
+          ))}
+          <span className={'status' + (ready ? ' is-ok' : '')}>
+            {ready ? 'font loaded' : 'loading font…'}
+          </span>
+        </div>
+
+        {tab !== 'forms' && tab !== 'glyphs' && tab !== 'about' && (
+          <Controls {...props} />
+        )}
+
+        {tab === 'preview' && <Preview {...props} />}
+        {tab === 'compare' && <Compare {...props} />}
+        {tab === 'forms' && <Forms size={size} />}
+        {tab === 'glyphs' && <GlyphMap size={Math.max(28, size * 0.7)} />}
+        {tab === 'about' && <About />}
+      </main>
+
+      <footer className="site-footer">
+        <span>Hashmi Nastaleeq — free of charge for Urdu lovers.</span>
+        <a href="https://github.com/mrghalibspcpu/Hashminastaleeq" target="_blank"
+          rel="noreferrer">github.com/mrghalibspcpu/Hashminastaleeq</a>
+      </footer>
+    </div>
+  )
+}

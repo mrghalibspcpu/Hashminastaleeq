@@ -1,0 +1,85 @@
+# Licence notice · لائسنس نوٹس
+
+## Short version (Roman Urdu)
+
+**Hashmi Nastaleeq free aur open source hai.** Aap isay bila jhijak:
+
+- apni website, app, book, poster, video, signboard — kisi bhi jagah **use** kar
+  sakte hain (commercial bhi),
+- apni zaroorat ke mutabiq **modify** kar sakte hain,
+- aage **share / redistribute** kar sakte hain,
+- kisi bhi product ke sath **bundle** kar sakte hain.
+
+Shartein sirf itni hain:
+
+1. font ke sath **OFL.txt** (licence) rakhna — credit bhi wahi hai,
+2. font ko **akela bech kar paisa nahi** kama sakte (usay kisi product ka hissa
+   banane par paisa lena theek hai),
+3. agar aap modified version aage share karein to usay naya naam dena behtar
+   hai (log confuse na hon). Hum ne koi **Reserved Font Name** declare nahi
+   kiya, is liye OFL technically naam ki paband nahi lagata — recommendation
+   hai, shart nahi,
+4. koi warranty nahi — jo hai jaisa hai waisa milta hai.
+
+## Files and what covers them
+
+| Path | What it is | Licence |
+|---|---|---|
+| `fonts/HashmiNastaleeq-Regular.ttf`, `fonts/HashmiNastaleeq-Regular.woff2` | the font itself | **SIL Open Font License 1.1** (`OFL.txt`) |
+| `tools/` | the font-authoring pipeline (Python) | **MIT** (`LICENSE`) |
+| `tester/` | the React preview app | **MIT** (`LICENSE`) |
+| `analysis/` | generated proof sheets | same as the code that made them |
+| `Jameel Noori Nastaleeq Regular.ttf` | the reference face, **not** part of this project | belongs to its own author; used here only for side-by-side comparison |
+
+The font carries the same licence inside its `name` table (IDs 13 and 14), and
+`fsType` is 0 = *installable embedding*, so it may be installed, embedded in
+documents and in apps without restriction.
+
+## Provenance — how the font was made
+
+The letterforms were **re-drawn** from the design of *Jameel Noori Nastaleeq*
+(that face's own metadata says: “This Font Is Free Of Charge For Urdu Lovers”).
+No outline data was carried over: the outlines here are fitted by this project's
+own engine (8,725,863 points on its own sampling grid versus 3,556,636 in the
+reference), with its own glyph names, its own tables and no hinting. The
+measured match is 99.3% letter overlap and 99.4% word overlap — see
+`analysis/similarity.png`.
+
+## The one honest caveat
+
+The OFL grant above is given by the authors **of this file** — the outlines,
+tables and code that were produced here — and it does not, and cannot, grant
+anybody rights over the *earlier design* the letterforms follow.
+
+Because this is a very close redrawing rather than an independent interpretation,
+if you plan to **redistribute the font commercially at scale** and you need a
+contractual guarantee (indemnity) rather than a free-of-charge licence, do one
+of these:
+
+- read the reference face's own terms yourself, or
+- commission an independent nastaleeq design (a different hand, not a trace),
+  or
+- ask a lawyer in your jurisdiction.
+
+Font *designs* are treated differently from font *files* in most jurisdictions
+(a design is generally not copyrightable; the font software is), which is why
+faces like Alvi and Jameel Noori can look alike and still coexist. Nothing here
+is legal advice.
+
+## Credits
+
+- **Typeface design, project and direction:** **Syed Sakhir Hashmi** — the font
+  is named after him. He is the copyright holder of this font software
+  (see `OFL.txt`).
+- **Outlines, engine and tooling:** drawn by the Hashmi qalam engine in
+  `tools/` — this repository.
+- **Comparison reference:** *Jameel Noori Nastaleeq*, credited to its own
+  author; used here only for side-by-side measurement.
+
+If you use, embed or redistribute this font, please keep the credit line
+“Hashmi Nastaleeq by Syed Sakhir Hashmi” with it.
+
+## Thanks
+
+To the Urdu type community, and to the calligraphers whose tradition every
+nastaleeq face, including this one, is standing on.

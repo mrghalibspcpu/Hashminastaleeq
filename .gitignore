@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+build/
+*.local
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# build intermediates
+analysis/reauthor_cache.pkl
+analysis/layout.ttx
+analysis/_a.png
+analysis/_b.png
+analysis/_*.png
+analysis/*.ttx
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
