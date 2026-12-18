@@ -2,6 +2,8 @@
 
 **اردو کے لیے ایک نستعلیق فونٹ — مکمل OpenType shaping کے ساتھ۔**
 
+**Website:** [mrghalibspcpu.github.io/Hashminastaleeq](https://mrghalibspcpu.github.io/Hashminastaleeq/)
+
 **Download:** [TTF](fonts/HashmiNastaleeq-Regular.ttf) ·
 [WOFF2](fonts/HashmiNastaleeq-Regular.woff2) ·
 [latest release](https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest) ·
