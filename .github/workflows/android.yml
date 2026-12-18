@@ -45,7 +45,7 @@ jobs:
           path: out/HashmiNastaleeq.apk
 
       - name: Publish to the android-latest release
-        if: github.event_name == 'workflow_dispatch' && inputs.attach_to_release
+        if: github.event_name == 'workflow_dispatch' && inputs.attach_to_release || github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

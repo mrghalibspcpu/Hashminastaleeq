@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
 import java.io.FileOutputStream
 
@@ -56,6 +57,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, InstallActivity::class.java))
         }
 
+        findViewById<MaterialButton>(R.id.btnPhoneFont).setOnClickListener {
+            addToPhoneFonts()
+        }
+
         findViewById<MaterialButton>(R.id.btnExport).setOnClickListener {
             exportToDownloads()
         }
@@ -65,8 +70,30 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * The no-root path that actually works on phones with their own font picker
+     * (Infinix/Tecno/itel, Xiaomi, Realme, Oppo, Vivo, Samsung…): put the .ttf
+     * where the picker can see it, then jump straight to that screen.
+     */
+    private fun addToPhoneFonts() {
+        val saved = exportToDownloads()
+        val message = if (saved) getString(R.string.sheet_body_saved)
+                      else getString(R.string.sheet_body_failed)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.sheet_title)
+            .setMessage(message)
+            .setPositiveButton(R.string.btn_open_fonts) { _, _ ->
+                if (!FontPickerHelper.open(this)) toast(getString(R.string.no_font_screen))
+            }
+            .setNeutralButton(R.string.btn_open_downloads) { _, _ ->
+                FontPickerHelper.openDownloads(this)
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
+    }
+
     /** Copy the bundled font into the user's Downloads folder. */
-    private fun exportToDownloads() {
+    private fun exportToDownloads(): Boolean {
         try {
             val name = "HashmiNastaleeq-Regular.ttf"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -85,15 +112,17 @@ class MainActivity : AppCompatActivity() {
                     values.put(MediaStore.Downloads.IS_PENDING, 0)
                     resolver.update(uri, values, null, null)
                     toast(getString(R.string.exported))
-                    return
+                    return true
                 }
             }
             val dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: filesDir
             val file = File(dir, name)
             FileOutputStream(file).use { out -> assets.open(fontAsset).use { it.copyTo(out) } }
             toast(getString(R.string.exported) + ": " + file.absolutePath)
+            return true
         } catch (e: Exception) {
             toast("Export failed: ${e.message}")
+            return false
         }
     }
 

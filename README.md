@@ -400,6 +400,10 @@ source: [`android/`](android/) · CI: [`.github/workflows/android.yml`](.github/
 
 App kya karti hai:
 
+- **“Add to phone fonts (no root)”** — font ko Downloads mein save karke
+  seedha phone ke font screen par le jati hai (Infinix/Tecno/itel *My Fonts*,
+  Xiaomi *Themes → Fonts*, Realme/Oppo/Vivo *Display → Font*); wahan “+” tile se
+  file chun kar apply — wohi tareeqa jo zFont karta hai,
 - apna Urdu text **Hashmi Nastaleeq** mein preview (size slider + samples),
 - `.ttf` ko **Downloads** mein save karna aur doosri apps ke sath share karna,
 - **rooted phone**: ek tap par **Magisk module** banati hai jo Android ka system
