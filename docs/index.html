@@ -199,6 +199,29 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
     </p>
   </section>
 
+  <section id="android">
+    <h2>Android app</h2>
+    <p>
+      A small companion app for Android: it shows your own Urdu text in Hashmi
+      Nastaleeq, saves the <code>.ttf</code> to Downloads, shares it with other
+      apps, and — on rooted phones — builds a <b>Magisk module</b> that replaces
+      Android’s system Urdu font in one flash.
+    </p>
+    <p class="cta">
+      <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk">Download the APK (32 MB)</a>
+      <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/tree/main/android">Source of the app</a>
+    </p>
+    <p class="small">
+      <b>Honest note:</b> Android keeps system fonts on a read-only partition, so
+      no app can change the phone-wide font without root. Without root the app
+      still previews the font and explains the per-brand options (Samsung,
+      Xiaomi, Realme, Oppo, Vivo) where the manufacturer allows it. With Magisk
+      root, the module does replace the system Urdu font properly.
+      Install the APK with “Install unknown apps” allowed for your browser or
+      file manager.
+    </p>
+  </section>
+
   <section id="guides">
     <h2>Guides</h2>
     <div class="cards">
@@ -209,6 +232,10 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
       <a class="card-link" href="web.html">
         <b>Use it on a website</b>
         <span>Copy-paste <code>@font-face</code>, the <code>unicode-range</code> trick so English pages never download it, and RTL tips.</span>
+      </a>
+      <a class="card-link" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk">
+        <b>Android app (APK)</b>
+        <span>Preview the font on your phone, save or share the .ttf, and install it as the system Urdu font on rooted devices.</span>
       </a>
       <a class="card-link" href="compare.html">
         <b>Compare with Jameel Noori &amp; Alvi</b>

@@ -1,0 +1,57 @@
+name: Build Android APK
+
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+    inputs:
+      attach_to_release:
+        description: 'Attach the APK to the "android-latest" release'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Assemble debug APK
+        run: gradle -p android assembleDebug --no-daemon --stacktrace
+
+      - name: Collect the APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/HashmiNastaleeq.apk
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HashmiNastaleeq-apk
+          path: out/HashmiNastaleeq.apk
+
+      - name: Publish to the android-latest release
+        if: github.event_name == 'workflow_dispatch' && inputs.attach_to_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=android-latest
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "Hashmi Nastaleeq for Android (APK)" \
+              --notes "Android app that previews Hashmi Nastaleeq and can install it as the system Urdu font on rooted phones (via a Magisk module). Without root, Android does not allow any app to change the system font — the app explains the options per phone maker." \
+              --target main
+          gh release upload "$TAG" out/HashmiNastaleeq.apk --clobber

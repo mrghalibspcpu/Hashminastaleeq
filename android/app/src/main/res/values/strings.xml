@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hashmi Nastaleeq</string>
+    <string name="install_title">System font</string>
+    <string name="tagline">Urdu nastaleeq for your phone — by Syed Sakhir Hashmi</string>
+    <string name="sample_label">Preview</string>
+    <string name="sample_default">اردو زبان بہت خوبصورت ہے</string>
+    <string name="size_label">Size</string>
+    <string name="sec_font">Font on this phone</string>
+    <string name="sec_font_body">Android phones lock the system Urdu font. With root (Magisk) this app can replace it in one step. Without root, use the in-app preview and the OEM steps below.</string>
+    <string name="btn_system">Set up system font</string>
+    <string name="sec_export">Use it elsewhere</string>
+    <string name="sec_export_body">Save the .ttf to your phone or share it with another app, a website, or a friend.</string>
+    <string name="btn_export">Save .ttf to Downloads</string>
+    <string name="btn_share">Share the font</string>
+    <string name="sec_about">About</string>
+    <string name="about_body">Hashmi Nastaleeq — 19,658 glyphs, full OpenType Urdu shaping. Free under the SIL Open Font License 1.1: use, embed, modify and share it, including in commercial work.</string>
+    <string name="credit">Typeface by Syed Sakhir Hashmi</string>
+    <string name="version_line">Version 1.002 · OFL 1.1</string>
+    <string name="root_yes">Root detected — a Magisk module can be created.</string>
+    <string name="root_no">No root — system-wide replacement needs root or your phone maker\'s own font store.</string>
+    <string name="btn_magisk">Create Magisk module</string>
+    <string name="btn_help">How to apply it</string>
+    <string name="steps_title">Steps</string>
+    <string name="ok">Done</string>
+    <string name="exported">Font saved to Downloads</string>
+    <string name="module_ready">Module saved — open it with the Magisk app</string>
+      <string name="steps_root">1. Tap “Create Magisk module” and save or share the zip.\n2. Open the Magisk app → Modules → Install from storage.\n3. Pick hashmi-nastaleeq-magisk.zip, flash it, then reboot.\n4. Urdu text everywhere on the phone now uses Hashmi Nastaleeq.\n\nTo undo: remove the module in Magisk and reboot.\n\nTip: take a screenshot of your home screen before and after — it is the easiest way to see the change.</string>
+    <string name="steps_noroot">Android keeps system fonts in a read-only partition, so no app can change them without root. Your realistic options:\n\n• Samsung — Settings → Display → Font size and style → Download fonts (Galaxy Store). Custom .ttf sideloading is blocked on One UI 3 and newer.\n• Xiaomi / Redmi — Themes → Fonts; some MIUI and HyperOS builds accept an imported .ttf.\n• Realme / Oppo / Vivo — Settings → Display → Font, if your model offers it.\n• Any phone, no root — use the font inside apps that let you choose one: Canva, CapCut, Word, or any website (see the web guide).\n• Want it system-wide for certain? Root with Magisk, then come back to this screen.\n\nMeanwhile this app draws your Urdu in Hashmi Nastaleeq — type in the preview on the first screen and compare it with the system font.</string>
+</resources>

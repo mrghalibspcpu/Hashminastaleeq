@@ -391,7 +391,32 @@ code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
 
 ---
 
-## 12. Credits (shukriya)
+## 12. Android app (`android/`)
+
+Phone par font kaise dekhein aur lagaayein — is ke liye chhoti si app:
+
+**[APK download](https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk)** (32 MB) ·
+source: [`android/`](android/) · CI: [`.github/workflows/android.yml`](.github/workflows/android.yml)
+
+App kya karti hai:
+
+- apna Urdu text **Hashmi Nastaleeq** mein preview (size slider + samples),
+- `.ttf` ko **Downloads** mein save karna aur doosri apps ke sath share karna,
+- **rooted phone**: ek tap par **Magisk module** banati hai jo Android ka system
+  Urdu (Nastaliq) font replace kar deta hai — reboot ke baad poore phone par.
+
+**Imaandaar baat:** Android system fonts read-only partition mein hote hain, is
+liye **baghair root koi app system font nahi badal sakti** (Samsung/Xiaomi waghera
+apni font store se hi allow karte hain). Baghair root app preview + export +
+brand ke hisaab se hidayat deti hai; root ke sath system-wide replacement asli
+mein kaam karta hai.
+
+APK GitHub Actions se banti hai (JDK 17 + Android SDK), is liye har change par
+nayi build automatically release `android-latest` mein aa jati hai.
+
+---
+
+## 13. Credits (shukriya)
 
 - **Typeface design, idea aur project:** **Syed Sakhir Hashmi** — font unhi ke
   naam par hai, aur is font software ke copyright holder bhi wohi hain
@@ -406,7 +431,7 @@ Agar aap font aage share karein to credit line sath rakhein:
 
 ---
 
-## 13. Licence (khulasa)
+## 14. Licence (khulasa)
 
 - **Font** (`fonts/*.ttf`, `*.woff2`) — **SIL Open Font License 1.1**.
   Use, embed, modify, redistribute, commercial projects: sab allowed.
