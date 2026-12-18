@@ -163,8 +163,8 @@ function Compare(props) {
       <div className="sim-strip">
         <div><b>100%</b><span>characters covered (352/352)</span></div>
         <div><b>100%</b><span>identical word breaks</span></div>
-        <div><b>91.4%</b><span>letter ink overlap</span></div>
-        <div><b>84.0%</b><span>whole-word ink overlap</span></div>
+        <div><b>99.3%</b><span>letter ink overlap</span></div>
+        <div><b>99.4%</b><span>whole-word ink overlap</span></div>
       </div>
 
       <div className="compare-grid">
@@ -317,9 +317,9 @@ function About() {
             <li><b>19,658</b><span>glyphs</span></li>
             <li><b>352</b><span>mapped characters</span></li>
             <li><b>2,048</b><span>units per em</span></li>
-            <li><b>79,256</b><span>contours re-drawn</span></li>
-            <li><b>21.5 MB</b><span>TTF</span></li>
-            <li><b>8.0 MB</b><span>WOFF2</span></li>
+            <li><b>79,239</b><span>contours re-drawn</span></li>
+            <li><b>26.9 MB</b><span>TTF</span></li>
+            <li><b>10.7 MB</b><span>WOFF2</span></li>
           </ul>
         </div>
         <div className="card">

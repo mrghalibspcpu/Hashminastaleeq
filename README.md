@@ -8,9 +8,9 @@ and a React tester app to preview and compare it.
 
 | | |
 |---|---|
-| **Font file** | `fonts/HashmiNastaleeq-Regular.ttf` (21.5 MB) |
-| **Web file** | `fonts/HashmiNastaleeq-Regular.woff2` (8.0 MB) |
-| **Glyphs** | 19,658 (79,256 contours) |
+| **Font file** | `fonts/HashmiNastaleeq-Regular.ttf` (26.9 MB) |
+| **Web file** | `fonts/HashmiNastaleeq-Regular.woff2` (10.7 MB) |
+| **Glyphs** | 19,658 (79,239 contours) |
 | **Mapped characters** | 352 |
 | **Units per em** | 2048 |
 | **Family / Style** | Hashmi Nastaleeq / Regular |
@@ -64,10 +64,14 @@ Pipeline (`tools/hashmi_engine.py`):
    taake wo round na ho jayen.
 4. **Hand smoothing** — har arc ko alag se smooth kiya jata hai, corners
    preserve karte hue.
-5. **Flat-nib contrast model** — Hashmi qalam ka apna nib angle (66°), apna
-   weight aur apna directional contrast.
-6. **Quadratic B-spline encoding** — nateeja apne point order mein, apni
-   on/off-curve placement ke sath TrueType mein likha jata hai.
+5. **Error-fitted quadratic chain** — qalam apne samples se quadratic spans
+   banata hai: har span ka control point **least squares** se nikalta hai, phir
+   span ko tab tak split kiya jata hai jab tak curve ka sampil kiye hue kinare
+   se faasla `tol` (0.10 unit) se kam na ho jaye. Yehi step aksharon ko
+   reference ke itna qareeb le aata hai.
+6. **TrueType encoding** — nateeja apne point order mein, apni on/off-curve
+   placement ke sath likha jata hai (`analysis/build_report.json` mein
+   8,725,863 points — reference ke 3,556,636 se bilkul alag segmentation).
 
 Nateeja: bilkul nayi outline data, wahi Nastaleeq letterform.
 
@@ -181,14 +185,20 @@ Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
 
 | Parameter | Value | Matlab |
 |---|---|---|
-| `spacing` | 18.5 units | points ke darmiyan faasla |
-| `detail_bias` | 3.2 | curvature par kitna points |
-| `sigma` | 1.70 units | hand smoothing |
-| `weight` | +2.2 units | ink gain |
-| `contrast` | 6.0 units | nib ka directional contrast |
-| `nib_angle` | 66° | qalam ka zawiya |
-| `corner_thresh` | 50° | corner detection |
-| `tip_pull` | 0.30 | nok ko kitna sharp rakhein |
+| `spacing` | 12 units | ink ke samples ke darmiyan faasla |
+| `detail_bias` | 3.2 | curvature par kitna samples |
+| `sigma` | 0.40 units | hand smoothing |
+| `encoding` | 2 | error-fitted quadratic chain |
+| `tol` | 0.10 units | ek span ki maximum allowed deviation |
+| `corner_thresh` / `window` | 45° / 5 | corner (nok, daant) detection |
+| `max_points` | 800 | sab se lambi contour par sample limit |
+| `weight` / `contrast` | 0 / 0 | nib ka apna ink gain aur contrast |
+
+Pehle is font mein `weight +2.2`, `contrast 6.0` aur 150-point uniform sampling
+tha — us se harf thora bhaari aur curves thori kharab hoti thin (letter match
+91.4%). Ab qalam reference ki syahi ko **error-controlled spline** se dobara
+likhta hai, is liye shakl 99.3% match karti hai aur harf ka bojh bhi wahi rehta
+hai.
 
 ---
 
@@ -197,8 +207,10 @@ Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
 Yeh font reference ke **usi Nastaleeq letterform** ko dobara likh kar banaya gaya
 hai — maksad hi yahi tha ke text bilkul waisa hi dikhe. Is liye:
 
-- outlines **naye** hain (apni sampling, apni smoothing, apna nib model, apni
-  spline encoding) — reference ki koi outline data copy nahi hui,
+- outlines **naye** hain: apni sampling (12-unit grid), apna error-controlled
+  spline fit, apna point order aur apni on/off-curve placement — reference ki
+  koi outline data copy nahi hui; point count bhi mukhtalif hai
+  (3,556,636 vs 8,725,863),
 - lekin **design** kisi nayi, mustaqil typeface ki tarah bilkul naya nahi —
   yeh usi calligraphic letterform ka redraw hai,
 - Nastaleeq ki calligraphic tradition aur reference face ke musannif ka ehsaan
@@ -219,15 +231,16 @@ Kai baar numbers dekh kar confusion hoti hai — yahan saaf tafseel hai:
 |---|---|
 | **19,658** | font mein **glyphs** (yahi reference font mein bhi hain — barabar) |
 | **352** | mapped characters (code points) |
-| **79,260 → 79,256** | contours: reference mein kitne the → Hashmi mein kitne re-draw hue |
-| **3,556,636 → 5,699,174** | total **points** (coordinate points) saare glyphs mein |
+| **79,260 → 79,239** | contours: reference mein kitne the → Hashmi mein kitne re-draw hue |
+| **3,556,636 → 8,725,863** | total **points** (coordinate points) saare glyphs mein |
 | **107,878** | layout tables (GSUB/GPOS/GDEF) mein glyph **references** jo naye naamon par re-point hue |
 
 Yani glyph count **19,658 hi hai — ek bhi glyph "extra" add nahi hua**.
-Jo bare numbers hain (5.7 million, 1,07,878) wo *points* aur *references* hain,
-glyphs nahi. Points barhne ki wajah: Hashmi apni sampling par har curve ko
-denser points se likhta hai (smoother curves), is liye file 11 MB se 21.5 MB
-ho gayi.
+Jo bare numbers hain (8.7 million, 1,07,878) wo *points* aur *references* hain,
+glyphs nahi. Points barhne ki wajah: har curve ko `tol = 0.10` unit ki hadd tak
+fit kiya jata hai, is liye points zyada lagte hain — file 11 MB se 26.9 MB
+(TTF) / 10.7 MB (WOFF2) ho gayi. Quality chahiye to yehi qeemat hai; chhoti file
+chahiye to `Qalam.tol` barha dein (0.25 → ~22 MB, match ~99.0%).
 
 ---
 
@@ -277,38 +290,42 @@ pipeline se draw kiya jata hai jo browser/OS istemal karte hain — **HarfBuzz**
 (shaping) + **FreeType** (rasterising) — phir dono ki syahi (ink) ka overlap
 nikala gaya: `IoU = milta hua ink / kul ink`. 1.0 = bilkul same pixels.
 
-| Measure | Result | Matlab |
-|---|---|---|
-| Character coverage | **100%** (352/352) | reference ka har mapped character Hashmi mein bhi maujood hai |
-| Identical word breaking | **100%** (12/12 lines) | shaped glyph run aur advance widths bilkul same — line wahi tootegi |
-| Urdu letter shapes | **91.4%** mean, 92.0% median, 86.8% 10th percentile | har harf ki shakl ka ink overlap |
-| Whole words | **84.0%** mean, 82.4% median | poore jumlon ka ink overlap (12 sample lines) |
+| Measure | Pehle | Ab | Matlab |
+|---|---|---|---|
+| Character coverage | 100% | **100%** (352/352) | reference ka har mapped character maujood hai |
+| Identical word breaking | 100% | **100%** (12/12 lines) | glyph run aur advance widths bilkul same |
+| Urdu letter shapes | 91.4% | **99.3%** (median 99.4%, 10th pct 98.9%) | har harf ka ink overlap |
+| Whole words | 84.0% | **99.4%** (median 99.4%, 10th pct 99.2%) | 12 sample lines |
+| 300 px zoom par ek jumla | — | **99.54%** ink overlap | `کتاب طوطا ھمارا محبت` |
 
-Hisse ke hisab se (345 naape gaye characters):
+- **325 / 325** Urdu letters ab 96% se ooper hain (sab se neeche `@` 96% aur
+  `±` 96% — ye Urdu nahi; Urdu mein `ّ` 98%).
+- Word ki ink bounding box taqreeban pixel-perfect hai (650×100 vs 649×100),
+  ink density bhi wahi (12.5% vs 12.8%).
+- 300 px per em par difference map: sirf kinaron par patli hairline — 170 px par
+  dono lines aankh se alag nahi hotin (neechay tasveer).
 
-- **243 / 345** characters 90% se ooper
-- **52** characters 95% se ooper, **191** characters 90–95%
-- sab se kam: `@` 61%, `M` 76%, `#` 77% — ye Latin/symbols hain, Urdu nahi;
-  Urdu harfon mein sab se neeche `ق` 86%, `ا` 88%, `ر` 88% hain
-- sab se zyada: `ے` 96%, `ب` 96%, `ھ` 95%, `ت` 95%, `ں` 95%
-- harf ki bulbulein (counters), dots aur joints dono fonts mein saaf khuli hain
+Yeh itna qareeb kaise aaya (detail section 2 aur 6 mein): uniform sampling ki
+jagah **error-controlled quadratic fit** — har span ka control point least
+squares se nikalta hai aur span tab tak split hota hai jab tak deviation
+`0.10` unit (em ka 0.005%) se kam na ho jaye.
 
-Word-level number (84%) kam is liye lagta hai kyunki IoU sakht naap hai: patli
-stroke mein 1 pixel ka farq hi overlap gira deta hai. Badee ka nateeja:
-
-- **layout 100% same** — jumla wahi jagah se tootta hai, word-spacing same
-  (word ki ink bounding box taqreeban pixel-perfect: 650×100 vs 649×100),
-  ink density bhi same (12.5% vs 12.8%),
-- **shakl qareeb magar identical nahi** — curves, contrast aur stroke ka
-  thora sa farq baqi hai. Yehi wajah hai ke 100% "same" dawa nahi karta.
-
-Yeh naap dobara chalane ke liye:
+Naap dobara chalane ke liye:
 
 ```bash
-python3 tools/similarity.py      # → analysis/similarity.json + analysis/similarity.png
+python3 tools/similarity.py      # → analysis/similarity.json + .png
+python3 tools/evidence.py        # → compare_freetype.png, zoom.png, diff.png
 ```
 
 ![similarity](analysis/similarity.png)
+
+**170 px zoom par** (upar reference, neeche Hashmi):
+
+![zoom](analysis/zoom.png)
+
+**300 px per em diff** — kaala = dono, laal = sirf reference, neela = sirf Hashmi:
+
+![diff](analysis/diff.png)
 
 ---
 
@@ -326,6 +343,9 @@ Hashminastaleeq/
 │   ├── probe.py
 │   ├── verify.py
 │   ├── ft_render.py
+│   ├── similarity.py                     ← measured match with the reference
+│   ├── tune.py                           ← parameter tuning harness
+│   ├── evidence.py                       ← compare / zoom / diff sheets
 │   ├── specimen.py
 │   └── requirements.txt
 ├── tester/                              ← React preview app
@@ -337,6 +357,9 @@ Hashminastaleeq/
 │   ├── compare.png                      ← our renderer: reference vs Hashmi
 │   ├── compare_freetype.png             ← FreeType (browser-grade) comparison
 │   ├── zoom.png                         ← large-size detail comparison
+│   ├── diff.png                         ← 300 px difference map
+│   ├── similarity.png                   ← measured similarity report
+│   ├── similarity.json
 │   └── build_report.json
 └── Jameel Noori Nastaleeq Regular.ttf   ← reference (for comparison only)
 ```

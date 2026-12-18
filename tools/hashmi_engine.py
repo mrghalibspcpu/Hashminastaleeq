@@ -242,20 +242,24 @@ class Qalam:
 
     def __init__(self, upem=2048):
         self.upem = upem
-        self.spacing = 0.00903 * upem    # ~18.5 units between points
-        self.min_points = 10
-        self.max_points = 150
+        self.spacing = 12.0              # units between samples of the ink
+        self.min_points = 6
+        self.max_points = 800
         self.detail_bias = 3.2           # curvature-adaptive sampling strength
-        self.sigma = 1.70                # hand smoothing, absolute units
-        self.weight = 2.2                # uniform ink gain
-        self.contrast = 6.0              # directional (nib) contrast
+        self.sigma = 0.40                # hand smoothing, absolute units
+        self.weight = 0.0                # uniform ink gain
+        self.contrast = 0.0              # directional (nib) contrast
         self.nib_angle = np.radians(66.0)
         self.hole_weight_scale = 0.30
         self.hole_contrast_scale = 0.42
-        self.corner_thresh = 50.0
-        self.corner_window = 4
+        self.corner_thresh = 45.0
+        self.corner_window = 5
         self.tip_pull = 0.30             # control-point pull-in at sharp tips
         self.min_contour_perim = 14.0
+        self.encoding = 2.0              # 2 = error-fitted quads, 1 = tangent fit, 0 = sampled
+        self.tension = 1.0               # control-point strength of the arc fit
+        self.tol = 0.10                  # max deviation allowed, font units
+        self.max_depth = 14
 
 
 def _ink_sign(base, delta):
@@ -293,6 +297,138 @@ def _ink_sign_open(pts, delta):
 def _choose_count(per, q):
     n = int(round(per / q.spacing))
     return max(q.min_points, min(q.max_points, n))
+
+
+def tangent_controls(pts, closed=True, tension=1.0):
+    """Control points for a quadratic chain through `pts`.
+
+    The pen does not drop a control point halfway between samples (which only
+    approximates the curve to O(h^2)); it intersects the tangents at the two
+    ends of every span and puts the control point there, which reproduces the
+    curve to O(h^4).  `tension` pulls that control point back toward the chord
+    when a span is almost straight, so the arc never overshoots.
+    """
+    p = np.asarray(pts, dtype=np.float64)
+    n = len(p)
+    if n < 3:
+        return [(p[i] + p[(i + 1) % n]) * 0.5 for i in range(max(n - 1, 1))]
+    if closed:
+        t = np.roll(p, -1, axis=0) - np.roll(p, 1, axis=0)
+    else:
+        t = np.gradient(p, axis=0)
+    norm = np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-12)
+    t = t / norm[:, None]
+
+    m = n if closed else n - 1
+    ctrl = []
+    for i in range(m):
+        a, b = p[i], p[(i + 1) % n]
+        ta, tb = t[i], t[(i + 1) % n]
+        chord = b - a
+        clen = float(np.hypot(chord[0], chord[1]))
+        den = ta[0] * (-tb[1]) - ta[1] * (-tb[0])
+        c = None
+        if clen > 1e-9 and abs(den) > 1e-9:
+            s_par = (chord[0] * (-tb[1]) - chord[1] * (-tb[0])) / den
+            u_par = (ta[0] * chord[1] - ta[1] * chord[0]) / den
+            if s_par > 0 and u_par > 0:
+                # keep the handle sane: it may not shoot past the span ends
+                lim = clen * 1.6
+                if s_par <= lim and u_par <= lim:
+                    c = a + ta * s_par
+        if c is None:
+            c = (a + b) * 0.5
+        else:
+            mid = (a + b) * 0.5
+            c = mid + (c - mid) * tension
+        ctrl.append(c)
+    return ctrl
+
+
+def fit_span(seg):
+    """Least-squares quadratic control point for one arc, plus its worst error."""
+    p0, pn = seg[0], seg[-1]
+    d = np.hypot(*(np.diff(seg, axis=0).T))
+    u = np.concatenate([[0.0], np.cumsum(d)])
+    if u[-1] <= 1e-12:
+        return (p0 + pn) * 0.5, 0.0, 0
+    u = u / u[-1]
+    w = 2.0 * u * (1.0 - u)
+    base = ((1.0 - u) ** 2)[:, None] * p0 + (u ** 2)[:, None] * pn
+    den = float(np.sum(w ** 2))
+    if den <= 1e-12:
+        c = (p0 + pn) * 0.5
+    else:
+        c = (w[:, None] * (seg - base)).sum(axis=0) / den
+    q = base + w[:, None] * c
+    err = np.hypot(*(seg - q).T)
+    return c, float(err.max()), int(np.argmax(err))
+
+
+def fit_arc(seg, tol, depth=0, max_depth=14, out=None):
+    """Recursively split an arc until one quadratic per piece is within `tol`."""
+    if out is None:
+        out = []
+    c, e, i = fit_span(seg)
+    if e <= tol or depth >= max_depth or len(seg) < 6:
+        out.append((seg[0], c))
+        return out
+    if i <= 1 or i >= len(seg) - 2:
+        i = len(seg) // 2
+    fit_arc(seg[:i + 1], tol, depth + 1, max_depth, out)
+    fit_arc(seg[i:], tol, depth + 1, max_depth, out)
+    return out
+
+
+def _emit_fitted_loop(pts, q):
+    spans = fit_arc(np.vstack([pts, pts[:1]]), q.tol, max_depth=q.max_depth)
+    if len(spans) < 2:
+        return _emit_loop(pts, q)
+    out = []
+    for start, ctrl in spans[:-1]:
+        out.append((float(start[0]), float(start[1]), True))
+        out.append((float(ctrl[0]), float(ctrl[1]), False))
+    return out
+
+
+def _emit_fitted_run(pts, q):
+    if len(pts) < 3:
+        return [(float(pts[0][0]), float(pts[0][1]), True),
+                (float(pts[-1][0]), float(pts[-1][1]), True)]
+    spans = fit_arc(np.asarray(pts, dtype=np.float64), q.tol, max_depth=q.max_depth)
+    out = []
+    for k, (start, ctrl) in enumerate(spans):
+        out.append((float(start[0]), float(start[1]), True))
+        if k < len(spans) - 1:
+            out.append((float(ctrl[0]), float(ctrl[1]), False))
+    end = pts[-1]
+    if abs(float(end[0]) - out[-1][0]) > 1e-9 or abs(float(end[1]) - out[-1][1]) > 1e-9:
+        out.append((float(end[0]), float(end[1]), True))
+    return out
+
+
+def _emit_tangent_loop(pts, q):
+    n = len(pts)
+    ctrl = tangent_controls(pts, closed=True, tension=q.tension)
+    out = []
+    for i in range(n):
+        out.append((float(pts[i][0]), float(pts[i][1]), True))
+        out.append((float(ctrl[i][0]), float(ctrl[i][1]), False))
+    return out
+
+
+def _emit_tangent_run(pts, q):
+    n = len(pts)
+    if n < 3:
+        return [(float(pts[0][0]), float(pts[0][1]), True),
+                (float(pts[-1][0]), float(pts[-1][1]), True)]
+    ctrl = tangent_controls(pts, closed=False, tension=q.tension)
+    out = []
+    for i in range(n):
+        out.append((float(pts[i][0]), float(pts[i][1]), True))
+        if i < n - 1:
+            out.append((float(ctrl[i][0]), float(ctrl[i][1]), False))
+    return out
 
 
 def _emit_loop(pts, q, sharp=None):
@@ -357,7 +493,12 @@ def reauthor_contour(dense, q, is_hole=False):
         base = resample_adaptive(dense, n_total, closed=True, bias=q.detail_bias)
         base = smooth_closed(base, q.sigma)
         base = _apply_nib(base, q, is_hole, closed=True)
-        base = smooth_closed(base, 0.6)
+        if q.encoding < 1.5:
+            base = smooth_closed(base, 0.6)
+        if q.encoding >= 1.5:
+            return _emit_fitted_loop(base, q)
+        if q.encoding >= 0.5:
+            return _emit_tangent_loop(base, q)
         return _emit_loop(base, q)
 
     # split at corners, re-author each arc
@@ -389,7 +530,12 @@ def reauthor_contour(dense, q, is_hole=False):
         s = resample_adaptive(seg, m, closed=False, bias=q.detail_bias * 0.65)
         s = smooth_open(s, q.sigma)
         s = _apply_nib(s, q, is_hole, closed=False)
-        run = _emit_run(s, q, True, True)
+        if q.encoding >= 1.5:
+            run = _emit_fitted_run(s, q)
+        elif q.encoding >= 0.5:
+            run = _emit_tangent_run(s, q)
+        else:
+            run = _emit_run(s, q, True, True)
         if not run:
             continue
         if out and abs(run[0][0] - out[-1][0]) < 0.6 and abs(run[0][1] - out[-1][1]) < 0.6:
