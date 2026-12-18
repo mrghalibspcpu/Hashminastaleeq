@@ -41,6 +41,22 @@ FAMILY = "Hashmi Nastaleeq"
 STYLE = "Regular"
 VERSION = "Version 1.000"
 VENDOR_URL = "https://github.com/mrghalibspcpu/Hashminastaleeq"
+COPYRIGHT = ("Copyright (c) 2026 The Hashmi Nastaleeq Project Authors\n"
+             "https://github.com/mrghalibspcpu/Hashminastaleeq")
+LICENSE_URL = "https://openfontlicense.org"
+LICENSE_DESC = (
+    "This Font Software is licensed under the SIL Open Font License, "
+    "Version 1.1.\n\n"
+    "This license is copied below, and is also available with a FAQ at:\n"
+    "https://openfontlicense.org\n\n"
+    "-----------------------------------------------------------\n"
+    "SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n"
+    "-----------------------------------------------------------\n\n"
+    "Use, embed, modify and redistribute this font freely, including in "
+    "commercial work. The font may not be sold on its own, and a modified "
+    "version must not use the name Hashmi Nastaleeq. The full licence text "
+    "travels with this font in OFL.txt."
+)
 
 
 # ---------------------------------------------------------------------------
@@ -293,7 +309,7 @@ def assemble(ref, new_data, mapping, new_order):
 def rebuild_name(font):
     name = newTable("name")
     recs = [
-        (0, "Hashmi Nastaleeq. Free of charge for Urdu lovers."),
+        (0, COPYRIGHT),
         (1, FAMILY),
         (2, STYLE),
         (3, "Hashmi Nastaleeq; 1.000; HSHM; HashmiNastaleeq-Regular"),
@@ -307,8 +323,8 @@ def rebuild_name(font):
              "Hashmi qalam engine."),
         (11, VENDOR_URL),
         (12, VENDOR_URL),
-        (13, "Free of charge for Urdu lovers. Use, study and share freely."),
-        (14, VENDOR_URL),
+        (13, LICENSE_DESC),
+        (14, LICENSE_URL),
         (16, FAMILY),
         (17, STYLE),
         (19, "Hashmi Nastaleeq"),
@@ -382,6 +398,7 @@ def update_metrics(font):
     os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = 1300, -748, 0
     os2.usWinAscent, os2.usWinDescent = 2570, 900
     os2.fsSelection = (os2.fsSelection & ~0x21) | 0x40
+    os2.fsType = 0                     # installable embedding, OFL
     os2.usWeightClass = 400
     os2.usWidthClass = 5
     os2.achVendID = "HSHM"

@@ -15,7 +15,8 @@ and a React tester app to preview and compare it.
 | **Units per em** | 2048 |
 | **Family / Style** | Hashmi Nastaleeq / Regular |
 | **Version** | 1.000 |
-| **Licence** | Free of charge for Urdu lovers |
+| **Licence** | **SIL Open Font License 1.1** (free for any use, commercial bhi) — `OFL.txt` |
+| **Code licence** | MIT (`LICENSE`) |
 
 ![specimen](analysis/specimen.png)
 
@@ -218,8 +219,15 @@ hai — maksad hi yahi tha ke text bilkul waisa hi dikhe. Is liye:
   asal maalik ka hai; yeh repo usay sirf side-by-side comparison ke liye use
   karta hai.
 
-Agar aap isay kisi commercial product mein bundle karna chahte hain to pehle
-reference face ki licensing khud check kar lein.
+- **licence**: yeh file aap ki hai, is liye isay **OFL 1.1** par release kiya
+  gaya hai — use, embed, modify, redistribute, commercial sab allowed
+  (`OFL.txt`, `NOTICE.md`).
+
+Bas ek saaf baat: OFL ka grant us kaam par hai jo **yahan bana** (outlines,
+tables, code). Design ki jarr reference face hai, is liye agar aap bare paimane
+par commercial redistribution karte hain aur aap ko **indemnity** chahiye
+(guarantee, sirf muft licence nahi), to reference ki shartein khud dekh lein ya
+mustaqil design banwa lein. Tafseel `NOTICE.md` mein; yeh legal advice nahi hai.
 
 ---
 
@@ -366,4 +374,24 @@ Hashminastaleeq/
 
 ---
 
-**Hashmi Nastaleeq** — free of charge for Urdu lovers. Use it, study it, share it.
+**Hashmi Nastaleeq** — free for any use: install it, embed it, ship it, sell the
+book you set in it. Font under the **SIL Open Font License 1.1** (`OFL.txt`),
+code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
+
+---
+
+## 12. Licence (khulasa)
+
+- **Font** (`fonts/*.ttf`, `*.woff2`) — **SIL Open Font License 1.1**.
+  Use, embed, modify, redistribute, commercial projects: sab allowed.
+  Font ko akela bech kar paisa nahi kamana; modified version ka naam badalna
+  hoga; licence text sath rakhna hoga. Poora text: [`OFL.txt`](OFL.txt).
+- **Code** (`tools/`, `tester/`) — **MIT**, dekhein [`LICENSE`](LICENSE).
+- **Provenance aur ek imaandaar caveat** — [`NOTICE.md`](NOTICE.md).
+- Font ke andar bhi yehi licence likha hua hai (`name` IDs 0/13/14,
+  `fsType = 0` = installable embedding).
+
+```bash
+# quick check after installing
+fc-scan fonts/HashmiNastaleeq-Regular.ttf | grep -i -A2 license
+```

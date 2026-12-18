@@ -333,10 +333,20 @@ function About() {
         <div className="card">
           <h3>Licence</h3>
           <p>
-            Free of charge for Urdu lovers. Use it, study it and share it.
-            The reference face <i>Jameel Noori Nastaleeq</i> is used in this
-            tester only for side-by-side comparison, and is credited to its
-            author.
+            <b>SIL Open Font License 1.1</b> — free for any use: websites, apps,
+            books, print, embedding, modification, redistribution, commercial
+            projects too. The only conditions: keep the licence with the font,
+            do not sell the font on its own, and give a modified version a
+            different name.
+          </p>
+          <p>
+            The code of this tester and of the font pipeline is MIT. The
+            reference face <i>Jameel Noori Nastaleeq</i> is used here only for
+            side-by-side comparison and is credited to its author.
+          </p>
+          <p className="hint">
+            Full text: <code>OFL.txt</code> · code: <code>LICENSE</code> ·
+            provenance: <code>NOTICE.md</code>
           </p>
         </div>
       </div>
