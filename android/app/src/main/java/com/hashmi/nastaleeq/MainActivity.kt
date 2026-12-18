@@ -57,6 +57,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, InstallActivity::class.java))
         }
 
+        findViewById<MaterialButton>(R.id.btnDirect).setOnClickListener {
+            startActivity(Intent(this, DirectInstallActivity::class.java))
+        }
+
         findViewById<MaterialButton>(R.id.btnPhoneFont).setOnClickListener {
             addToPhoneFonts()
         }
