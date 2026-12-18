@@ -10,6 +10,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.widget.EditText
 import android.widget.SeekBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
@@ -20,14 +21,23 @@ import java.io.FileOutputStream
 
 class MainActivity : AppCompatActivity() {
 
+    private companion object {
+        const val FONT_FILE = "HashmiNastaleeq-Regular.ttf"
+
+        // Font installer apps the user may already have (see <queries> in the manifest).
+        val FONT_APPS = listOf("com.htetznaing.zfont2", "com.htetznaing.zfont")
+    }
+
     private val fontAsset = "fonts/HashmiNastaleeq-Regular.ttf"
     private lateinit var typeface: Typeface
+    private var fontApp: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         typeface = Typeface.createFromAsset(assets, fontAsset)
+        fontApp = installedFontApp()
 
         val preview = findViewById<EditText>(R.id.preview)
         preview.typeface = typeface
@@ -53,6 +63,13 @@ class MainActivity : AppCompatActivity() {
             preview.setText("کتاب طوطا ھمارا محبت")
         }
 
+        val heroSub = findViewById<TextView>(R.id.heroSub)
+        heroSub.setText(
+            if (fontApp != null) R.string.hero_sub_zfont else R.string.hero_sub_direct
+        )
+
+        findViewById<MaterialButton>(R.id.btnHero).setOnClickListener { oneTap() }
+
         findViewById<MaterialButton>(R.id.btnSystem).setOnClickListener {
             startActivity(Intent(this, InstallActivity::class.java))
         }
@@ -75,12 +92,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * The no-root path that actually works on phones with their own font picker
-     * (Infinix/Tecno/itel, Xiaomi, Realme, Oppo, Vivo, Samsung…): put the .ttf
-     * where the picker can see it, then jump straight to that screen.
+     * The whole point of the app: one tap. It saves the font and either hands it
+     * to the font-installer the user already has (zFont — the fastest thing that
+     * works on their phone) or, if there is none, opens the direct folder route.
+     */
+    private fun oneTap() {
+        exportToDownloads(silent = true)
+        val app = fontApp
+        if (app != null) {
+            toast(getString(R.string.hero_hint_zfont))
+            sendToFontApp(app)
+        } else {
+            toast(getString(R.string.hero_hint_direct))
+            startActivity(Intent(this, DirectInstallActivity::class.java))
+        }
+    }
+
+    /**
+     * The no-root path that works on phones with their own font picker
+     * (Xiaomi Themes → Fonts, Realme / Oppo / Vivo Display → Font, and the
+     * “+” tile that opens a file browser where it exists).
      */
     private fun addToPhoneFonts() {
-        val saved = exportToDownloads()
+        val saved = exportToDownloads(silent = true)
         val message = if (saved) getString(R.string.sheet_body_saved)
                       else getString(R.string.sheet_body_failed)
         MaterialAlertDialogBuilder(this)
@@ -90,33 +124,40 @@ class MainActivity : AppCompatActivity() {
                 if (!FontPickerHelper.open(this)) toast(getString(R.string.no_font_screen))
             }
             .setNeutralButton(R.string.btn_send_font_app) { _, _ ->
-                sendToFontApp()
+                sendToFontApp(fontApp)
             }
             .setNegativeButton(R.string.close, null)
             .show()
     }
 
     /**
-     * Hands the font file to a font-installer app (zFont and friends) so the user
-     * can apply it exactly the way they applied their previous font.
+     * Hands the font file to a font-installer app. If the app has its own
+     * “open a font file” screen we go straight there; otherwise a normal share,
+     * already aimed at that app so the user does not have to pick it.
      */
-    private fun sendToFontApp() {
+    private fun sendToFontApp(app: String? = fontApp) {
         try {
-            val dir = File(cacheDir, "share").apply { mkdirs() }
-            val file = File(dir, "HashmiNastaleeq-Regular.ttf")
-            if (!file.exists()) {
-                FileOutputStream(file).use { out -> assets.open(fontAsset).use { it.copyTo(out) } }
+            val uri = sharedFontUri()
+
+            if (app != null) {
+                val direct = Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(uri, "font/ttf")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    setPackage(app)
+                }
+                if (direct.resolveActivity(packageManager) != null) {
+                    startActivity(direct)
+                    return
+                }
             }
-            val uri: Uri = FileProvider.getUriForFile(this, "$packageName.files", file)
+
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "font/ttf"
                 putExtra(Intent.EXTRA_STREAM, uri)
                 putExtra(Intent.EXTRA_SUBJECT, "Hashmi Nastaleeq")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                if (app != null) setPackage(app)
             }
-            val zfont = packageManager.queryIntentActivities(intent, 0)
-                .firstOrNull { it.activityInfo.packageName.contains("zfont", true) }
-            if (zfont != null) intent.setPackage(zfont.activityInfo.packageName)
             startActivity(Intent.createChooser(intent, getString(R.string.btn_send_font_app)))
         } catch (e: Exception) {
             toast("Share failed: ${e.message}")
@@ -124,12 +165,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Copy the bundled font into the user's Downloads folder. */
-    private fun exportToDownloads(): Boolean {
+    private fun exportToDownloads(silent: Boolean = false): Boolean {
         try {
-            val name = "HashmiNastaleeq-Regular.ttf"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val values = ContentValues().apply {
-                    put(MediaStore.Downloads.DISPLAY_NAME, name)
+                    put(MediaStore.Downloads.DISPLAY_NAME, FONT_FILE)
                     put(MediaStore.Downloads.MIME_TYPE, "font/ttf")
                     put(MediaStore.Downloads.IS_PENDING, 1)
                 }
@@ -142,17 +182,17 @@ class MainActivity : AppCompatActivity() {
                     values.clear()
                     values.put(MediaStore.Downloads.IS_PENDING, 0)
                     resolver.update(uri, values, null, null)
-                    toast(getString(R.string.exported))
+                    if (!silent) toast(getString(R.string.exported))
                     return true
                 }
             }
             val dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: filesDir
-            val file = File(dir, name)
+            val file = File(dir, FONT_FILE)
             FileOutputStream(file).use { out -> assets.open(fontAsset).use { it.copyTo(out) } }
-            toast(getString(R.string.exported) + ": " + file.absolutePath)
+            if (!silent) toast(getString(R.string.exported) + ": " + file.absolutePath)
             return true
         } catch (e: Exception) {
-            toast("Export failed: ${e.message}")
+            if (!silent) toast("Export failed: ${e.message}")
             return false
         }
     }
@@ -160,15 +200,9 @@ class MainActivity : AppCompatActivity() {
     /** Share the font file with any other app. */
     private fun shareFont() {
         try {
-            val dir = File(cacheDir, "share").apply { mkdirs() }
-            val file = File(dir, "HashmiNastaleeq-Regular.ttf")
-            if (!file.exists()) {
-                FileOutputStream(file).use { out -> assets.open(fontAsset).use { it.copyTo(out) } }
-            }
-            val uri: Uri = FileProvider.getUriForFile(this, "$packageName.files", file)
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "font/ttf"
-                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_STREAM, sharedFontUri())
                 putExtra(Intent.EXTRA_SUBJECT, "Hashmi Nastaleeq — Urdu nastaleeq font")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
@@ -176,6 +210,29 @@ class MainActivity : AppCompatActivity() {
         } catch (e: Exception) {
             toast("Share failed: ${e.message}")
         }
+    }
+
+    private fun sharedFontUri(): Uri {
+        val dir = File(cacheDir, "share").apply { mkdirs() }
+        val file = File(dir, FONT_FILE)
+        if (!file.exists()) {
+            FileOutputStream(file).use { out -> assets.open(fontAsset).use { it.copyTo(out) } }
+        }
+        return FileProvider.getUriForFile(this, "$packageName.files", file)
+    }
+
+    /** The installer app the user already has, if any (manifest <queries> lets us ask). */
+    private fun installedFontApp(): String? {
+        for (pkg in FONT_APPS) {
+            val found = try {
+                packageManager.getPackageInfo(pkg, 0)
+                true
+            } catch (e: Exception) {
+                false
+            }
+            if (found) return pkg
+        }
+        return null
     }
 
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()

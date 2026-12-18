@@ -25,7 +25,7 @@
     <string name="sec_about">About</string>
     <string name="about_body">Hashmi Nastaleeq — 19,658 glyphs, full OpenType Urdu shaping. Free under the SIL Open Font License 1.1: use, embed, modify and share it, including in commercial work.</string>
     <string name="credit">Typeface by Syed Sakhir Hashmi</string>
-    <string name="version_line">App 1.4 · font 1.002 · OFL 1.1</string>
+    <string name="version_line">App 1.5 · font 1.002 · OFL 1.1</string>
     <string name="root_yes">Root detected — a Magisk module can be created.</string>
     <string name="root_no">No root — system-wide replacement needs root or your phone maker\'s own font store.</string>
     <string name="btn_magisk">Create Magisk module</string>
@@ -38,7 +38,7 @@
     <string name="steps_noroot">Every phone is different. Read the middle tile of “My Fonts” first:\n\n• If it is a “+” or “Add font” that opens a file browser, that phone accepts a local .ttf — tap “Add to phone fonts”, then “Open font settings”, pick HashmiNastaleeq-Regular.ttf and apply.\n\n• If it is a “More” tile that opens a font store (Infinix, Tecno, itel, many Realme/Oppo units), the phone only installs fonts from that store. Use a font installer app — the same way your previous font was installed: tap “Send to zFont”, then in zFont open My Fonts → Import / Add local font → pick HashmiNastaleeq-Regular.ttf → Apply. Our app only hands the file over; it cannot install it for you there.\n\n• Rooted phone (Magisk): use “Create Magisk module” above — that one really replaces the system Urdu font.\n\nHonest note: Android gives no ordinary app the right to set the system font. Anything that works without root is either the phone maker’s own font store or an installer app that uses its own trick.</string>
 
     <!-- Direct apply (Infinix / Tecno / itel) -->
-    <string name="btn_direct">Direct apply — no zFont (Infinix / Tecno)</string>
+    <string name="btn_direct">Advanced: direct apply, no zFont (Infinix / Tecno)</string>
     <string name="direct_title">Direct apply</string>
     <string name="direct_lead">For Infinix, Tecno and itel phones whose own font screen keeps its downloaded fonts in a folder. This app writes the font into that folder, so you do not need zFont at all — the phone own My fonts screen applies it.</string>
     <string name="direct_step1">1 · In Hi Theme / XTheme (or Settings → Theme &amp; lock screen) open Discovery → Font and download any one font. Do not apply it yet — it only needs to exist so the folder is created.</string>
@@ -65,4 +65,16 @@
     <string name="direct_restore_none">Nothing to restore — this app has not replaced anything yet.</string>
     <string name="direct_restore_lost">The folder with the font is no longer accessible. Apply any other font from My fonts to undo the change.</string>
     <string name="direct_note">This is the same trick zFont uses on Infinix/Tecno, done inside this app: no root, no second app. Nothing on the system partition is touched, and “Restore the original font file” reverts it. On phones without such a font folder (stock Android, Pixel) this option cannot work — those need root or the zFont route.</string>
+
+    <!-- One-tap hero -->
+    <string name="hero_label">One tap</string>
+    <string name="hero_button">Apply on this phone</string>
+    <string name="hero_sub">Hi Theme, My Fonts — sab kuch ek hi jagah.</string>
+    <string name="hero_sub_zfont">zFont is phone par maujood hai. Tap karein: app file bhej degi, aap zFont mein sirf “Apply” dabayein.</string>
+    <string name="hero_sub_direct">zFont nahi mila. Tap karein: app font phone ke apne font folder mein likh degi, phir My fonts se Apply.</string>
+    <string name="hero_hint_zfont">zFont khul gaya — wahan Apply dabayein. Bas.</string>
+    <string name="hero_hint_direct">Folder chunein (ek dafa), phir My fonts se Apply.</string>
+    <string name="sec_more">Agar one tap se kaam na bane</string>
+    <string name="sec_more_body">Yahan wohi raste hain, tafseel ke sath — phone ka apna font list, bina-zFont folder method, aur rooted phones ke liye system font.</string>
+    <string name="btn_phone_list">Open my phone font list</string>
 </resources>

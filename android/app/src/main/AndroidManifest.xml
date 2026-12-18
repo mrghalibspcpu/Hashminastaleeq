@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- So the app can tell whether a font installer (zFont) is already there,
+         and aim the hand-off straight at it. -->
+    <queries>
+        <package android:name="com.htetznaing.zfont2" />
+        <package android:name="com.htetznaing.zfont" />
+        <package android:name="com.transsion.magicfont" />
+        <package android:name="com.transsion.hithemes" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"

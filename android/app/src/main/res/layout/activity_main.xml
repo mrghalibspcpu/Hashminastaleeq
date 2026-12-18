@@ -33,6 +33,51 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#0E745C">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hero_label"
+                    android:textSize="11sp"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.08"
+                    android:textColor="#D5EFE6" />
+
+                <TextView
+                    android:id="@+id/heroSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/hero_sub"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="#EAF7F2" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/hero_button"
+                    android:textSize="15sp"
+                    app:backgroundTint="#FFFFFF"
+                    android:textColor="#0E745C" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:strokeColor="#E3E5EC"
@@ -151,7 +196,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/sec_font"
+                    android:text="@string/sec_more"
                     android:textStyle="bold"
                     android:textSize="16sp"
                     android:textColor="#16181F" />
@@ -159,32 +204,34 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/sec_font_body"
+                    android:text="@string/sec_more_body"
                     android:textSize="13sp"
                     android:layout_marginTop="4dp"
                     android:textColor="#4A4F5C" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnDirect"
+                    android:id="@+id/btnPhoneFont"
+                    style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="6dp"
+                    android:gravity="start|center_vertical"
+                    android:text="@string/btn_phone_list" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDirect"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start|center_vertical"
                     android:text="@string/btn_direct" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnPhoneFont"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="@string/btn_add_fonts" />
-
-                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSystem"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:gravity="start|center_vertical"
                     android:text="@string/btn_system" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
