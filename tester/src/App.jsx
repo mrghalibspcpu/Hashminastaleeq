@@ -311,8 +311,8 @@ function About() {
             <li><b>352</b><span>mapped characters</span></li>
             <li><b>2,048</b><span>units per em</span></li>
             <li><b>79,256</b><span>contours re-drawn</span></li>
-            <li><b>17.4 MB</b><span>TTF</span></li>
-            <li><b>6.8 MB</b><span>WOFF2</span></li>
+            <li><b>21.5 MB</b><span>TTF</span></li>
+            <li><b>8.0 MB</b><span>WOFF2</span></li>
           </ul>
         </div>
         <div className="card">

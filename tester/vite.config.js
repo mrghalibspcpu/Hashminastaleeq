@@ -29,14 +29,14 @@ function repoFonts() {
         if (asked === REFERENCE_ALIAS) {
           if (!fs.existsSync(REFERENCE_TTF)) return next()
           res.setHeader('Content-Type', 'font/ttf')
-          res.setHeader('Cache-Control', 'public, max-age=86400')
+          res.setHeader('Cache-Control', 'no-cache')
           return fs.createReadStream(REFERENCE_TTF).pipe(res)
         }
         const file = path.join(FONT_DIR, asked)
         if (!file.startsWith(FONT_DIR) || !fs.existsSync(file) ||
             !fs.statSync(file).isFile()) return next()
         res.setHeader('Content-Type', typeOf(file))
-        res.setHeader('Cache-Control', 'public, max-age=86400')
+        res.setHeader('Cache-Control', 'no-cache')
         fs.createReadStream(file).pipe(res)
       })
     },

@@ -124,63 +124,62 @@ def flatten_contours(contours, steps=None):
 # Rasteriser (non-zero winding, scanline, supersampled)
 # --------------------------------------------------------------------------
 def rasterize(polys, xmin, ymin, xmax, ymax, scale, ss=2):
+    """Non-zero winding scanline rasteriser.
+
+    All contours are accumulated into ONE winding field, so counters (holes)
+    of a glyph stay open. Filling each contour separately and unioning the
+    results would close every counter.
+    """
     w = max(1, int(np.ceil((xmax - xmin) * scale)))
     h = max(1, int(np.ceil((ymax - ymin) * scale)))
     W, H = w * ss, h * ss
-    cov = np.zeros((H, W), dtype=np.float32)
+
+    acc = np.zeros(H * W, dtype=np.float32)
+    touched = np.zeros(H, dtype=bool)
 
     for poly in polys:
         if len(poly) < 3:
             continue
         px = (poly[:, 0] - xmin) * scale * ss
         py = (ymax - poly[:, 1]) * scale * ss
-        # edge list
-        x0 = px
-        y0 = py
-        x1 = np.roll(px, -1)
-        y1 = np.roll(py, -1)
-        ymin_e = np.minimum(y0, y1)
-        ymax_e = np.maximum(y0, y1)
-        # winding direction
-        dirn = np.where(y1 > y0, 1.0, -1.0)
+
+        x0, y0 = px, py
+        x1, y1 = np.roll(px, -1), np.roll(py, -1)
         keep = np.abs(y1 - y0) > 1e-9
         x0, y0, x1, y1 = x0[keep], y0[keep], x1[keep], y1[keep]
-        ymin_e, ymax_e, dirn = ymin_e[keep], ymax_e[keep], dirn[keep]
         if len(x0) == 0:
             continue
 
-        row_start = int(max(0, np.floor(ymin_e.min())))
-        row_end = int(min(H - 1, np.ceil(ymax_e.max())))
-        if row_end < row_start:
+        dirn = np.where(y1 > y0, 1.0, -1.0)
+        ylo = np.minimum(y0, y1)
+        yhi = np.maximum(y0, y1)
+
+        # rows spanned by each edge
+        r_start = np.clip(np.floor(ylo - 0.5).astype(np.int64), 0, H - 1)
+        r_end = np.clip(np.ceil(yhi - 0.5).astype(np.int64), 0, H - 1)
+        counts = r_end - r_start + 1
+        total = int(counts.sum())
+        if total <= 0:
             continue
-        ys = np.arange(row_start, row_end + 1) + 0.5
-        # For each row, accumulate winding as sum over edges crossing that row
-        # vectorised: build crossings
-        order = np.argsort(ymin_e)
-        x0, y0, x1, y1, ymin_e, ymax_e, dirn = (
-            x0[order], y0[order], x1[order], y1[order], ymin_e[order], ymax_e[order], dirn[order])
 
-        acc = np.zeros((row_end - row_start + 1, W), dtype=np.float32)
-        for i in range(len(x0)):
-            ys_i, ye_i = ymin_e[i], ymax_e[i]
-            r0 = int(max(0, np.floor(ys_i - 0.5) - row_start))
-            r1 = int(min(row_end - row_start, np.ceil(ye_i - 0.5) - row_start))
-            if r1 < r0:
-                continue
-            yy = ys[r0:r1 + 1]
-            mask = (yy >= ys_i) & (yy < ye_i)
-            if not np.any(mask):
-                continue
-            yy = yy[mask]
-            t = (yy - y0[i]) / (y1[i] - y0[i])
-            xx = x0[i] + (x1[i] - x0[i]) * t
-            cols = np.clip(np.round(xx).astype(np.int64), 0, W - 1)
-            np.add.at(acc, (np.nonzero(mask)[0] + r0, cols), dirn[i])
+        edge_idx = np.repeat(np.arange(len(x0)), counts)
+        offsets = np.arange(total) - np.repeat(np.cumsum(counts) - counts, counts)
+        rows = r_start[edge_idx] + offsets
+        ys = rows + 0.5
+        # a crossing only counts for rows the edge really spans
+        ok = (ys >= ylo[edge_idx]) & (ys < yhi[edge_idx])
+        if not np.any(ok):
+            continue
+        rows, ys = rows[ok], ys[ok]
+        ei = edge_idx[ok]
+        t = (ys - y0[ei]) / (y1[ei] - y0[ei])
+        cols = np.clip(np.round(x0[ei] + (x1[ei] - x0[ei]) * t),
+                       0, W - 1).astype(np.int64)
+        np.add.at(acc, rows * W + cols, dirn[ei])
+        touched[rows] = True
 
-        inside = np.cumsum(acc, axis=1) != 0
-        cov[row_start:row_end + 1] += inside.astype(np.float32)
-
-    cov = (cov > 0).astype(np.float32)
+    acc = acc.reshape(H, W)
+    cov = (np.cumsum(acc, axis=1) != 0).astype(np.float32)
     if ss > 1:
         cov = cov.reshape(h, ss, w, ss).mean(axis=(1, 3))
     return cov

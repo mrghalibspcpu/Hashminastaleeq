@@ -8,8 +8,8 @@ and a React tester app to preview and compare it.
 
 | | |
 |---|---|
-| **Font file** | `fonts/HashmiNastaleeq-Regular.ttf` (18.2 MB) |
-| **Web file** | `fonts/HashmiNastaleeq-Regular.woff2` (7.1 MB) |
+| **Font file** | `fonts/HashmiNastaleeq-Regular.ttf` (21.5 MB) |
+| **Web file** | `fonts/HashmiNastaleeq-Regular.woff2` (8.0 MB) |
 | **Glyphs** | 19,658 (79,256 contours) |
 | **Mapped characters** | 352 |
 | **Units per em** | 2048 |
@@ -95,6 +95,11 @@ comparison sheet.
 
 *(Har joraay mein upar reference, neeche Hashmi Nastaleeq.)*
 
+Aur yeh **FreeType** se — wahi rasteriser jo browser aur operating system use
+karte hain, taake tasveer kisi apne code ke bug se mutasir na ho:
+
+![freetype](analysis/compare_freetype.png)
+
 ---
 
 ## 3. Install karna (Installing the font)
@@ -162,6 +167,7 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/render.py` | HarfBuzz shaping + apna rasteriser (testing ke liye) |
 | `tools/probe.py` | ek glyph ka reference vs Hashmi comparison |
 | `tools/verify.py` | structure + shaping parity + visual sheet |
+| `tools/ft_render.py` | **independent** renderer: HarfBuzz + FreeType |
 | `tools/specimen.py` | specimen sheet |
 
 Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
@@ -175,10 +181,10 @@ Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
 
 | Parameter | Value | Matlab |
 |---|---|---|
-| `spacing` | 21.5 units | points ke darmiyan faasla |
+| `spacing` | 18.5 units | points ke darmiyan faasla |
 | `detail_bias` | 3.2 | curvature par kitna points |
-| `sigma` | 1.9 units | hand smoothing |
-| `weight` | +1.2 units | ink gain |
+| `sigma` | 1.70 units | hand smoothing |
+| `weight` | +2.2 units | ink gain |
 | `contrast` | 6.0 units | nib ka directional contrast |
 | `nib_angle` | 66° | qalam ka zawiya |
 | `corner_thresh` | 50° | corner detection |
@@ -205,7 +211,66 @@ reference face ki licensing khud check kar lein.
 
 ---
 
-## 8. Repository layout
+## 8. Numbers ka matlab (What the numbers mean)
+
+Kai baar numbers dekh kar confusion hoti hai — yahan saaf tafseel hai:
+
+| Number | Kya hai |
+|---|---|
+| **19,658** | font mein **glyphs** (yahi reference font mein bhi hain — barabar) |
+| **352** | mapped characters (code points) |
+| **79,260 → 79,256** | contours: reference mein kitne the → Hashmi mein kitne re-draw hue |
+| **3,556,636 → 5,699,174** | total **points** (coordinate points) saare glyphs mein |
+| **107,878** | layout tables (GSUB/GPOS/GDEF) mein glyph **references** jo naye naamon par re-point hue |
+
+Yani glyph count **19,658 hi hai — ek bhi glyph "extra" add nahi hua**.
+Jo bare numbers hain (5.7 million, 1,07,878) wo *points* aur *references* hain,
+glyphs nahi. Points barhne ki wajah: Hashmi apni sampling par har curve ko
+denser points se likhta hai (smoother curves), is liye file 11 MB se 21.5 MB
+ho gayi.
+
+---
+
+## 9. Nastaleeq fonts aik jaise kyun lagte hain (Why they look alike)
+
+**Alvi Nastaleeq aur Jameel Noori Nastaleeq alag kyun hain?**
+
+Kyunki dono ek hi cheez follow karte hain: **nastaleeq ki calligraphic
+tradition** — wahi qalam, wahi zawiya, wahi proportion. Do fonts ek jaisi
+*tradition* follow karen to unka overall look qareeb aana fitri baat hai
+(bilkul jaise do Nastaliq calligraphers ki likhai milti hai, magar identical
+nahi hoti). Farq in cheezon mein hota hai:
+
+- har harf ke **curves aur contrast** ka exact naqsha,
+- **advance widths** aur word spacing (line kahan tootegi),
+- **ligature** aur contextual variant sets (kaun kaun se jore maujood hain),
+- **kasheeda** (justification) ka tareeqa,
+- marks/dots ki position, stroke ka weight, aur chhote detail.
+
+Practically: ek hi jumla dono fonts mein likhein aur line-break, word-spacing
+aur kuch letters ke joints compare karein — farq nazar aa jayega.
+
+**Copyright ka masla kyun nahi banta?**
+
+Aam tor par (aur yeh legal advice nahi, general baat hai):
+
+- **Typeface ka design** (harf ki shakl) zyada tar mulkon mein copyright se
+  protect nahi hota — kuch jaghon mein design patents/registered designs se
+  hota hai, aur unki shartein sakht hoti hain.
+- Jo protect hota hai wo **font software** hai — yani `ttf`/`otf` file: uski
+  outline data, hinting, tables, code. Usay copy karna, modify karke
+  redistribute karna — yeh license/copyright ke dayre mein aata hai.
+- Isi liye do companies ek jaisa dikhne wala nastaleeq bana sakti hain, magar
+  ek doosre ki **file** copy nahi kar sakti.
+
+Isi asool par yeh repo chalta hai: reference se **design study** ki gayi,
+lekin **koi outline data copy nahi hui** — har glyph dobara likha gaya. Phir
+bhi: agar aap isay commercial product mein bundle karna chahte hain to reference
+face ki licensing khud tasdeeq kar lein (dekhein section 7).
+
+---
+
+## 10. Repository layout
 
 ```
 Hashminastaleeq/
@@ -218,6 +283,7 @@ Hashminastaleeq/
 │   ├── render.py
 │   ├── probe.py
 │   ├── verify.py
+│   ├── ft_render.py
 │   ├── specimen.py
 │   └── requirements.txt
 ├── tester/                              ← React preview app
@@ -225,8 +291,10 @@ Hashminastaleeq/
 │   ├── index.html
 │   └── vite.config.js
 ├── analysis/                            ← generated sheets + build report
-│   ├── specimen.png
-│   ├── compare.png
+│   ├── specimen.png                     ← specimen sheet
+│   ├── compare.png                      ← our renderer: reference vs Hashmi
+│   ├── compare_freetype.png             ← FreeType (browser-grade) comparison
+│   ├── zoom.png                         ← large-size detail comparison
 │   └── build_report.json
 └── Jameel Noori Nastaleeq Regular.ttf   ← reference (for comparison only)
 ```

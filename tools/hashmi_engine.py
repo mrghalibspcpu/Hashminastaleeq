@@ -242,12 +242,12 @@ class Qalam:
 
     def __init__(self, upem=2048):
         self.upem = upem
-        self.spacing = 0.0105 * upem     # ~21.5 units between points
+        self.spacing = 0.00903 * upem    # ~18.5 units between points
         self.min_points = 10
-        self.max_points = 120
+        self.max_points = 150
         self.detail_bias = 3.2           # curvature-adaptive sampling strength
-        self.sigma = 1.9                 # hand smoothing, absolute units
-        self.weight = 1.2                # uniform ink gain
+        self.sigma = 1.70                # hand smoothing, absolute units
+        self.weight = 2.2                # uniform ink gain
         self.contrast = 6.0              # directional (nib) contrast
         self.nib_angle = np.radians(66.0)
         self.hole_weight_scale = 0.30
