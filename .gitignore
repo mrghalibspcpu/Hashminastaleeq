@@ -19,6 +19,7 @@ analysis/reauthor_cache.pkl
 analysis/layout.ttx
 analysis/_a.png
 analysis/_b.png
+analysis/_*.png
 analysis/*.ttx
 
 # editor / OS
