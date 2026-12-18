@@ -4,6 +4,12 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
+**Version 1.6** — **ek app, koi doosri app nahi**: Infinix / Tecno / itel par app
+khud phone ke font folder (SAF) mein font likh deti hai — zFont ko jo kaam
+**zFile / Shizuku** ke baghair nahi hota, woh yahan seedha ho jata hai. Folder
+picker khud khulta hai (already us folder par), aur naya font file khud likh
+diya jata hai. Naya launcher icon bhi (apne hi font ke ح se bana).
+
 **Version 1.5** — ek hi bara button: **“Apply on this phone”**. Font save hota hai
 aur seedha phone par maujood font-installer (zFont) ko chala jata hai, package par
 aim kiya hua (chooser nahi). Installer na ho to wohi tap folder route khol deta
@@ -26,7 +32,7 @@ mein aa jati hai (workflow: `.github/workflows/android.yml`).
 
 | Screen | Kaam |
 |---|---|
-| Home (sab se upar) | **“Apply on this phone”** — ek tap: save + zFont ko handover (ya folder route) |
+| Home (sab se upar) | **“Apply on this phone”** — ek tap: phone ka font folder ho to wahan seedha likhna, warna zFont handover, warna font list |
 | Home | apna Urdu text Hashmi Nastaleeq mein likhein/dekhein, size slider, 3 sample buttons |
 | Home → Export | `.ttf` ko **Downloads** mein save, ya `Share` se kisi bhi app (Canva, Word, WhatsApp) ko bhejna |
 | Home → **Advanced: direct apply** | Infinix/Tecno/itel: phone ka font folder chun kar us mein font likh deti hai (asli file ka backup, “Restore” se wapas) — phir My fonts apply karta hai |
