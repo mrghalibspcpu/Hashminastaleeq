@@ -4,6 +4,8 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
+**Version 1.1** — naya “Add to phone fonts (no root)” flow.
+
 **Download (sideload):**
 https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk
 
@@ -17,6 +19,7 @@ mein aa jati hai (workflow: `.github/workflows/android.yml`).
 |---|---|
 | Home | apna Urdu text Hashmi Nastaleeq mein likhein/dekhein, size slider, 3 sample buttons |
 | Home → Export | `.ttf` ko **Downloads** mein save, ya `Share` se kisi bhi app (Canva, Word, WhatsApp) ko bhejna |
+| Home → **Add to phone fonts (no root)** | font ko Downloads mein save karta hai, 4 taps ke steps dikhata hai, aur seedha phone ke font screen par le jata hai |
 | Home → Set up system font | root check, `Magisk module` banana (rooted), aur baghair root per-brand hidayat |
 
 ## System font: sach kya hai
@@ -29,9 +32,14 @@ Isi liye:
   `NotoNastaliqUrdu-Regular.ttf` ko Hashmi Nastaleeq se replace karta hai.
   Magisk → Modules → Install from storage → reboot. Poore phone par Urdu isi
   font mein dikhta hai. Uninstall: module hatayein + reboot.
-- **Bina root:** app preview, export, share deti hai; aur Samsung / Xiaomi /
-  Realme / Oppo / Vivo ke apne font stores ke steps dikhati hai (jahan woh
-  allow karte hain).
+- **Bina root, magar phone ka apna font picker maujood ho** (Infinix / Tecno /
+  itel “My Fonts”, Xiaomi Themes → Fonts, Realme / Oppo / Vivo Display → Font):
+  app font ko Downloads mein save karke seedha us screen par le jati hai — wahan
+  “+” tile se file chun kar apply kar dein. Yeh wohi tareeqa hai jo zFont
+  istemal karta hai (jahan font “Milkota” jaisi entry ban jata hai).
+- **Bina root aur stock Android (Pixel / Android One):** koi font picker nahi
+  hota, is liye system-wide change mumkin nahi — app preview/export/share deti
+  hai.
 
 Ye limitation Android ki hai, app ki nahi.
 
