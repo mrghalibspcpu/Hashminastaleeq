@@ -335,9 +335,9 @@ function About() {
           <p>
             <b>SIL Open Font License 1.1</b> — free for any use: websites, apps,
             books, print, embedding, modification, redistribution, commercial
-            projects too. The only conditions: keep the licence with the font,
-            do not sell the font on its own, and give a modified version a
-            different name.
+            projects too. The only conditions: keep the licence with the font
+            and do not sell the font on its own. If you publish a modified
+            version, giving it a new name is recommended.
           </p>
           <p>
             The code of this tester and of the font pipeline is MIT. The

@@ -384,8 +384,10 @@ code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
 
 - **Font** (`fonts/*.ttf`, `*.woff2`) — **SIL Open Font License 1.1**.
   Use, embed, modify, redistribute, commercial projects: sab allowed.
-  Font ko akela bech kar paisa nahi kamana; modified version ka naam badalna
-  hoga; licence text sath rakhna hoga. Poora text: [`OFL.txt`](OFL.txt).
+  Font ko akela bech kar paisa nahi kamana; licence text sath rakhna hoga;
+  modified version ko naya naam dena behtar hai (koi Reserved Font Name
+  declare nahi kiya gaya, is liye yeh shart nahi — recommendation hai).
+  Poora text: [`OFL.txt`](OFL.txt).
 - **Code** (`tools/`, `tester/`) — **MIT**, dekhein [`LICENSE`](LICENSE).
 - **Provenance aur ek imaandaar caveat** — [`NOTICE.md`](NOTICE.md).
 - Font ke andar bhi yehi licence likha hua hai (`name` IDs 0/13/14,

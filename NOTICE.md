@@ -15,8 +15,10 @@ Shartein sirf itni hain:
 1. font ke sath **OFL.txt** (licence) rakhna — credit bhi wahi hai,
 2. font ko **akela bech kar paisa nahi** kama sakte (usay kisi product ka hissa
    banane par paisa lena theek hai),
-3. modified version ka naam badal dein taake log confuse na hon (OFL ki shart
-   hai: apni copy ko "Hashmi Nastaleeq" ke bajaye kuch aur kahein),
+3. agar aap modified version aage share karein to usay naya naam dena behtar
+   hai (log confuse na hon). Hum ne koi **Reserved Font Name** declare nahi
+   kiya, is liye OFL technically naam ki paband nahi lagata — recommendation
+   hai, shart nahi,
 4. koi warranty nahi — jo hai jaisa hai waisa milta hai.
 
 ## Files and what covers them
