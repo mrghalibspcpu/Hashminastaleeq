@@ -4,7 +4,7 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
-**Version 1.1** — naya “Add to phone fonts (no root)” flow.
+**Version 1.3** — “Add to phone fonts (no root)” + **“Send to zFont”** (installer app ko file handover), aur saaf hidayat ke kaun sa rasta aap ke phone par chalega.
 
 **Download (sideload):**
 https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk
@@ -32,6 +32,9 @@ Isi liye:
   `NotoNastaliqUrdu-Regular.ttf` ko Hashmi Nastaleeq se replace karta hai.
   Magisk → Modules → Install from storage → reboot. Poore phone par Urdu isi
   font mein dikhta hai. Uninstall: module hatayein + reboot.
+- **Bina root, installer app (zFont waghera):** “Send to zFont” se file installer
+  ko chali jati hai; wahan *My Fonts → Import* se apply — wohi tareeqa jo pehle
+  kisi font ke sath chala tha.
 - **Bina root, magar phone ka apna font picker maujood ho** (Infinix / Tecno /
   itel “My Fonts”, Xiaomi Themes → Fonts, Realme / Oppo / Vivo Display → Font):
   app font ko Downloads mein save karke seedha us screen par le jati hai — wahan

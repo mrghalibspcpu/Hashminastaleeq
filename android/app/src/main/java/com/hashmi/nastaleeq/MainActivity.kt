@@ -85,11 +85,38 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(R.string.btn_open_fonts) { _, _ ->
                 if (!FontPickerHelper.open(this)) toast(getString(R.string.no_font_screen))
             }
-            .setNeutralButton(R.string.btn_open_downloads) { _, _ ->
-                FontPickerHelper.openDownloads(this)
+            .setNeutralButton(R.string.btn_send_font_app) { _, _ ->
+                sendToFontApp()
             }
             .setNegativeButton(R.string.close, null)
             .show()
+    }
+
+    /**
+     * Hands the font file to a font-installer app (zFont and friends) so the user
+     * can apply it exactly the way they applied their previous font.
+     */
+    private fun sendToFontApp() {
+        try {
+            val dir = File(cacheDir, "share").apply { mkdirs() }
+            val file = File(dir, "HashmiNastaleeq-Regular.ttf")
+            if (!file.exists()) {
+                FileOutputStream(file).use { out -> assets.open(fontAsset).use { it.copyTo(out) } }
+            }
+            val uri: Uri = FileProvider.getUriForFile(this, "$packageName.files", file)
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "font/ttf"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, "Hashmi Nastaleeq")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val zfont = packageManager.queryIntentActivities(intent, 0)
+                .firstOrNull { it.activityInfo.packageName.contains("zfont", true) }
+            if (zfont != null) intent.setPackage(zfont.activityInfo.packageName)
+            startActivity(Intent.createChooser(intent, getString(R.string.btn_send_font_app)))
+        } catch (e: Exception) {
+            toast("Share failed: ${e.message}")
+        }
     }
 
     /** Copy the bundled font into the user's Downloads folder. */
