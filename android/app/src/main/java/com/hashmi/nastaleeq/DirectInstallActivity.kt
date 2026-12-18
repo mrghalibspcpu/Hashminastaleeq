@@ -54,6 +54,7 @@ class DirectInstallActivity : AppCompatActivity() {
     private lateinit var btnCopyNew: MaterialButton
     private lateinit var btnRestore: MaterialButton
     private var treeUri: Uri? = null
+    private var autoInstall = false
 
     private val pickFolder =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -68,6 +69,7 @@ class DirectInstallActivity : AppCompatActivity() {
             }
             treeUri = uri
             prefs().edit().putString(KEY_TREE, uri.toString()).apply()
+            autoInstall = true
             refresh()
         }
 
@@ -106,6 +108,10 @@ class DirectInstallActivity : AppCompatActivity() {
 
         syncRestoreButton()
         refresh()
+
+        // First run: go straight to Android's folder picker, already aimed at the
+        // MagicFonts folder, so there is nothing to hunt for.
+        if (treeUri == null) chooseFolder()
     }
 
     // ---------------------------------------------------------------- step 1/2
@@ -169,6 +175,13 @@ class DirectInstallActivity : AppCompatActivity() {
         }
 
         btnCopyNew.visibility = if (root.canWrite()) View.VISIBLE else View.INVISIBLE
+
+        if (autoInstall) {
+            autoInstall = false
+            // The font the user downloaded in Hi Theme is the newest file here.
+            fonts.firstOrNull()?.let { writeFont(it) }
+            return
+        }
 
         list.addView(caption(getString(R.string.direct_pick)))
         val format = SimpleDateFormat("dd MMM HH:mm", Locale.US)
