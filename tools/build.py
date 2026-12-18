@@ -39,9 +39,10 @@ CACHE = os.path.join(ROOT, "analysis", "reauthor_cache.pkl")
 
 FAMILY = "Hashmi Nastaleeq"
 STYLE = "Regular"
-VERSION = "Version 1.001"
+VERSION = "Version 1.002"
 VENDOR_URL = "https://github.com/mrghalibspcpu/Hashminastaleeq"
-COPYRIGHT = ("Copyright (c) 2026 The Hashmi Nastaleeq Project Authors\n"
+AUTHOR = "Syed Sakhir Hashmi"
+COPYRIGHT = ("Copyright (c) 2026 Syed Sakhir Hashmi (Hashmi Nastaleeq Project)\n"
              "https://github.com/mrghalibspcpu/Hashminastaleeq")
 LICENSE_URL = "https://openfontlicense.org"
 LICENSE_DESC = (
@@ -312,13 +313,13 @@ def rebuild_name(font):
         (0, COPYRIGHT),
         (1, FAMILY),
         (2, STYLE),
-        (3, "Hashmi Nastaleeq; 1.000; HSHM; HashmiNastaleeq-Regular"),
+        (3, "Hashmi Nastaleeq; 1.002; HSHM; HashmiNastaleeq-Regular"),
         (4, "%s %s" % (FAMILY, STYLE)),
         (5, VERSION),
         (6, "HashmiNastaleeq-Regular"),
         (7, "Hashmi Nastaleeq is a project of the Hashmi type foundry."),
-        (8, "Hashmi"),
-        (9, "Hashmi"),
+        (8, AUTHOR),
+        (9, AUTHOR),
         (10, "Hashmi Nastaleeq — a Nastaleeq typeface for Urdu, drawn with the "
              "Hashmi qalam engine."),
         (11, VENDOR_URL),

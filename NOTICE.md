@@ -66,6 +66,19 @@ Font *designs* are treated differently from font *files* in most jurisdictions
 faces like Alvi and Jameel Noori can look alike and still coexist. Nothing here
 is legal advice.
 
+## Credits
+
+- **Typeface design, project and direction:** **Syed Sakhir Hashmi** — the font
+  is named after him. He is the copyright holder of this font software
+  (see `OFL.txt`).
+- **Outlines, engine and tooling:** drawn by the Hashmi qalam engine in
+  `tools/` — this repository.
+- **Comparison reference:** *Jameel Noori Nastaleeq*, credited to its own
+  author; used here only for side-by-side measurement.
+
+If you use, embed or redistribute this font, please keep the credit line
+“Hashmi Nastaleeq by Syed Sakhir Hashmi” with it.
+
 ## Thanks
 
 To the Urdu type community, and to the calligraphers whose tradition every

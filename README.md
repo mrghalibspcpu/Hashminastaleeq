@@ -22,7 +22,8 @@ and commercial use: install it, embed it in websites and apps, print with it.
 | **Mapped characters** | 352 |
 | **Units per em** | 2048 |
 | **Family / Style** | Hashmi Nastaleeq / Regular |
-| **Version** | 1.001 |
+| **Designer / author** | **Syed Sakhir Hashmi** |
+| **Version** | 1.002 |
 | **Licence** | **SIL Open Font License 1.1** (free for any use, commercial bhi) — `OFL.txt` |
 | **Code licence** | MIT (`LICENSE`) |
 
@@ -382,13 +383,28 @@ Hashminastaleeq/
 
 ---
 
-**Hashmi Nastaleeq** — free for any use: install it, embed it, ship it, sell the
-book you set in it. Font under the **SIL Open Font License 1.1** (`OFL.txt`),
+**Hashmi Nastaleeq** — a typeface by **Syed Sakhir Hashmi**. Free for any use:
+install it, embed it, ship it, sell the book you set in it. Font under the **SIL Open Font License 1.1** (`OFL.txt`),
 code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
 
 ---
 
-## 12. Licence (khulasa)
+## 12. Credits (shukriya)
+
+- **Typeface design, idea aur project:** **Syed Sakhir Hashmi** — font unhi ke
+  naam par hai, aur is font software ke copyright holder bhi wohi hain
+  (`OFL.txt`, font ke andar `name` ID 0/8/9 mein bhi likha hai).
+- **Outlines, engine aur tooling:** is repo ka Hashmi qalam engine
+  (`tools/hashmi_engine.py`) — sampling, spline fitting, tables, tester app.
+- **Reference face:** *Jameel Noori Nastaleeq* — apne musannif ki; yahan sirf
+  side-by-side naap aur comparison ke liye use hui.
+
+Agar aap font aage share karein to credit line sath rakhein:
+**“Hashmi Nastaleeq by Syed Sakhir Hashmi”**.
+
+---
+
+## 13. Licence (khulasa)
 
 - **Font** (`fonts/*.ttf`, `*.woff2`) — **SIL Open Font License 1.1**.
   Use, embed, modify, redistribute, commercial projects: sab allowed.

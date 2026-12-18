@@ -302,6 +302,15 @@ function About() {
       <h2 className="section-title">About Hashmi Nastaleeq</h2>
       <div className="about-grid">
         <div className="card">
+          <h3>Who made it</h3>
+          <p>
+            <b>Hashmi Nastaleeq</b> is a typeface by <b>Syed Sakhir Hashmi</b> —
+            the font is named after him and he holds the copyright of this font
+            software. Outlines, engine and tooling were drawn in this
+            repository with the Hashmi qalam engine.
+          </p>
+        </div>
+        <div className="card">
           <h3>What it is</h3>
           <p>
             Hashmi Nastaleeq is an Urdu Nastaleeq typeface drawn with the

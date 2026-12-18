@@ -1,5 +1,5 @@
-Copyright (c) 2026 The Hashmi Nastaleeq Project Authors
-(https://github.com/mrghalibspcpu/Hashminastaleeq)
+Copyright (c) 2026 Syed Sakhir Hashmi (Hashmi Nastaleeq Project)
+https://github.com/mrghalibspcpu/Hashminastaleeq
 
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
