@@ -400,7 +400,11 @@ source: [`android/`](android/) · CI: [`.github/workflows/android.yml`](.github/
 
 App kya karti hai:
 
-- **“Direct apply — no zFont”** (Infinix / Tecno / itel) — phone ka apna font
+- **Ek tap — “Apply on this phone”** (app ka sab se upar wala button): font
+  khud Downloads mein save hota hai aur seedha **zFont** khul jata hai (package
+  par aim, koi chooser nahi) — wahan sirf **Apply** dabana hai; zFont na ho to
+  wohi tap folder route khol deta hai,
+- **“Advanced: direct apply”** (Infinix / Tecno / itel, zFont ke baghair) — phone ka apna font
   screen jo fonts download karta hai, unhein
   `Android/data/com.transsion.magicfont/files/MagicFonts/download/fonts/en` mein
   rakhta hai. App us folder ko Android ke apne folder picker se khol kar aap ke
