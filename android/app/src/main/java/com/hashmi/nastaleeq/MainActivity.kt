@@ -26,11 +26,20 @@ class MainActivity : AppCompatActivity() {
 
         // Font installer apps the user may already have (see <queries> in the manifest).
         val FONT_APPS = listOf("com.htetznaing.zfont2", "com.htetznaing.zfont")
+
+        // Phones whose own font screen reads a folder we can write to (Infinix,
+        // Tecno, itel). There we do the whole job ourselves — no other app.
+        val FONT_FOLDER_APPS = listOf(
+            "com.transsion.magicfont",
+            "com.transsion.hithemes",
+            "com.transsion.theme"
+        )
     }
 
     private val fontAsset = "fonts/HashmiNastaleeq-Regular.ttf"
     private lateinit var typeface: Typeface
     private var fontApp: String? = null
+    private var hasFontFolder = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +47,7 @@ class MainActivity : AppCompatActivity() {
 
         typeface = Typeface.createFromAsset(assets, fontAsset)
         fontApp = installedFontApp()
+        hasFontFolder = FONT_FOLDER_APPS.any { installed(it) }
 
         val preview = findViewById<EditText>(R.id.preview)
         preview.typeface = typeface
@@ -65,7 +75,11 @@ class MainActivity : AppCompatActivity() {
 
         val heroSub = findViewById<TextView>(R.id.heroSub)
         heroSub.setText(
-            if (fontApp != null) R.string.hero_sub_zfont else R.string.hero_sub_direct
+            when {
+                hasFontFolder -> R.string.hero_sub_phone_folder
+                fontApp != null -> R.string.hero_sub_zfont
+                else -> R.string.hero_sub_direct
+            }
         )
 
         findViewById<MaterialButton>(R.id.btnHero).setOnClickListener { oneTap() }
@@ -98,13 +112,17 @@ class MainActivity : AppCompatActivity() {
      */
     private fun oneTap() {
         exportToDownloads(silent = true)
-        val app = fontApp
-        if (app != null) {
-            toast(getString(R.string.hero_hint_zfont))
-            sendToFontApp(app)
-        } else {
-            toast(getString(R.string.hero_hint_direct))
-            startActivity(Intent(this, DirectInstallActivity::class.java))
+        when {
+            // The phone keeps its fonts in a folder we can write to: do it all here.
+            hasFontFolder -> {
+                toast(getString(R.string.hero_hint_direct))
+                startActivity(Intent(this, DirectInstallActivity::class.java))
+            }
+            fontApp != null -> {
+                toast(getString(R.string.hero_hint_zfont))
+                sendToFontApp(fontApp)
+            }
+            else -> addToPhoneFonts()
         }
     }
 
@@ -222,17 +240,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** The installer app the user already has, if any (manifest <queries> lets us ask). */
-    private fun installedFontApp(): String? {
-        for (pkg in FONT_APPS) {
-            val found = try {
-                packageManager.getPackageInfo(pkg, 0)
-                true
-            } catch (e: Exception) {
-                false
-            }
-            if (found) return pkg
-        }
-        return null
+    private fun installedFontApp(): String? = FONT_APPS.firstOrNull { installed(it) }
+
+    private fun installed(pkg: String): Boolean = try {
+        packageManager.getPackageInfo(pkg, 0)
+        true
+    } catch (e: Exception) {
+        false
     }
 
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()

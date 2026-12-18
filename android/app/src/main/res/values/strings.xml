@@ -25,7 +25,7 @@
     <string name="sec_about">About</string>
     <string name="about_body">Hashmi Nastaleeq — 19,658 glyphs, full OpenType Urdu shaping. Free under the SIL Open Font License 1.1: use, embed, modify and share it, including in commercial work.</string>
     <string name="credit">Typeface by Syed Sakhir Hashmi</string>
-    <string name="version_line">App 1.5 · font 1.002 · OFL 1.1</string>
+    <string name="version_line">App 1.6 · font 1.002 · OFL 1.1</string>
     <string name="root_yes">Root detected — a Magisk module can be created.</string>
     <string name="root_no">No root — system-wide replacement needs root or your phone maker\'s own font store.</string>
     <string name="btn_magisk">Create Magisk module</string>
@@ -38,7 +38,7 @@
     <string name="steps_noroot">Every phone is different. Read the middle tile of “My Fonts” first:\n\n• If it is a “+” or “Add font” that opens a file browser, that phone accepts a local .ttf — tap “Add to phone fonts”, then “Open font settings”, pick HashmiNastaleeq-Regular.ttf and apply.\n\n• If it is a “More” tile that opens a font store (Infinix, Tecno, itel, many Realme/Oppo units), the phone only installs fonts from that store. Use a font installer app — the same way your previous font was installed: tap “Send to zFont”, then in zFont open My Fonts → Import / Add local font → pick HashmiNastaleeq-Regular.ttf → Apply. Our app only hands the file over; it cannot install it for you there.\n\n• Rooted phone (Magisk): use “Create Magisk module” above — that one really replaces the system Urdu font.\n\nHonest note: Android gives no ordinary app the right to set the system font. Anything that works without root is either the phone maker’s own font store or an installer app that uses its own trick.</string>
 
     <!-- Direct apply (Infinix / Tecno / itel) -->
-    <string name="btn_direct">Advanced: direct apply, no zFont (Infinix / Tecno)</string>
+    <string name="btn_direct">Direct install — koi doosri app nahi (Infinix / Tecno)</string>
     <string name="direct_title">Direct apply</string>
     <string name="direct_lead">For Infinix, Tecno and itel phones whose own font screen keeps its downloaded fonts in a folder. This app writes the font into that folder, so you do not need zFont at all — the phone own My fonts screen applies it.</string>
     <string name="direct_step1">1 · In Hi Theme / XTheme (or Settings → Theme &amp; lock screen) open Discovery → Font and download any one font. Do not apply it yet — it only needs to exist so the folder is created.</string>
@@ -71,6 +71,8 @@
     <string name="hero_button">Apply on this phone</string>
     <string name="hero_sub">Hi Theme, My Fonts — sab kuch ek hi jagah.</string>
     <string name="hero_sub_zfont">zFont is phone par maujood hai. Tap karein: app file bhej degi, aap zFont mein sirf “Apply” dabayein.</string>
+
+    <string name="hero_sub_phone_folder">Aap ke phone ka apna font folder mila. Tap karein: app font wahan likh degi — phir My fonts se Apply. Koi doosri app nahi.</string>
     <string name="hero_sub_direct">zFont nahi mila. Tap karein: app font phone ke apne font folder mein likh degi, phir My fonts se Apply.</string>
     <string name="hero_hint_zfont">zFont khul gaya — wahan Apply dabayein. Bas.</string>
     <string name="hero_hint_direct">Folder chunein (ek dafa), phir My fonts se Apply.</string>
