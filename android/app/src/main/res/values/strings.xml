@@ -7,7 +7,15 @@
     <string name="sample_default">اردو زبان بہت خوبصورت ہے</string>
     <string name="size_label">Size</string>
     <string name="sec_font">Font on this phone</string>
-    <string name="sec_font_body">Android phones lock the system Urdu font. With root (Magisk) this app can replace it in one step. Without root, use the in-app preview and the OEM steps below.</string>
+    <string name="sec_font_body">Two ways: on phones that ship their own font picker (Infinix, Tecno, itel, Xiaomi, Realme, Oppo, Vivo, Samsung) add the file and pick it — no root needed. On rooted phones the Magisk module replaces the system Urdu font properly.</string>
+    <string name="btn_add_fonts">Add to phone fonts (no root)</string>
+    <string name="sheet_title">Add Hashmi Nastaleeq to your phone</string>
+    <string name="sheet_body_saved">The font is saved as HashmiNastaleeq-Regular.ttf in Downloads.\n\n1. Tap “Open font settings”.\n2. In your phone’s font screen choose the “+” / “My Fonts” / “Add font” tile.\n3. Pick HashmiNastaleeq-Regular.ttf from Downloads.\n4. Apply it — Urdu text everywhere changes.</string>
+    <string name="sheet_body_failed">The font could not be saved automatically. Open the app’s Export section, save the .ttf, and add it from your phone’s font screen (the “+” tile).</string>
+    <string name="btn_open_fonts">Open font settings</string>
+    <string name="btn_open_downloads">Open Downloads</string>
+    <string name="close">Close</string>
+    <string name="no_font_screen">No font screen found — open Settings → Display → Fonts</string>
     <string name="btn_system">Set up system font</string>
     <string name="sec_export">Use it elsewhere</string>
     <string name="sec_export_body">Save the .ttf to your phone or share it with another app, a website, or a friend.</string>
@@ -26,5 +34,5 @@
     <string name="exported">Font saved to Downloads</string>
     <string name="module_ready">Module saved — open it with the Magisk app</string>
       <string name="steps_root">1. Tap “Create Magisk module” and save or share the zip.\n2. Open the Magisk app → Modules → Install from storage.\n3. Pick hashmi-nastaleeq-magisk.zip, flash it, then reboot.\n4. Urdu text everywhere on the phone now uses Hashmi Nastaleeq.\n\nTo undo: remove the module in Magisk and reboot.\n\nTip: take a screenshot of your home screen before and after — it is the easiest way to see the change.</string>
-    <string name="steps_noroot">Android keeps system fonts in a read-only partition, so no app can change them without root. Your realistic options:\n\n• Samsung — Settings → Display → Font size and style → Download fonts (Galaxy Store). Custom .ttf sideloading is blocked on One UI 3 and newer.\n• Xiaomi / Redmi — Themes → Fonts; some MIUI and HyperOS builds accept an imported .ttf.\n• Realme / Oppo / Vivo — Settings → Display → Font, if your model offers it.\n• Any phone, no root — use the font inside apps that let you choose one: Canva, CapCut, Word, or any website (see the web guide).\n• Want it system-wide for certain? Root with Magisk, then come back to this screen.\n\nMeanwhile this app draws your Urdu in Hashmi Nastaleeq — type in the preview on the first screen and compare it with the system font.</string>
+    <string name="steps_noroot">Most phones that are not rooted still have their own font picker — that is the easiest path:\n\n1. Tap “Add to phone fonts (no root)” on the first screen.\n2. The app saves HashmiNastaleeq-Regular.ttf to Downloads and shows two buttons.\n3. Tap “Open font settings”, then the “+” / “My Fonts” / “Add font” tile.\n4. Pick the file from Downloads and apply it. Urdu text changes everywhere.\n\nWhere the tile lives: Infinix / Tecno / itel → Settings → Display → Fonts → My Fonts (+). Xiaomi / Redmi → Themes → Fonts. Realme / Oppo / Vivo → Settings → Display → Font. Samsung → Settings → Display → Font size and style (Galaxy Store only).\n\nStock Android (Pixel, Android One) has no font picker at all: there, only root (Magisk) or an app-level font (Canva, Word, a browser via CSS) works.</string>
 </resources>
