@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use an Urdu Nastaleeq font on a website — CSS @font-face (copy-paste)</title>
+<meta name="description" content="Copy-paste CSS to add a Nastaleeq Urdu font to any website: @font-face with WOFF2, preload, unicode-range so Latin pages never download it, RTL and line-height tips.">
+<meta name="keywords" content="urdu font css, nastaleeq font website, @font-face urdu, rtl font line-height, woff2 urdu font, urdu webfont">
+<link rel="canonical" href="https://mrghalibspcpu.github.io/Hashminastaleeq/web.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use a Nastaleeq Urdu font on a website (@font-face)">
+<meta property="og:description" content="Copy-paste CSS, preload, unicode-range and RTL tips.">
+<meta property="og:url" content="https://mrghalibspcpu.github.io/Hashminastaleeq/web.html">
+<meta property="og:image" content="https://mrghalibspcpu.github.io/Hashminastaleeq/img/specimen.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use an Urdu Nastaleeq font on a website",
+  "description": "How to load a Nastaleeq webfont with @font-face, unicode-range, preload and correct RTL typography.",
+  "author": { "@type": "Person", "name": "Syed Sakhir Hashmi" },
+  "inLanguage": "en",
+  "about": { "@type": "SoftwareApplication", "name": "Hashmi Nastaleeq" }
+}
+</script>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hashmi Nastaleeq</a>
+    <a href="index.html#specimen">Specimen</a>
+    <a href="install.html">Install guide</a>
+    <a href="web.html">Use on a website</a>
+    <a href="compare.html">Compare</a>
+    <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download</a>
+  </div>
+</nav>
+
+<article class="wrap">
+
+  <h1>Use an Urdu Nastaleeq font on a website</h1>
+  <p class="lead">
+    Teen line ka CSS aur aap ki site par asli Nastaleeq. Neeche copy-paste code,
+    ek ahem trick (<code>unicode-range</code>) jo English pages par font download
+    hi nahi hone deti, aur RTL/line-height ki settings hain.
+  </p>
+  <p class="urdu-line" lang="ur" dir="rtl">ویب سائٹ پر اردو نستعلیق فونٹ لگانے کا طریقہ</p>
+
+  <h2>1. Font file rakhein</h2>
+  <p>
+    <b>WOFF2</b> file (10.7 MB) download karein aur apni site par
+    <code>/fonts/HashmiNastaleeq-Regular.woff2</code> jaisi jagah rakh dein.
+    WOFF2 browser ke liye sab se chhoti aur tez shakl hai — TTF ki zaroorat nahi.
+  </p>
+
+  <h2>2. @font-face likhein</h2>
+  <pre><code>@font-face {
+  font-family: "Hashmi Nastaleeq";
+  src: url("/fonts/HashmiNastaleeq-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;            /* text foran dikhe, font baad mein aaye */
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF,
+                 U+FB50-FDFF, U+FE70-FEFF, U+200C-200D, U+0640;
+}</code></pre>
+  <blockquote>
+    <b>Sab se kaam ki line:</b> <code>unicode-range</code>. Is ke baghair browser
+    yeh 10 MB font <b>har</b> page par download karega. Is ke sath browser font
+    sirf tab download karta hai jab page par Urdu characters hon — English pages
+    par kuch bhi extra load nahi hota.
+  </blockquote>
+
+  <h2>3. Urdu text par lagayein</h2>
+  <pre><code>/* sirf Urdu paragraphs par */
+[lang="ur"], .urdu {
+  font-family: "Hashmi Nastaleeq", "Noto Nastaliq Urdu", serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.1;      /* nastaleeq ko khuli lines chahiye */
+  font-feature-settings: "calt" 1, "rlig" 1;
+  word-spacing: 0.02em;
+}</code></pre>
+  <p>
+    <code>line-height: 2</code> se kam na rakhein — Nastaleeq ki neeche jaati
+    kasheedein aur doosri line ke dots takra jate hain. RTL ke liye
+    <code>direction: rtl</code> zaroori hai, warna punctuation ghalat jagah aata hai.
+  </p>
+
+  <h2>4. Pehli line ke liye preload (optional)</h2>
+  <pre><code>&lt;link rel="preload"
+      href="/fonts/HashmiNastaleeq-Regular.woff2"
+      as="font" type="font/woff2" crossorigin&gt;</code></pre>
+  <p>
+    Sirf us page par preload karein jahan Urdu hero text ho — har page par
+    preload karna faide ke bajaye nuqsan deta hai.
+  </p>
+
+  <h2>5. React / Next.js / Tailwind</h2>
+  <pre><code>/* globals.css */
+@font-face {
+  font-family: "Hashmi Nastaleeq";
+  src: url("/fonts/HashmiNastaleeq-Regular.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* Tailwind theme */
+fontFamily: { urdu: ['"Hashmi Nastaleeq"', '"Noto Nastaliq Urdu"', 'serif'] }</code></pre>
+
+  <h2>CMS / WordPress</h2>
+  <ol>
+    <li>WOFF2 ko <b>Appearance → Theme File Editor</b> se theme folder mein daalein (ya FTP se <code>/wp-content/themes/your-theme/fonts/</code>).</li>
+    <li>Upar wala <code>@font-face</code> <b>Additional CSS</b> mein paste karein.</li>
+    <li>Urdu post ke paragraph mein class <code>urdu</code> laga dein (block editor → Advanced → Additional CSS class).</li>
+  </ol>
+
+  <h2>File size ka masla</h2>
+  <p>
+    10.7 MB bara hai — lekin <code>unicode-range</code> ki wajah se woh sirf Urdu
+    text wale pages par utarta hai. Phir bhi chhota chahiye to subset bana lein
+    (sirf woh harf jo aap ki site par aate hain):
+  </p>
+  <pre><code>pip install fonttools brotli
+pyftsubset HashmiNastaleeq-Regular.ttf \
+  --text-file=urdu-words.txt \
+  --layout-features='*' --flavor=woff2 \
+  --output-file=hashmi-subset.woff2</code></pre>
+  <p class="note">
+    Nastaleeq fonts mein ligatures bohat zyada hote hain, is liye subset utna
+    chhota nahi hota jitna Latin fonts mein hota hai — poora alphabet rakhne par
+    file phir bhi MBs mein rehti hai. Sab se aasan hal: poori file +
+    <code>unicode-range</code>.
+  </p>
+
+  <h2>CDN se load karna</h2>
+  <p>
+    Self-host karna behtar hai (tez + control). Agar aap GitHub se serve karna
+    chahein to jsDelivr raw file de sakta hai:
+  </p>
+  <pre><code>src: url("https://cdn.jsdelivr.net/gh/mrghalibspcpu/Hashminastaleeq@v1.002/fonts/HashmiNastaleeq-Regular.woff2") format("woff2");</code></pre>
+  <p class="note">
+    CDN par bari files par limits ho sakti hain — agar 404 aaye to file apni site
+    par rakh lein.
+  </p>
+
+  <h2>Checklist</h2>
+  <ul>
+    <li>WOFF2 (TTF nahi) — 10.7 MB</li>
+    <li><code>unicode-range</code> lagaya — English pages par download nahi hoga</li>
+    <li><code>line-height ≥ 2</code>, <code>direction: rtl</code></li>
+    <li><code>font-display: swap</code> — text kabhi invisible nahi rehta</li>
+    <li>Fallback: <code>"Noto Nastaliq Urdu", serif</code></li>
+  </ul>
+
+  <p>
+    <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download the WOFF2</a>
+    <a class="btn ghost" href="index.html">Back to the font page</a>
+  </p>
+
+</article>
+
+<footer>
+  <div class="wrap">
+    <p>Hashmi Nastaleeq · SIL OFL 1.1 · Typeface by <b>Syed Sakhir Hashmi</b></p>
+  </div>
+</footer>
+
+</body>
+</html>
