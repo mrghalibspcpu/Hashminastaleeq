@@ -270,7 +270,49 @@ face ki licensing khud tasdeeq kar lein (dekhein section 7).
 
 ---
 
-## 10. Repository layout
+## 10. Similarity: Jameel Noori se kitna match hai (measured)
+
+"Match" ka andaza lagane ki bajaye maine **naapa** hai. Dono fonts ko usi
+pipeline se draw kiya jata hai jo browser/OS istemal karte hain — **HarfBuzz**
+(shaping) + **FreeType** (rasterising) — phir dono ki syahi (ink) ka overlap
+nikala gaya: `IoU = milta hua ink / kul ink`. 1.0 = bilkul same pixels.
+
+| Measure | Result | Matlab |
+|---|---|---|
+| Character coverage | **100%** (352/352) | reference ka har mapped character Hashmi mein bhi maujood hai |
+| Identical word breaking | **100%** (12/12 lines) | shaped glyph run aur advance widths bilkul same — line wahi tootegi |
+| Urdu letter shapes | **91.4%** mean, 92.0% median, 86.8% 10th percentile | har harf ki shakl ka ink overlap |
+| Whole words | **84.0%** mean, 82.4% median | poore jumlon ka ink overlap (12 sample lines) |
+
+Hisse ke hisab se (345 naape gaye characters):
+
+- **243 / 345** characters 90% se ooper
+- **52** characters 95% se ooper, **191** characters 90–95%
+- sab se kam: `@` 61%, `M` 76%, `#` 77% — ye Latin/symbols hain, Urdu nahi;
+  Urdu harfon mein sab se neeche `ق` 86%, `ا` 88%, `ر` 88% hain
+- sab se zyada: `ے` 96%, `ب` 96%, `ھ` 95%, `ت` 95%, `ں` 95%
+- harf ki bulbulein (counters), dots aur joints dono fonts mein saaf khuli hain
+
+Word-level number (84%) kam is liye lagta hai kyunki IoU sakht naap hai: patli
+stroke mein 1 pixel ka farq hi overlap gira deta hai. Badee ka nateeja:
+
+- **layout 100% same** — jumla wahi jagah se tootta hai, word-spacing same
+  (word ki ink bounding box taqreeban pixel-perfect: 650×100 vs 649×100),
+  ink density bhi same (12.5% vs 12.8%),
+- **shakl qareeb magar identical nahi** — curves, contrast aur stroke ka
+  thora sa farq baqi hai. Yehi wajah hai ke 100% "same" dawa nahi karta.
+
+Yeh naap dobara chalane ke liye:
+
+```bash
+python3 tools/similarity.py      # → analysis/similarity.json + analysis/similarity.png
+```
+
+![similarity](analysis/similarity.png)
+
+---
+
+## 11. Repository layout
 
 ```
 Hashminastaleeq/

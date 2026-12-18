@@ -160,6 +160,13 @@ function Compare(props) {
       <SampleBar text={props.text} setText={props.setText} />
       <TextPane {...props} font="Hashmi Nastaleeq" editable />
 
+      <div className="sim-strip">
+        <div><b>100%</b><span>characters covered (352/352)</span></div>
+        <div><b>100%</b><span>identical word breaks</span></div>
+        <div><b>91.4%</b><span>letter ink overlap</span></div>
+        <div><b>84.0%</b><span>whole-word ink overlap</span></div>
+      </div>
+
       <div className="compare-grid">
         <div className="compare-col">
           <div className="compare-head">
