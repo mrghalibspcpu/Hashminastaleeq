@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SAMPLES, LETTERS, MAPPED, hex, ch } from './data.js'
+import {
+  SAMPLES as SAMPLES_AR,
+  LETTERS as LETTERS_AR,
+  MAPPED as MAPPED_AR,
+} from './data-qalmi.js'
+
+const URDU_DATA = { samples: SAMPLES, letters: LETTERS, mapped: MAPPED }
+const ARABIC_DATA = { samples: SAMPLES_AR, letters: LETTERS_AR, mapped: MAPPED_AR }
 
 const FACES = {
   regular: {
@@ -18,6 +26,8 @@ const FACES = {
     woff2Size: '10.7 MB',
     letterIoU: '99.3%',
     wordIoU: '99.4%',
+    covered: '352/352',
+    data: URDU_DATA,
   },
   kasheeda: {
     key: 'kasheeda',
@@ -35,6 +45,28 @@ const FACES = {
     woff2Size: '7.1 MB',
     letterIoU: '99.3%',
     wordIoU: '99.4%',
+    covered: '352/352',
+    data: URDU_DATA,
+  },
+  qalmi: {
+    key: 'qalmi',
+    label: 'Qalmi Arabic',
+    urdu: 'هاشمي قلمي عربي',
+    script: 'a naskh Arabic typeface for the Qur’an',
+    name: 'Hashmi Qalmi Arabic',
+    refName: 'Al Qalam Quran Majeed',
+    cssFamily: "'Hashmi Qalmi Arabic'",
+    cssRef: "'Al Qalam Quran Majeed'",
+    ttf: '/fonts/HashmiQalmiArabic-Regular.ttf',
+    woff2: '/fonts/HashmiQalmiArabic-Regular.woff2',
+    glyphs: '2,188',
+    version: 'v1.000',
+    ttfSize: '2.1 MB',
+    woff2Size: '0.6 MB',
+    letterIoU: '99.1%',
+    wordIoU: '99.6%',
+    covered: '618/618',
+    data: ARABIC_DATA,
   },
 }
 
@@ -54,7 +86,7 @@ function Header({ onJump, face, faceKey, setFaceKey }) {
         <div className="brand-text">
           <h1>{face.name}</h1>
           <p className="brand-sub">
-            {face.urdu} — a Nastaleeq typeface for Urdu
+            {face.urdu} — {face.script || 'a Nastaleeq typeface for Urdu'}
             <span className="pill">{face.version}</span>
           </p>
         </div>
@@ -129,11 +161,11 @@ function Controls({
 }
 
 /* ------------------------------------------------------------------ */
-function SampleBar({ text, setText }) {
+function SampleBar({ text, setText, samples }) {
   return (
     <div className="sample-bar">
       <span className="sample-label">Samples</span>
-      {SAMPLES.map((s) => (
+      {samples.map((s) => (
         <button key={s.id} className="chip" onClick={() => setText(s.text)}>
           {s.label}
         </button>
@@ -179,10 +211,11 @@ function TextPane({ text, onChange, font, size, lineHeight, theme, weight,
 function Preview(props) {
   return (
     <section className="stack">
-      <SampleBar text={props.text} setText={props.setText} />
+      <SampleBar text={props.text} setText={props.setText}
+        samples={props.face.data.samples} />
       <TextPane {...props} font={props.face.cssFamily} editable />
       <p className="hint">
-        Type Urdu above — the panel uses <b>{props.face.name}</b> with the same
+        Type above — the panel uses <b>{props.face.name}</b> with the same
         OpenType shaping features (curs, init/medi/fina, rlig, calt) as a
         professional Nastaleeq face.
       </p>
@@ -204,11 +237,12 @@ function Compare(props) {
   }
   return (
     <section className="stack">
-      <SampleBar text={props.text} setText={props.setText} />
+      <SampleBar text={props.text} setText={props.setText}
+        samples={face.data.samples} />
       <TextPane {...props} font={face.cssFamily} editable />
 
       <div className="sim-strip">
-        <div><b>100%</b><span>characters covered (352/352)</span></div>
+        <div><b>100%</b><span>characters covered ({face.covered})</span></div>
         <div><b>100%</b><span>identical word breaks</span></div>
         <div><b>{face.letterIoU}</b><span>letter ink overlap</span></div>
         <div><b>{face.wordIoU}</b><span>whole-word ink overlap</span></div>
@@ -249,7 +283,7 @@ function Compare(props) {
 }
 
 /* ------------------------------------------------------------------ */
-function Forms({ size }) {
+function Forms({ size, face }) {
   return (
     <section className="stack">
       <h2 className="section-title">Contextual forms</h2>
@@ -271,7 +305,7 @@ function Forms({ size }) {
             </tr>
           </thead>
           <tbody>
-            {LETTERS.map(([letter, name, joins]) => (
+            {face.data.letters.map(([letter, name, joins]) => (
               <tr key={name}>
                 <td className="cell-name">{letter}</td>
                 <td style={{ fontSize: size * 0.62 }}>{letter}</td>
@@ -290,21 +324,22 @@ function Forms({ size }) {
 }
 
 /* ------------------------------------------------------------------ */
-function GlyphMap({ size }) {
+function GlyphMap({ size, face }) {
   const [sel, setSel] = useState(null)
   const [filter, setFilter] = useState('all')
 
+  const mapped = face.data.mapped
   const list = useMemo(() => {
-    if (filter === 'urdu') return MAPPED.filter((c) => c >= 0x600 && c <= 0x6ff)
-    if (filter === 'latin') return MAPPED.filter((c) => c < 0x600)
-    return MAPPED
-  }, [filter])
+    if (filter === 'urdu') return mapped.filter((c) => c >= 0x600 && c <= 0x6ff)
+    if (filter === 'latin') return mapped.filter((c) => c < 0x600)
+    return mapped
+  }, [filter, mapped])
 
   return (
     <section className="stack">
       <h2 className="section-title">Glyph map</h2>
       <p className="section-sub">
-        Every code point the font maps — {MAPPED.length} characters. Click one
+        Every code point the font maps — {mapped.length} characters. Click one
         to inspect it.
       </p>
       <div className="filter-bar">
@@ -423,7 +458,7 @@ export default function App() {
   const [tab, setTab] = useState('preview')
   const [faceKey, setFaceKey] = useState('regular')
   const face = FACES[faceKey]
-  const [text, setText] = useState(SAMPLES[0].text)
+  const [text, setText] = useState(FACES.regular.data.samples[0].text)
   const [size, setSize] = useState(52)
   const [lineHeight, setLineHeight] = useState(2.1)
   const [theme, setTheme] = useState('paper')
@@ -439,6 +474,7 @@ export default function App() {
     root.style.setProperty('--nastaleeq-ref', face.cssRef)
     setReady(false)
     setRefReady(null)
+    setText(face.data.samples[0].text)
     if (document.fonts) {
       document.fonts.load('48px ' + face.cssFamily).finally(() => setReady(true))
       document.fonts.load('48px ' + face.cssRef)
@@ -488,8 +524,8 @@ export default function App() {
 
         {tab === 'preview' && <Preview {...props} />}
         {tab === 'compare' && <Compare {...props} />}
-        {tab === 'forms' && <Forms size={size} />}
-        {tab === 'glyphs' && <GlyphMap size={Math.max(28, size * 0.7)} />}
+        {tab === 'forms' && <Forms size={size} face={face} />}
+        {tab === 'glyphs' && <GlyphMap size={Math.max(28, size * 0.7)} face={face} />}
         {tab === 'about' && <About face={face} />}
       </main>
 
