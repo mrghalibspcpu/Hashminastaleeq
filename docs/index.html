@@ -200,25 +200,22 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
   </section>
 
   <section id="android">
-    <h2>Android app</h2>
+    <h2>Use it on Android</h2>
     <p>
-      A small companion app for Android: it shows your own Urdu text in Hashmi
-      Nastaleeq, saves the <code>.ttf</code> to Downloads, shares it with other
-      apps, and — on rooted phones — builds a <b>Magisk module</b> that replaces
-      Android’s system Urdu font in one flash.
+      Android keeps system fonts on a read-only partition, so <b>no ordinary app
+      can replace the phone-wide font</b>. Without root there are only two doors:
+      the phone maker’s own font screen, or a font installer app.
     </p>
     <p class="cta">
-      <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk">Download the APK (32 MB)</a>
-      <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/tree/main/android">Source of the app</a>
+      <a class="btn" href="install.html#android">Android install guide</a>
+      <a class="btn ghost" href="fonts/HashmiNastaleeq-Regular.ttf">Download the .ttf</a>
     </p>
     <p class="small">
-      <b>Honest note:</b> Android keeps system fonts on a read-only partition, so
-      no app can change the phone-wide font without root. Without root the app
-      still previews the font and explains the per-brand options (Samsung,
-      Xiaomi, Realme, Oppo, Vivo) where the manufacturer allows it. With Magisk
-      root, the module does replace the system Urdu font properly.
-      Install the APK with “Install unknown apps” allowed for your browser or
-      file manager.
+      <b>Honest note:</b> on Samsung, Xiaomi, Realme, Oppo and Vivo the font
+      screen lists the store’s own fonts; an import option, where it exists,
+      takes the <code>.ttf</code>. On stock Android (Pixel, Motorola, Nokia)
+      nothing changes the system font without root — there the font is still
+      usable in Word, Canva, video editors and on the web.
     </p>
   </section>
 
@@ -232,10 +229,6 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
       <a class="card-link" href="web.html">
         <b>Use it on a website</b>
         <span>Copy-paste <code>@font-face</code>, the <code>unicode-range</code> trick so English pages never download it, and RTL tips.</span>
-      </a>
-      <a class="card-link" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk">
-        <b>Android app (APK)</b>
-        <span>Preview the font on your phone, save or share the .ttf, and install it as the system Urdu font on rooted devices.</span>
       </a>
       <a class="card-link" href="compare.html">
         <b>Compare with Jameel Noori &amp; Alvi</b>
