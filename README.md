@@ -369,6 +369,7 @@ ka doosra style:
 | WOFF2 | 10.7 MB | 7.1 MB |
 | Glyphs | 19,658 | 19,671 |
 | Version | 1.002 | 1.003 |
+| Page | [index.html](https://mrghalibspcpu.github.io/Hashminastaleeq/) | [kasheeda.html](https://mrghalibspcpu.github.io/Hashminastaleeq/kasheeda.html) |
 | Reference it tracks | `Jameel Noori Nastaleeq Regular.ttf` | `Jameel-Noori-Nastaleeq-Kasheeda.ttf` |
 
 Naap (HarfBuzz + FreeType, wahi pipeline jo browser chalata hai):
