@@ -65,6 +65,14 @@
             android:textIsSelectable="true" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnThemeFont"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/direct_theme_font" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPick"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

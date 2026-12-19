@@ -110,4 +110,8 @@
     <string name="module_failed_title">Module khud install nahi ho saka</string>
     <string name="module_failed_body">Root manager ne jawab nahi diya. Neeche “Share module” se zip root manager ko bhej dein aur wahan se install karein.\n\nJawab: %1$s</string>
     <string name="reboot_now">Abhi reboot karein</string>
+    <string name="direct_theme_font">Hi Theme mein font khol kar import karein (try)</string>
+    <string name="direct_theme_no">Is phone ka theme app font file accept nahi karta. Neeche wala folder rasta istemal karein.</string>
+    <string name="direct_create">Yeh folder khaali hai — app khud MagicFonts ka structure bana de</string>
+    <string name="direct_create_failed">Folder nahi ban saka (%1$s). Android ne us jagah likhne ki ijazat nahi di.</string>
 </resources>
