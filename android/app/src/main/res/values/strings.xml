@@ -1,117 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Hashmi Nastaleeq</string>
-    <string name="install_title">System font</string>
-    <string name="tagline">Urdu nastaleeq for your phone — by Syed Sakhir Hashmi</string>
-    <string name="sample_label">Preview</string>
+    <string name="tagline">Urdu Nastaliq for Android · by Syed Sakhir Hashmi</string>
+    <string name="version_line">App 1.12 · font 1.002 · SIL OFL 1.1</string>
+
+    <!-- Preview -->
+    <string name="sample_label">Type and preview</string>
     <string name="sample_default">اردو زبان بہت خوبصورت ہے</string>
     <string name="size_label">Size</string>
+    <string name="preview_hint">Type here — English and Urdu both render in Hashmi Nastaleeq</string>
+
+    <!-- Primary action -->
+    <string name="hero_label">Set as phone font</string>
+    <string name="hero_button">Install on this phone</string>
+    <string name="hero_sub">Adds the font to your phone\'s own font folder, then applies it from the system font screen. Nothing else is touched.</string>
+    <string name="hero_sub_phone_folder">Your phone has its own font folder. The app puts Hashmi Nastaleeq there and the system font screen applies it — no other app needed.</string>
+    <string name="hero_sub_zfont">A font installer is already on this phone. Tap and it opens with the font ready to apply.</string>
+    <string name="hero_sub_direct">Tap to continue — the app will show what this phone supports.</string>
+    <string name="hero_hint_direct">Choose the font folder once, then apply from the system font screen.</string>
+    <string name="hero_hint_zfont">Font installer opened — tap Apply there.</string>
+
+    <!-- Sections -->
+    <string name="sec_more">This phone</string>
+    <string name="sec_more_body">Check what the system allows, open the phone\'s font screen, or inspect which font packages are installed.</string>
     <string name="sec_font">Font on this phone</string>
-    <string name="sec_font_body">Two ways: on phones that ship their own font picker (Infinix, Tecno, itel, Xiaomi, Realme, Oppo, Vivo, Samsung) add the file and pick it — no root needed. On rooted phones the Magisk module replaces the system Urdu font properly.</string>
-    <string name="btn_add_fonts">Add to phone fonts (no root)</string>
-    <string name="sheet_title">Add Hashmi Nastaleeq to your phone</string>
-    <string name="sheet_body_saved">Saved as HashmiNastaleeq-Regular.ttf in Downloads.\n\nRoute 1 — Infinix / Tecno / itel: close this and tap “Direct apply — no zFont”. The app writes the font into the Hi Theme font folder, so the My fonts screen applies it and zFont is not needed.\n\nRoute 2 — zFont (works on phones where the Fonts screen only has a “More” tile that opens a store): tap “Send to zFont”, then in zFont open My Fonts → Import / Add local font → pick the file → Apply.\n\nRoute 3 — built-in picker (only if your Fonts screen has an “Add font” / “+” that opens a file browser): tap “Open font settings”, choose “+”, pick HashmiNastaleeq-Regular.ttf from Downloads, apply.\n\nRoute 4 — rooted phones: the Magisk module replaces the system Urdu font properly.</string>
-    <string name="sheet_body_failed">The font could not be saved automatically. Open the app’s Export section, save the .ttf, and add it from your phone’s font screen (the “+” tile).</string>
-    <string name="btn_open_fonts">Open font settings</string>
-    <string name="btn_send_font_app">Send to zFont</string>
-    <string name="btn_open_downloads">Open Downloads</string>
-    <string name="close">Close</string>
-    <string name="no_font_screen">No font screen found — open Settings → Display → Fonts</string>
-    <string name="btn_system">Set up system font</string>
-    <string name="sec_export">Use it elsewhere</string>
-    <string name="sec_export_body">Save the .ttf to your phone or share it with another app, a website, or a friend.</string>
-    <string name="btn_export">Save .ttf to Downloads</string>
-    <string name="btn_share">Share the font</string>
+    <string name="sec_font_body">Android keeps system fonts on a read-only partition. The app works through the phone maker\'s own font engine, or through root.</string>
+    <string name="sec_export">Use it anywhere</string>
+    <string name="sec_export_body">Render text as a Nastaliq image for WhatsApp and Instagram, or save and share the font file itself.</string>
     <string name="sec_about">About</string>
-    <string name="about_body">Hashmi Nastaleeq — 19,658 glyphs, full OpenType Urdu shaping. Free under the SIL Open Font License 1.1: use, embed, modify and share it, including in commercial work.</string>
+    <string name="about_body">Hashmi Nastaleeq — 19,658 glyphs, full OpenType Urdu shaping, plus Latin. Free under the SIL Open Font License 1.1: use, embed, modify and share it, including in commercial work.</string>
     <string name="credit">Typeface by Syed Sakhir Hashmi</string>
-    <string name="version_line">App 1.6 · font 1.002 · OFL 1.1</string>
-    <string name="root_yes">Root detected — a Magisk module can be created.</string>
-    <string name="root_no">No root — system-wide replacement needs root or your phone maker\'s own font store.</string>
-    <string name="btn_magisk">Create Magisk module</string>
-    <string name="btn_help">How to apply it</string>
-    <string name="steps_title">Steps</string>
-    <string name="ok">Done</string>
-    <string name="exported">Font saved to Downloads</string>
-    <string name="module_ready">Module saved — open it with the Magisk app</string>
-      <string name="steps_root">1. Tap “Create Magisk module” — on Magisk, KernelSU or APatch the module installs by itself.\n2. Reboot (the app offers it).\n3. Bas — poore phone par Urdu Hashmi Nastaleeq mein: settings, WhatsApp, har app.\n\nUndo: root manager mein module hata kar reboot.\n\nTip: reboot se pehle home screen ka screenshot le lein — farq turant nazar aata hai.</string>
-    <string name="steps_noroot">Every phone is different. Read the middle tile of “My Fonts” first:\n\n• If it is a “+” or “Add font” that opens a file browser, that phone accepts a local .ttf — tap “Add to phone fonts”, then “Open font settings”, pick HashmiNastaleeq-Regular.ttf and apply.\n\n• If it is a “More” tile that opens a font store (Infinix, Tecno, itel, many Realme/Oppo units), the phone only installs fonts from that store. Use a font installer app — the same way your previous font was installed: tap “Send to zFont”, then in zFont open My Fonts → Import / Add local font → pick HashmiNastaleeq-Regular.ttf → Apply. Our app only hands the file over; it cannot install it for you there.\n\n• Rooted phone (Magisk): use “Create Magisk module” above — that one really replaces the system Urdu font.\n\nHonest note: Android gives no ordinary app the right to set the system font. Anything that works without root is either the phone maker’s own font store or an installer app that uses its own trick.</string>
 
-    <!-- Direct apply (Infinix / Tecno / itel) -->
-    <string name="btn_direct">Install into my phone font folder</string>
-    <string name="direct_title">Install into the phone font folder</string>
-    <string name="direct_lead">Har brand ka font screen apna folder istemal karta hai. App usi folder mein sirf apni alag file rakhti hai (aap ka mojooda font chhoota nahi), phir phone ka font screen usay dikha sakta hai. Folder ka pata ho to seedha chun lein; na ho to app “Check what this phone can do” se pata kar leti hai.</string>
-    <string name="direct_step1">1 · Koi naya font download karne ki zaroorat nahi. Agar folder mein pehle se ek font hai (Milkota, ya jo bhi aap ne kabhi lagaya), bas usi ka folder chun lein.</string>
-    <string name="direct_open_theme">Open the phone font screen</string>
-    <string name="direct_step2">2 · “Select the folders” dabayein aur apne phone ka font folder chunein. Misaal: Tecno/Infinix → Android/data/com.transsion.magicfont/files/MagicFonts; Xiaomi → MIUI/theme; Samsung → SamsungFonts; Oppo/Realme/Vivo → app ka font folder. Pata na ho to koi bhi folder chun lein — app khud MagicFonts wala structure bana deti hai. <b>Use this folder</b> → Allow.</string>
-    <string name="direct_pick_folder">Select the folders</string>
-    <string name="direct_no_folder">No folder chosen yet. Tap “Select the folders”.</string>
-    <string name="direct_folder">Checked: %1$s\n\nApp ne neeche har woh folder dikhaya hai jahan fonts milte hain.</string>
-    <string name="direct_denied">This folder is not readable. Choose it again with the picker and allow access.</string>
-    <string name="direct_empty">Is folder ke andar koi .ttf nahi mila. Picker se ek level upar (MagicFonts ya Android/data) chun kar dobara koshish karein.</string>
-    <string name="direct_pick">Fonts found here:</string>
-    <string name="direct_folder_line">%1$s  ·  %2$d font</string>
-    <string name="direct_add_here">Add Hashmi Nastaleeq to this folder</string>
-    <string name="direct_replace_hint">Replace one of these instead (advanced)</string>
-    <string name="direct_added_title">Added — nothing was overwritten</string>
-    <string name="direct_added_body">HashmiNastaleeq.ttf is now in that folder (%1$d KB). Aap ke purane fonts waise hi hain.\n\nAb: Hi Theme → menu → My fonts. Agar “HashmiNastaleeq” list mein aaye to tap → Apply.\n\nNazar na aaye? Phir “Replace one of these instead” istemal karein — asli file ka backup app ke andar reh jata hai aur “Restore” se wapas aa jati hai.</string>
-    <string name="direct_replace_title">Replace “%1$s”?</string>
-    <string name="direct_confirm_title">Which font to replace?</string>
-    <string name="direct_confirm_body">Is font ki file Hashmi Nastaleeq se badal di jayegi. Asli file app ke andar backup ho jati hai, “Restore the original font file” se wapas aa jati hai.\n\nBaad mein: Hi Theme → My fonts → “%1$s” → Apply.</string>
-    <string name="direct_confirm_yes">Replace</string>
-    <string name="direct_confirm_no">Add a new file instead</string>
-    <string name="direct_done_title">Done — font is in place</string>
-    <string name="direct_done_body">“%1$s” is now Hashmi Nastaleeq (%2$d KB).\n\nFinish in the phone own app: Hi Theme → menu → My fonts → tap “%1$s” → Apply.</string>
-    <string name="direct_write_failed_title">Could not write the file</string>
-    <string name="direct_write_failed">Android did not allow writing into that folder: %1$s\n\nFolder dobara chunein, ya “Share folder report” bhej dein taake main us phone ke mutabiq rasta bata sakoon.</string>
-    <string name="direct_report">Share folder report (for support)</string>
-    <string name="direct_restore">Restore the original font file</string>
-    <string name="direct_restored">Original file restored. Open the phone font screen and apply it again.</string>
-    <string name="direct_restore_none">Nothing to restore — this app has not replaced anything yet.</string>
-    <string name="direct_restore_lost">The folder with the font is no longer accessible. Apply any other font from My fonts to undo the change.</string>
-    <string name="direct_note">Hum sirf apni file add karte hain. Replacing is optional aur reversible. System partition ko chhoti bhi nahi jati. Jo phones aisa folder rakhte hi nahi (stock Android, Pixel) un par baghair root koi rasta nahi.</string>
+    <!-- Buttons -->
+    <string name="btn_check">What this phone supports</string>
+    <string name="btn_phone_list">Open the phone font screen</string>
+    <string name="btn_fontlist">Installed font packages</string>
+    <string name="btn_direct">Install into the phone font folder</string>
+    <string name="btn_system">Set up system font (root)</string>
+    <string name="btn_image">Render text as image</string>
+    <string name="btn_export">Save the .ttf</string>
+    <string name="btn_share">Share the .ttf</string>
+    <string name="btn_open_fonts">Open font screen</string>
+    <string name="btn_send_font_app">Send to font installer</string>
+    <string name="btn_magisk">Install root module</string>
+    <string name="btn_help">How this works</string>
+    <string name="btn_scan">Scan installed font packages</string>
+    <string name="close">Close</string>
+    <string name="exported">Saved to Downloads</string>
+    <string name="no_font_screen">No font screen found on this phone. Open Settings → Display → Font.</string>
 
-    <!-- One-tap hero -->
-    <string name="hero_label">One tap</string>
-    <string name="hero_button">Apply on this phone</string>
-    <string name="hero_sub">Hi Theme, My Fonts — sab kuch ek hi jagah.</string>
-    <string name="hero_sub_phone_folder">Aap ke phone ka apna font folder mila. Tap karein: app apni file wahan rakhti hai — aap ke purane fonts waise hi rehte hain.</string>
-    <string name="hero_sub_zfont">zFont is phone par maujood hai. Tap karein: app file bhej degi, aap zFont mein sirf “Apply” dabayein.</string>
-    <string name="hero_sub_direct">Tap karein: app font phone ke apne font folder mein rakhti hai, phir My fonts se Apply.</string>
-    <string name="hero_hint_zfont">zFont khul gaya — wahan Apply dabayein. Bas.</string>
-    <string name="hero_hint_direct">Agle screen par ek dafa folder chunein, phir My fonts se Apply.</string>
-    <string name="sec_more">Agar one tap se kaam na bane</string>
-    <string name="sec_more_body">Yahan wohi raste hain, tafseel ke sath — phone ka apna font list, direct install, aur rooted phones ke liye system font.</string>
-    <string name="btn_phone_list">Open my phone font list</string>
-    <string name="btn_check">Check what this phone can do</string>
-    <string name="check_title">This phone</string>
+    <!-- Phone check -->
+    <string name="check_title">What this phone supports</string>
     <string name="check_yes">✔</string>
     <string name="check_no">✘</string>
     <string name="check_maybe">·</string>
-    <string name="check_verdict">Sab se behtar rasta: %1$s</string>
-    <!-- Share as image (works on every phone) -->
-    <string name="share_image_title">Share as image</string>
-    <string name="share_image_lead">Aap ka text Hashmi Nastaleeq mein, tasveer ki shakl mein — WhatsApp, Instagram, Facebook, kahin bhi. Is ke liye phone ka font badalna zaroori nahi, is liye yeh har phone par chalta hai.</string>
-    <string name="share_image_hint">Yahan Urdu likhein…</string>
+    <string name="check_verdict">Best route on this phone: %1$s</string>
+
+    <!-- Home dialog -->
+    <string name="sheet_title">Add Hashmi Nastaleeq to this phone</string>
+    <string name="sheet_body_saved">The font file is saved in Downloads.\n\nRoute 1 — the phone\'s own font folder: tap “Install into the phone font folder”. The app adds HashmiNastaleeq.ttf to the folder your system font screen reads, and your existing fonts stay untouched.\n\nRoute 2 — font installer app: tap “Send to font installer”, then apply from that app.\n\nRoute 3 — rooted phone: the module replaces the system Urdu font.</string>
+    <string name="sheet_body_failed">The font could not be saved automatically. Use “Save the .ttf” and add it from the phone\'s font screen.</string>
+
+    <!-- Direct install -->
+    <string name="direct_title">Install into the phone font folder</string>
+    <string name="direct_lead">Every maker keeps its fonts in its own folder. The app only adds its own file to that folder — your existing fonts are never overwritten — and the system font screen can then list it.</string>
+    <string name="direct_step1">1 · Optional: open the phone font screen once and download any free font. That creates the folder, and it shows where the system keeps fonts.</string>
+    <string name="direct_step2">2 · Tap “Select the folders” and pick the folder your phone uses: Tecno / Infinix / itel → Android/data/com.transsion.magicfont/files/MagicFonts; Xiaomi → MIUI/theme; Samsung → SamsungFonts; Oppo / Realme / Vivo → the app\'s font folder. Not sure? Pick any folder — the app builds the structure itself. Then “Use this folder” → Allow.</string>
+    <string name="direct_pick_folder">Select the folders</string>
+    <string name="direct_no_folder">No folder selected yet.</string>
+    <string name="direct_folder">Checked: %1$s\n\nEvery folder below holds fonts. The app adds its own file next to them.</string>
+    <string name="direct_denied">That folder cannot be read. Select it again with the picker and allow access.</string>
+    <string name="direct_empty">No .ttf found inside this folder.</string>
+    <string name="direct_pick">Folders holding fonts:</string>
+    <string name="direct_folder_line">%1$s  ·  %2$d font(s)</string>
+    <string name="direct_add_here">Add Hashmi Nastaleeq to this folder</string>
+    <string name="direct_replace_hint">Replace one of these instead (optional)</string>
+    <string name="direct_added_title">Added — nothing was overwritten</string>
+    <string name="direct_added_body">HashmiNastaleeq.ttf is now in that folder (%1$d KB). Your existing fonts are unchanged.\n\nNext: open the system font screen. If Hashmi Nastaleeq appears in the list, select it and apply.\n\nNot listed? Use “Replace one of these instead” — the original file is backed up inside the app and can be restored.</string>
+    <string name="direct_replace_title">Replace “%1$s”?</string>
+    <string name="direct_confirm_title">Which font should be replaced?</string>
+    <string name="direct_confirm_body">Its file will be replaced by Hashmi Nastaleeq. The original is backed up inside this app and “Restore the original font file” brings it back.\n\nThen: system font screen → “%1$s” → Apply.</string>
+    <string name="direct_confirm_yes">Replace</string>
+    <string name="direct_confirm_no">Add a new file instead</string>
+    <string name="direct_done_title">Done — font is in place</string>
+    <string name="direct_done_body">“%1$s” is now Hashmi Nastaleeq (%2$d KB).\n\nFinish in the system font screen: menu → My fonts → “%1$s” → Apply.</string>
+    <string name="direct_write_failed_title">Could not write the file</string>
+    <string name="direct_write_failed">Android did not allow writing into that folder: %1$s\n\nSelect the folder again, or send “Font package report” so the route can be adapted to this phone.</string>
+    <string name="direct_report">Share folder report</string>
+    <string name="direct_restore">Restore the original font file</string>
+    <string name="direct_restored">Original file restored. Open the system font screen and apply it again.</string>
+    <string name="direct_restore_none">Nothing to restore — no font has been replaced.</string>
+    <string name="direct_restore_lost">That folder is no longer accessible. Apply another font from the system font screen to undo the change.</string>
+    <string name="direct_note">Only the app\'s own file is added; replacing is optional and reversible. Nothing on the system partition is modified. On phones without a font folder (stock Android, Pixel) this route cannot work — root is the only system-wide option.</string>
+    <string name="direct_theme_font">Offer the font to the theme app</string>
+    <string name="direct_theme_no">The theme app on this phone does not accept font files.</string>
+    <string name="direct_create">This folder is empty — let the app create the font structure</string>
+    <string name="direct_create_failed">Could not create the folder (%1$s). Android did not grant write access there.</string>
+    <string name="direct_open_theme">Open the phone font screen</string>
+
+    <!-- Root -->
+    <string name="install_title">System font (root)</string>
+    <string name="root_yes">Root detected. A systemless module can replace the system Urdu font.</string>
+    <string name="root_yes_manager">Root detected: %1$s. The module installs in one tap, then reboot.</string>
+    <string name="root_no">No root. Android does not allow an ordinary app to replace the system font — the phone\'s own font engine is the only non-root route.</string>
+    <string name="steps_root">1. Tap “Install root module” — Magisk, KernelSU and APatch are handled automatically.\n2. Reboot when asked.\n3. From then on every app on the phone renders Urdu in Hashmi Nastaleeq.\n\nTo undo: remove the module in the root manager and reboot.</string>
+    <string name="steps_noroot">Without root the system font file cannot be replaced — that is an Android rule, not an app limitation.\n\nWhat works instead:\n• The phone\'s own font folder (route on the home screen).\n• Rendering text as an image — works on every phone.\n• Rooted phones: this screen builds a Magisk / KernelSU / APatch module that replaces the system Urdu font.</string>
+    <string name="module_installed_title">Module installed</string>
+    <string name="module_installed_body">The Hashmi Nastaleeq system module is installed.\n\nReboot now — after that, every app on the phone displays Urdu in Hashmi Nastaleeq.\n\nTo undo: remove the module in Magisk / KernelSU / APatch and reboot.</string>
+    <string name="module_failed_title">The module could not install itself</string>
+    <string name="module_failed_body">The root manager did not respond. Use “Share module” to send the zip to it and install from there.\n\nResponse: %1$s</string>
+    <string name="reboot_now">Reboot now</string>
+
+    <!-- Image -->
+    <string name="share_image_title">Render text as image</string>
+    <string name="share_image_lead">Your text set in Hashmi Nastaleeq and exported as a picture for WhatsApp, Instagram or anywhere else. No system font change needed, so it works on every phone.</string>
+    <string name="share_image_hint">Type Urdu here…</string>
     <string name="image_theme_white">White</string>
     <string name="image_theme_cream">Cream</string>
     <string name="image_theme_dark">Dark</string>
     <string name="image_share">Share image</string>
     <string name="image_save">Save to gallery</string>
-    <string name="image_saved">Picture saved</string>
-    <string name="share_image_note">Tasveer app ke andar banti hai (phone ka font istemal nahi hota), is liye har Android par ek jaisi nazar aati hai.</string>
+    <string name="image_saved">Image saved</string>
+    <string name="share_image_note">The image is drawn inside the app with the bundled font, so it looks identical on every Android version.</string>
     <string name="image_footer">Hashmi Nastaleeq · by Syed Sakhir Hashmi</string>
-    <string name="btn_image">Share your text as image</string>
+    <string name="btn_share_image_home">Render text as image</string>
 
-    <!-- Root module -->
-    <string name="root_yes_manager">Root mila: %1$s. Neeche se module ek tap mein install ho jayega, phir reboot.</string>
-    <string name="module_installed_title">Module install ho gaya</string>
-    <string name="module_installed_body">Hashmi Nastaleeq ka system module install ho gaya hai.\n\nAb reboot karein — us ke baad poore phone par Urdu Hashmi Nastaleeq mein hoga (settings, WhatsApp, har app).\n\nWapas default chahiye? Root manager (Magisk/KernelSU/APatch) mein module hata kar reboot kar dein.</string>
-    <string name="module_failed_title">Module khud install nahi ho saka</string>
-    <string name="module_failed_body">Root manager ne jawab nahi diya. Neeche “Share module” se zip root manager ko bhej dein aur wahan se install karein.\n\nJawab: %1$s</string>
-    <string name="reboot_now">Abhi reboot karein</string>
-    <string name="direct_theme_font">Hi Theme mein font khol kar import karein (try)</string>
-    <string name="direct_theme_no">Is phone ka theme app font file accept nahi karta. Neeche wala folder rasta istemal karein.</string>
-    <string name="direct_create">Yeh folder khaali hai — app khud MagicFonts ka structure bana de</string>
-    <string name="direct_create_failed">Folder nahi ban saka (%1$s). Android ne us jagah likhne ki ijazat nahi di.</string>
+    <!-- Font package inspector -->
+    <string name="fontlist_title">Installed font packages</string>
+    <string name="fontlist_lead">The names in a phone\'s font list usually come from small font packages installed on the device. This screen lists them so it is clear how this phone\'s list is built.</string>
+    <string name="fontlist_scan">Scan the installed packages</string>
+    <string name="fontlist_scanning">Scanning…</string>
+    <string name="fontlist_empty">No font package found. On this phone the list comes from the system itself, not from installed packages.</string>
+    <string name="fontlist_count">%1$d package(s) look like font packages:</string>
+    <string name="fontlist_item">%1$s\n%2$s · %3$d KB%4$s</string>
+    <string name="fontlist_report">Share the report</string>
+    <string name="fontlist_note">Read-only: nothing is installed or modified here.</string>
 </resources>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The font screen of several makers is built from installed font packages;
+         listing them is the only way to see how that list is made. Read-only. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
 
     <!-- So the app can tell whether a font installer (zFont) is already there,
          and aim the hand-off straight at it. -->
@@ -27,6 +34,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".FontListActivity"
+            android:exported="false"
+            android:label="@string/fontlist_title" />
 
         <activity
             android:name=".ShareImageActivity"
