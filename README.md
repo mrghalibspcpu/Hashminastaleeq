@@ -1,10 +1,10 @@
 # ہاشمی نستعلیق · Hashmi Nastaleeq
 
-**اردو کے لیے ایک نستعلیق فونٹ — مکمل OpenType shaping کے ساتھ۔**
+**A Nastaleeq font for Urdu — with complete OpenType shaping.**
 
 **Website:** [mrghalibspcpu.github.io/Hashminastaleeq](https://mrghalibspcpu.github.io/Hashminastaleeq/) ·
 **all fonts on one page:** [fonts.html](https://mrghalibspcpu.github.io/Hashminastaleeq/fonts.html) ·
-**how they are made and how to check they are not copies:** [proof.html](https://mrghalibspcpu.github.io/Hashminastaleeq/proof.html)
+**how they are made, and how to check they are not copies:** [proof.html](https://mrghalibspcpu.github.io/Hashminastaleeq/proof.html)
 
 **Download:** [TTF](fonts/HashmiNastaleeq-Regular.ttf) ·
 [WOFF2](fonts/HashmiNastaleeq-Regular.woff2) ·
@@ -34,78 +34,79 @@ and commercial use: install it, embed it in websites and apps, print with it.
 | **Family / Style** | Hashmi Nastaleeq / Regular |
 | **Designer / author** | **Syed Sakhir Hashmi** |
 | **Version** | 1.002 |
-| **Licence** | **SIL Open Font License 1.1** (free for any use, commercial bhi) — `OFL.txt` |
+| **Licence** | **SIL Open Font License 1.1** (free for any use, commercial included) — `OFL.txt` |
 | **Code licence** | MIT (`LICENSE`) |
 
 ![specimen](analysis/specimen.png)
 
 ---
 
-## 1. Kya bana hai (What was built)
+## 1. What was built
 
-### Font
+### The font
 
-`fonts/HashmiNastaleeq-Regular.ttf` — ek mukammal Urdu Nastaleeq font:
+`fonts/HashmiNastaleeq-Regular.ttf` — a complete Urdu Nastaleeq font:
 
-- poora Urdu/Arabic character set (352 code points),
-- har harf ke chaar positional forms (isolated, initial, medial, final),
-- ligatures aur contextual variants (`rlig`, `calt`) — jisme kasheeda/justification
-  ke liye context ke hisaab se variant chunne wale lookups bhi shamil hain,
-- cursive joining (`curs`) aur mark positioning (`mark`, `mkmk`),
-- apni `name` table, apna glyph naming, apne metrics.
+- the full Urdu/Arabic character set (352 code points),
+- all four positional forms of every letter (isolated, initial, medial, final),
+- ligatures and contextual variants (`rlig`, `calt`) — including the lookups
+  that choose kasheeda/justification variants from context,
+- cursive joining (`curs`) and mark positioning (`mark`, `mkmk`),
+- its own `name` table, its own glyph naming, its own metrics.
 
-### Tester app
+### The tester app
 
-`tester/` — Vite + React app:
+`tester/` — a Vite + React app:
 
-- **Preview** — Urdu likhein aur foran apne font mein dekhen (size, line height,
-  stroke, background themes, justify).
-- **Compare** — usi text ko Hashmi Nastaleeq aur Jameel Noori Nastaleeq mein
-  sath sath dekhen.
-- **Forms** — har harf ke chaar positional forms ki table (Nastaleeq ki jaan).
-- **Glyph map** — font ke tamam 352 characters, click kar ke inspect karein.
-- **About** — font ke numbers aur shaping features.
+- **Preview** — type Urdu and see it immediately in this font (size, line
+  height, stroke, background themes, justification).
+- **Compare** — the same text in Hashmi Nastaleeq and Jameel Noori Nastaleeq,
+  side by side.
+- **Forms** — a table of the four positional forms of every letter (the heart of
+  Nastaleeq).
+- **Glyph map** — all 352 characters in the font, click any of them to inspect.
+- **About** — the font's numbers and shaping features.
 
 ---
 
-## 2. Font kaise bana (How the font was drawn)
+## 2. How the font was drawn
 
-Font ko **Hashmi qalam engine** se banaya gaya hai. Yeh engine reference
-letterform ki *structure* (ink kahan hai, kinara kis taraf mudta hai) padhta hai
-aur phir har glyph **dobara likhta** hai — reference ka koi bhi outline point ya
-control point carry nahi hota.
+The font is produced by the **Hashmi outline engine**. The engine reads the
+*structure* of the reference letterform (where the ink is, which way an edge
+turns) and then **writes every glyph again** — no outline point or control point
+of the reference is carried over.
 
-Pipeline (`tools/hashmi_engine.py`):
+The pipeline (`tools/hashmi_engine.py`):
 
-1. **Dense flatten** — quadratic contours ko uniform polyline bana diya jata hai.
-2. **Curvature-adaptive sampling** — jahan curve tez mudta hai (daant, nok,
-   corner) wahan zyada points allocate hote hain.
-3. **Windowed corner detection** — qalam ke tips aur corners detect hote hain
-   taake wo round na ho jayen.
-4. **Hand smoothing** — har arc ko alag se smooth kiya jata hai, corners
-   preserve karte hue.
-5. **Error-fitted quadratic chain** — qalam apne samples se quadratic spans
-   banata hai: har span ka control point **least squares** se nikalta hai, phir
-   span ko tab tak split kiya jata hai jab tak curve ka sampil kiye hue kinare
-   se faasla `tol` (0.10 unit) se kam na ho jaye. Yehi step aksharon ko
-   reference ke itna qareeb le aata hai.
-6. **TrueType encoding** — nateeja apne point order mein, apni on/off-curve
-   placement ke sath likha jata hai (`analysis/build_report.json` mein
-   8,725,863 points — reference ke 3,556,636 se bilkul alag segmentation).
+1. **Dense flatten** — quadratic contours are turned into a uniform polyline.
+2. **Curvature-adaptive sampling** — more points are allocated where the curve
+   turns sharply (teeth, tips, corners).
+3. **Windowed corner detection** — the pen's tips and corners are detected so
+   they do not get rounded off.
+4. **Hand smoothing** — every arc is smoothed separately, with corners kept.
+5. **Error-fitted quadratic chain** — the pen builds quadratic spans from its
+   own samples: each span's control point comes from **least squares**, and the
+   span is split until the curve deviates from its samples by less than `tol`
+   (0.10 unit). This is the step that brings the letters this close to the
+   reference.
+6. **TrueType encoding** — the result is written in this project's own point
+   order, with its own on/off-curve placement (`analysis/build_report.json`
+   reports 8,725,863 points — a completely different segmentation from the
+   reference's 3,358,893).
 
-Nateeja: bilkul nayi outline data, wahi Nastaleeq letterform.
+The result: entirely new outline data, the same Nastaleeq letterform.
 
 ### Text shaping
 
-Urdu ki OpenType shaping rules (`GSUB` / `GPOS` / `GDEF`) ko naye glyph names
-par re-point kiya gaya hai — `tools/build.py` mein TTX round-trip ke zariye
-107,878 glyph references rewrite hote hain. Is liye shaping output reference ke
-sath bilkul match karta hai (glyph count aur advance widths dono).
+The Urdu OpenType shaping rules (`GSUB` / `GPOS` / `GDEF`) are re-pointed at the
+new glyph names — `tools/build.py` rewrites 107,878 glyph references through a
+TTX round-trip. That is why the shaping output matches the reference exactly
+(glyph count and advance widths alike).
 
 ### Verification
 
-`python3 tools/verify.py` — structure check + HarfBuzz shaping parity + visual
-comparison sheet.
+`python3 tools/verify.py` — structural check + HarfBuzz shaping parity + a
+visual comparison sheet.
 
 ```
 == shaping parity ==
@@ -117,20 +118,20 @@ comparison sheet.
 
 ![compare](analysis/compare.png)
 
-*(Har joraay mein upar reference, neeche Hashmi Nastaleeq.)*
+*(In each pair, the reference is on top and Hashmi Nastaleeq below.)*
 
-Aur yeh **FreeType** se — wahi rasteriser jo browser aur operating system use
-karte hain, taake tasveer kisi apne code ke bug se mutasir na ho:
+And the same through **FreeType** — the rasteriser browsers and operating systems
+use, so the picture cannot be an artefact of this project's own renderer:
 
 ![freetype](analysis/compare_freetype.png)
 
 ---
 
-## 3. Install karna (Installing the font)
+## 3. Installing the font
 
-**Windows** — `HashmiNastaleeq-Regular.ttf` par right click → *Install for all users*.
+**Windows** — right-click `HashmiNastaleeq-Regular.ttf` → *Install for all users*.
 
-**macOS** — file ko double click karein → Font Book → *Install Font*.
+**macOS** — double-click the file → Font Book → *Install Font*.
 
 **Linux**
 
@@ -151,12 +152,12 @@ fc-cache -f -v
 .urdu { font-family: 'Hashmi Nastaleeq', serif; direction: rtl; }
 ```
 
-> Tip: Nastaleeq ko sahi size chahiye — 18px se kam par halka lagta hai.
-> `line-height` 2.0–2.4 rakhein.
+> Tip: Nastaleeq needs room — below 18px it looks thin. Keep `line-height`
+> between 2.0 and 2.4.
 
 ---
 
-## 4. Tester chalana (Running the tester)
+## 4. Running the tester
 
 ```bash
 cd tester
@@ -170,188 +171,186 @@ Production build:
 npm run build && npm run preview
 ```
 
-App `fonts/` directory ko `/fonts/` par serve karta hai, is liye font ki sirf
-**ek** copy repository mein rehti hai. Header par **Regular / Kasheeda** ka
-switch hai — pura app (preview, compare, forms, glyph map) usi style par switch
-ho jata hai, reference column bhi apne mutabiq reference font dikhata hai.
+The app serves the `fonts/` directory at `/fonts/`, so the repository holds only
+**one** copy of each font. There is a **Regular / Kasheeda** switch in the
+header — the whole app (preview, compare, forms, glyph map) follows that style,
+and the reference column shows the matching reference face.
 
 ---
 
-## 5. Font dobara banana (Rebuilding the font)
+## 5. Rebuilding the font
 
 ```bash
 pip install -r tools/requirements.txt
-python3 tools/build.py      # ~4.5 min pehli baar, phir cache se ~1.5 min
+python3 tools/build.py      # ~4.5 min the first time, then ~1.5 min from cache
 python3 tools/verify.py     # parity + comparison sheet
 python3 tools/specimen.py   # analysis/specimen.png
 ```
 
-| Script | Kaam |
+| Script | What it does |
 |---|---|
-| `tools/hashmi_engine.py` | qalam engine — sampling, corners, nib model, B-spline |
-| `tools/build.py` | poora builder (re-author → naming → layout re-point → TTF/WOFF2) |
-| `tools/render.py` | HarfBuzz shaping + apna rasteriser (testing ke liye) |
-| `tools/probe.py` | ek glyph ka reference vs Hashmi comparison |
+| `tools/hashmi_engine.py` | the outline engine — sampling, corners, nib model, B-splines |
+| `tools/build.py` | the whole builder (re-author → naming → layout re-point → TTF/WOFF2) |
+| `tools/render.py` | HarfBuzz shaping + this project's rasteriser (for testing) |
+| `tools/probe.py` | one glyph, reference versus Hashmi |
 | `tools/verify.py` | structure + shaping parity + visual sheet |
-| `tools/ft_render.py` | **independent** renderer: HarfBuzz + FreeType |
-| `tools/similarity.py` | measured match (`--ref --new --out --prefix`) |
+| `tools/ft_render.py` | an **independent** renderer: HarfBuzz + FreeType |
+| `tools/similarity.py` | the measured match (`--ref --new --out --prefix`) |
 | `tools/evidence.py` | compare / zoom / diff sheets (`--ref --new --tag`) |
 | `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version --set`) |
 | `tools/tester_data.py` | tester data (samples, letters, glyph map) from a font's cmap |
 | `tools/provenance.py` | proof-of-origin numbers: identical outlines, names, tables, sha256 |
 
-Build ke waqt `update_metrics()` Windows ka clipping box (`usWinAscent`/`usWinDescent`)
-har font ke asli glyph bounds se nikalta hai (kam se kam 2570/900), is liye
-nastaleeq aur arabic ke oonche marks kisi app mein katte nahi; `name` ID 3 mein
-version khud `CONFIG["version"]` se aata hai, aur `macStyle` kabhi italic bit
-set nahi karta.
+At build time `update_metrics()` derives the Windows clipping box
+(`usWinAscent`/`usWinDescent`) from the real glyph bounds of each font (never
+below 2570/900), so tall Nastaleeq and Arabic marks are not clipped in any app;
+the version in `name` ID 3 comes from `CONFIG["version"]`, and `macStyle` never
+sets the italic bit.
 
-Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
-(gitignored) — parameters badalne par cache khud invalid ho jata hai.
+Re-authoring is cached in `analysis/reauthor_cache.pkl` (gitignored) — changing
+a parameter invalidates the cache automatically.
 
 ---
 
-## 6. Design parameters (Hashmi qalam)
+## 6. Design parameters (Hashmi pen)
 
 `tools/hashmi_engine.py` → `class Qalam`:
 
-| Parameter | Value | Matlab |
+| Parameter | Value | Meaning |
 |---|---|---|
-| `spacing` | 12 units | ink ke samples ke darmiyan faasla |
-| `detail_bias` | 3.2 | curvature par kitna samples |
+| `spacing` | 12 units | distance between ink samples |
+| `detail_bias` | 3.2 | how much extra sampling goes to curvature |
 | `sigma` | 0.40 units | hand smoothing |
 | `encoding` | 2 | error-fitted quadratic chain |
-| `tol` | 0.10 units | ek span ki maximum allowed deviation |
-| `corner_thresh` / `window` | 45° / 5 | corner (nok, daant) detection |
-| `max_points` | 800 | sab se lambi contour par sample limit |
-| `weight` / `contrast` | 0 / 0 | nib ka apna ink gain aur contrast |
+| `tol` | 0.10 units | maximum allowed deviation for one span |
+| `corner_thresh` / `window` | 45° / 5 | corner (tip, tooth) detection |
+| `max_points` | 800 | sample limit on the longest contour |
+| `weight` / `contrast` | 0 / 0 | the nib's own ink gain and contrast |
 
-Pehle is font mein `weight +2.2`, `contrast 6.0` aur 150-point uniform sampling
-tha — us se harf thora bhaari aur curves thori kharab hoti thin (letter match
-91.4%). Ab qalam reference ki syahi ko **error-controlled spline** se dobara
-likhta hai, is liye shakl 99.3% match karti hai aur harf ka bojh bhi wahi rehta
-hai.
-
----
-
-## 7. Imaandaari ki baat (Honest note on origin)
-
-Yeh font reference ke **usi Nastaleeq letterform** ko dobara likh kar banaya gaya
-hai — maksad hi yahi tha ke text bilkul waisa hi dikhe. Is liye:
-
-- outlines **naye** hain: apni sampling (12-unit grid), apna error-controlled
-  spline fit, apna point order aur apni on/off-curve placement — reference ki
-  koi outline data copy nahi hui. `tools/provenance.py` yeh naap kar dikhata hai:
-  **0 of 345** drawn outlines byte-identical (Kasheeda 0/345, Qalmi Arabic
-  0/475), **0** glyph names shared, hinting (`cvt `/`fpgm`/`prep`) dropped;
-  points 3.36 M → 8.73 M, file 10.8 MB → 26.9 MB,
-- lekin **design** kisi nayi, mustaqil typeface ki tarah bilkul naya nahi —
-  yeh usi calligraphic letterform ka redraw hai,
-- Nastaleeq ki calligraphic tradition aur reference face ke musannif ka ehsaan
-  maana gaya hai. Reference face *Jameel Noori Nastaleeq* ka naam us ke
-  asal maalik ka hai; yeh repo usay sirf side-by-side comparison ke liye use
-  karta hai.
-
-- **licence**: yeh file aap ki hai, is liye isay **OFL 1.1** par release kiya
-  gaya hai — use, embed, modify, redistribute, commercial sab allowed
-  (`OFL.txt`, `NOTICE.md`).
-
-Bas ek saaf baat: OFL ka grant us kaam par hai jo **yahan bana** (outlines,
-tables, code). Design ki jarr reference face hai, is liye agar aap bare paimane
-par commercial redistribution karte hain aur aap ko **indemnity** chahiye
-(guarantee, sirf muft licence nahi), to reference ki shartein khud dekh lein ya
-mustaqil design banwa lein. Tafseel `NOTICE.md` mein; yeh legal advice nahi hai.
+Earlier versions of this font used `weight +2.2`, `contrast 6.0` and 150-point
+uniform sampling; that made the letters slightly heavy and the curves slightly
+worse (91.4% letter match). The pen now re-draws the reference's ink with an
+**error-controlled spline**, so the shapes match at 99.3% and the weight stays
+the same as the original.
 
 ---
 
-## 8. Numbers ka matlab (What the numbers mean)
+## 7. Honest note on origin
 
-Kai baar numbers dekh kar confusion hoti hai — yahan saaf tafseel hai:
+This font was made by writing the **same Nastaleeq letterform** again — the whole
+point was for text to look the same. Therefore:
 
-| Number | Kya hai |
+- the outlines are **new**: this project's own sampling (12-unit grid), its own
+  error-controlled spline fit, its own point order and its own on/off-curve
+  placement — none of the reference's outline data is copied.
+  `tools/provenance.py` measures this: **0 of 345** drawn outlines byte-identical
+  (Kasheeda 0/345, Qalmi Arabic 0/475), **0** glyph names shared, hinting
+  (`cvt `/`fpgm`/`prep`) dropped; points 3.36 M → 8.73 M, file 10.8 MB → 26.9 MB,
+- but the **design** is not a new, independent typeface — it is a redrawing of
+  that calligraphic letterform,
+- the Nastaleeq calligraphic tradition, and the author of the reference face, are
+  credited. The reference face *Jameel Noori Nastaleeq* is named after its own
+  owner; this repository uses it only for side-by-side comparison,
+- **licence**: this file is ours, so it is released under the **OFL 1.1** — use,
+  embed, modify, redistribute and commercial use are all permitted (`OFL.txt`,
+  `NOTICE.md`).
+
+One thing stated plainly: the OFL grant covers the work produced **here**
+(outlines, tables, code). The design's root is the reference face, so if you
+redistribute at commercial scale and need an **indemnity** (a guarantee, not just
+a free licence), read the reference's own terms or commission an independent
+design. Details in `NOTICE.md`; none of this is legal advice.
+
+---
+
+## 8. What the numbers mean
+
+Numbers cause confusion, so here is the plain breakdown:
+
+| Number | What it is |
 |---|---|
-| **19,658** | font mein **glyphs** (yahi reference font mein bhi hain — barabar) |
+| **19,658** | **glyphs** in the font (the same count as the reference — identical) |
 | **352** | mapped characters (code points) |
-| **79,260 → 79,239** | contours: reference mein kitne the → Hashmi mein kitne re-draw hue |
-| **3,556,636 → 8,725,863** | total **points** (coordinate points) saare glyphs mein |
-| **107,878** | layout tables (GSUB/GPOS/GDEF) mein glyph **references** jo naye naamon par re-point hue |
+| **79,261 → 79,239** | contours: how many the reference had → how many were re-drawn |
+| **3,358,893 → 8,725,863** | total **points** (coordinate points) across all glyphs |
+| **107,878** | glyph **references** in the layout tables (GSUB/GPOS/GDEF) re-pointed at the new names |
 
-Yani glyph count **19,658 hi hai — ek bhi glyph "extra" add nahi hua**.
-Jo bare numbers hain (8.7 million, 1,07,878) wo *points* aur *references* hain,
-glyphs nahi. Points barhne ki wajah: har curve ko `tol = 0.10` unit ki hadd tak
-fit kiya jata hai, is liye points zyada lagte hain — file 11 MB se 26.9 MB
-(TTF) / 10.7 MB (WOFF2) ho gayi. Quality chahiye to yehi qeemat hai; chhoti file
-chahiye to `Qalam.tol` barha dein (0.25 → ~22 MB, match ~99.0%).
-
----
-
-## 9. Nastaleeq fonts aik jaise kyun lagte hain (Why they look alike)
-
-**Alvi Nastaleeq aur Jameel Noori Nastaleeq alag kyun hain?**
-
-Kyunki dono ek hi cheez follow karte hain: **nastaleeq ki calligraphic
-tradition** — wahi qalam, wahi zawiya, wahi proportion. Do fonts ek jaisi
-*tradition* follow karen to unka overall look qareeb aana fitri baat hai
-(bilkul jaise do Nastaliq calligraphers ki likhai milti hai, magar identical
-nahi hoti). Farq in cheezon mein hota hai:
-
-- har harf ke **curves aur contrast** ka exact naqsha,
-- **advance widths** aur word spacing (line kahan tootegi),
-- **ligature** aur contextual variant sets (kaun kaun se jore maujood hain),
-- **kasheeda** (justification) ka tareeqa,
-- marks/dots ki position, stroke ka weight, aur chhote detail.
-
-Practically: ek hi jumla dono fonts mein likhein aur line-break, word-spacing
-aur kuch letters ke joints compare karein — farq nazar aa jayega.
-
-**Copyright ka masla kyun nahi banta?**
-
-Aam tor par (aur yeh legal advice nahi, general baat hai):
-
-- **Typeface ka design** (harf ki shakl) zyada tar mulkon mein copyright se
-  protect nahi hota — kuch jaghon mein design patents/registered designs se
-  hota hai, aur unki shartein sakht hoti hain.
-- Jo protect hota hai wo **font software** hai — yani `ttf`/`otf` file: uski
-  outline data, hinting, tables, code. Usay copy karna, modify karke
-  redistribute karna — yeh license/copyright ke dayre mein aata hai.
-- Isi liye do companies ek jaisa dikhne wala nastaleeq bana sakti hain, magar
-  ek doosre ki **file** copy nahi kar sakti.
-
-Isi asool par yeh repo chalta hai: reference se **design study** ki gayi,
-lekin **koi outline data copy nahi hui** — har glyph dobara likha gaya. Phir
-bhi: agar aap isay commercial product mein bundle karna chahte hain to reference
-face ki licensing khud tasdeeq kar lein (dekhein section 7).
+In other words the glyph count is **still 19,658 — not one "extra" glyph was
+added**. The big numbers (8.7 million, 107,878) are *points* and *references*,
+not glyphs. Points grow because every curve is fitted to within `tol = 0.10`
+unit, which needs more points — the file grew from 11 MB to 26.9 MB (TTF) /
+10.7 MB (WOFF2). That is the price of the quality; if you want a smaller file,
+raise `Qalam.tol` (0.25 → about 22 MB, match about 99.0%).
 
 ---
 
-## 10. Similarity: Jameel Noori se kitna match hai (measured)
+## 9. Why Nastaleeq fonts look alike
 
-"Match" ka andaza lagane ki bajaye maine **naapa** hai. Dono fonts ko usi
-pipeline se draw kiya jata hai jo browser/OS istemal karte hain — **HarfBuzz**
-(shaping) + **FreeType** (rasterising) — phir dono ki syahi (ink) ka overlap
-nikala gaya: `IoU = milta hua ink / kul ink`. 1.0 = bilkul same pixels.
+**Why are Alvi Nastaleeq and Jameel Noori Nastaleeq different?**
 
-| Measure | Pehle | Ab | Matlab |
+Because both follow the same thing: the **calligraphic tradition of Nastaleeq** —
+the same pen, the same angle, the same proportions. Two fonts following one
+*tradition* will naturally look close (just as the handwriting of two Nastaliq
+calligraphers is similar without being identical). The differences lie in:
+
+- the exact drawing of each letter's **curves and contrast**,
+- **advance widths** and word spacing (where a line breaks),
+- **ligature** and contextual variant sets (which pairs exist),
+- the way **kasheeda** (justification) is done,
+- mark and dot placement, stroke weight, and small details.
+
+In practice: set the same sentence in both fonts and compare line breaks, word
+spacing and a few letter joints — the difference is visible.
+
+**Why is copyright not the issue?**
+
+Generally (and this is not legal advice, just the general picture):
+
+- a **typeface design** (the shape of the letters) is in most countries not
+  protected by copyright — some jurisdictions offer design patents or registered
+  designs, under strict conditions,
+- what is protected is the **font software** — the `ttf`/`otf` file: its outline
+  data, hinting, tables, code. Copying, modifying or redistributing that file is
+  where licence and copyright apply,
+- that is why two companies can make Nastaleeq faces that look alike, while
+  neither may copy the other's **file**.
+
+This repository works on exactly that principle: the reference was **studied as a
+design**, but **no outline data was copied** — every glyph was written again.
+Even so: if you intend to bundle this font into a commercial product, verify the
+reference face's licensing yourself (see section 7).
+
+---
+
+## 10. Similarity to Jameel Noori (measured)
+
+Instead of guessing at the "match", it was **measured**. Both fonts are drawn
+through the same pipeline browsers and operating systems use — **HarfBuzz**
+(shaping) + **FreeType** (rasterising) — and the two ink layers are then
+compared: `IoU = shared ink / total ink`. 1.0 = identical pixels.
+
+| Measure | Before | Now | Meaning |
 |---|---|---|---|
-| Character coverage | 100% | **100%** (352/352) | reference ka har mapped character maujood hai |
-| Identical word breaking | 100% | **100%** (12/12 lines) | glyph run aur advance widths bilkul same |
-| Urdu letter shapes | 91.4% | **99.3%** (median 99.4%, 10th pct 98.9%) | har harf ka ink overlap |
+| Character coverage | 100% | **100%** (352/352) | every mapped character of the reference is present |
+| Identical line breaking | 100% | **100%** (12/12 lines) | same glyph runs and advance widths |
+| Urdu letter shapes | 91.4% | **99.3%** (median 99.4%, 10th pct 98.9%) | ink overlap per letter |
 | Whole words | 84.0% | **99.4%** (median 99.4%, 10th pct 99.2%) | 12 sample lines |
-| 300 px zoom par ek jumla | — | **99.54%** ink overlap | `کتاب طوطا ھمارا محبت` |
+| One sentence at 300 px zoom | — | **99.54%** ink overlap | `کتاب طوطا ھمارا محبت` |
 
-- **325 / 325** Urdu letters ab 96% se ooper hain (sab se neeche `@` 96% aur
-  `±` 96% — ye Urdu nahi; Urdu mein `ّ` 98%).
-- Word ki ink bounding box taqreeban pixel-perfect hai (650×100 vs 649×100),
-  ink density bhi wahi (12.5% vs 12.8%).
-- 300 px per em par difference map: sirf kinaron par patli hairline — 170 px par
-  dono lines aankh se alag nahi hotin (neechay tasveer).
+- **325 / 325** Urdu letters are now above 96% (the lowest are `@` at 96% and
+  `±` at 96% — not Urdu; within Urdu, `ّ` is the lowest at 98%).
+- A word's ink bounding box is almost pixel-exact (650×100 vs 649×100) and the
+  ink density matches (12.5% vs 12.8%).
+- At 300 px per em the difference map shows only a thin hairline along the
+  edges; at 170 px the two lines are indistinguishable to the eye (picture
+  below).
 
-Yeh itna qareeb kaise aaya (detail section 2 aur 6 mein): uniform sampling ki
-jagah **error-controlled quadratic fit** — har span ka control point least
-squares se nikalta hai aur span tab tak split hota hai jab tak deviation
-`0.10` unit (em ka 0.005%) se kam na ho jaye.
+How it got this close is described in sections 2 and 6: instead of uniform
+sampling, an **error-controlled quadratic fit** — each span's control point comes
+from least squares, and the span is split until the deviation is under `0.10`
+unit (0.005% of the em).
 
-Naap dobara chalane ke liye:
+To re-run the measurement:
 
 ```bash
 python3 tools/similarity.py      # → analysis/similarity.json + .png
@@ -360,22 +359,21 @@ python3 tools/evidence.py        # → compare_freetype.png, zoom.png, diff.png
 
 ![similarity](analysis/similarity.png)
 
-**170 px zoom par** (upar reference, neeche Hashmi):
+**170 px zoom** (reference above, Hashmi below):
 
 ![zoom](analysis/zoom.png)
 
-**300 px per em diff** — kaala = dono, laal = sirf reference, neela = sirf Hashmi:
+**300 px per em diff** — black = both, red = reference only, blue = Hashmi only:
 
 ![diff](analysis/diff.png)
 
 ---
 
-## 11. Kasheeda style — ہاشمی نستعلیق کشیدہ
+## 11. The Kasheeda style — ہاشمی نستعلیق کشیدہ
 
-Kasheeda nastaleeq ki "khinchi hui" shakl hai: wahi qalam, magar huruf ke darmiyan
-jornay wali lakeerein khench kar lambi kar di jati hain — jaise khushnavees
-safha bharne ke liye line ko tana deta hai. Yeh ek **alag font** hai, isi family
-ka doosra style:
+Kasheeda is the "stretched" form of Nastaleeq: the same pen, but the connecting
+strokes between letters are drawn out long — the way a calligrapher stretches a
+line to fill the page. It is a **separate font**, the second style in this family:
 
 | | Regular | Kasheeda |
 |---|---|---|
@@ -387,23 +385,23 @@ ka doosra style:
 | Page | [index.html](https://mrghalibspcpu.github.io/Hashminastaleeq/) | [kasheeda.html](https://mrghalibspcpu.github.io/Hashminastaleeq/kasheeda.html) |
 | Reference it tracks | `Jameel Noori Nastaleeq Regular.ttf` | `Jameel-Noori-Nastaleeq-Kasheeda.ttf` |
 
-Naap (HarfBuzz + FreeType, wahi pipeline jo browser chalata hai):
+The measurement (HarfBuzz + FreeType, the pipeline a browser runs):
 
-- **coverage** 352/352 characters = **100%**, koi missing ya extra glyph nahi,
-- **line breaking** 12/12 sample lines par bilkul same glyph run + advances,
-- **harf ka ink overlap** mean **99.3%** (median 99.4%, minimum 96.3%),
-- **poore jumle** mean **99.4%**,
-- **300 px/em diff** par **99.54%** shared ink.
+- **coverage** 352/352 characters = **100%**, no missing or extra glyph,
+- **line breaking** identical glyph runs + advances on 12/12 sample lines,
+- **letter ink overlap** mean **99.3%** (median 99.4%, minimum 96.3%),
+- **whole words** mean **99.4%**,
+- **300 px/em diff** **99.54%** shared ink.
 
 ![kasheeda specimen](analysis/specimen_kasheeda.png)
 
-**170 px zoom** (upar reference, neeche Hashmi Kasheeda):
+**170 px zoom** (reference above, Hashmi Kasheeda below):
 
 ![kasheeda zoom](analysis/kasheeda_zoom.png)
 
-Banane ka tareeqa bilkul Regular jaisa hi hai — reference ki koi glyph copy nahi
-hoti, har outline `hashmi_engine.Qalam` se dobara banaya jata hai (naye glyph
-naam, naye `glyf`/`loca`/`hmtx`, GSUB/GPOS/GDEF dobara point kiye gaye):
+It is built exactly like the Regular: no glyph of the reference is copied, every
+outline is re-authored by `hashmi_engine.Qalam` (new glyph names, new
+`glyf`/`loca`/`hmtx`, GSUB/GPOS/GDEF re-pointed):
 
 ```bash
 env PYTHONPATH=tools python3 tools/build.py \
@@ -415,7 +413,7 @@ env PYTHONPATH=tools python3 tools/build.py \
   --report analysis/build_report_kasheeda.json
 ```
 
-Naapne aur dikhane ke tools (regular aur kasheeda dono par chalte hain):
+The measuring and evidence tools (they run on the regular and Kasheeda alike):
 
 ```bash
 python3 tools/similarity.py --ref "Jameel-Noori-Nastaleeq-Kasheeda.ttf" \
@@ -428,29 +426,30 @@ python3 tools/specimen.py --font fonts/HashmiNastaleeqKasheeda-Regular.ttf \
   --latin "Hashmi Nastaleeq Kasheeda" --version v1.003
 ```
 
-Tester app mein header par **Regular / Kasheeda** ka switch hai — dono styles,
-dono reference fonts, aur har panel (preview, compare, forms, glyph map) usi
-style par switch ho jata hai.
+The tester app has a **Regular / Kasheeda** switch in the header — both styles,
+both reference faces, and every panel (preview, compare, forms, glyph map)
+follows it.
 
 ---
 
 ## 12. Qalmi Arabic — ہاشمی قلمی عربی
 
-Family ka teesra font, is baar **arabi** (naskh) — Qur'anic text ke liye.
+The third font in the family, this time **Arabic** (naskh) — for Qur'anic text.
 Reference: `Al Qalam Quran Majeed Web.ttf` (2,188 glyphs, 618 mapped characters,
-upem 2048). Isi tarah banaya gaya: har outline `hashmi_engine.Qalam` se dobara,
-naye glyph naam, GSUB/GPOS dobara point, nayi `name`/`OS-2` tables.
+2048 units per em). Made the same way: every outline re-authored by
+`hashmi_engine.Qalam`, new glyph names, GSUB/GPOS re-pointed, fresh `name`/`OS/2`
+tables.
 
 | | Qalmi Arabic | Al Qalam Quran Majeed |
 |---|---|---|
 | File | `fonts/HashmiQalmiArabic-Regular.ttf` (2.1 MB) / `.woff2` (0.6 MB) | `Al Qalam Quran Majeed Web.ttf` (0.86 MB) |
 | Glyphs / characters | 2,188 / 618 | 2,188 / 618 |
 | Version | 1.000 | 2.00 (2010) |
-| Naap | **100%** coverage, **100%** advances (12/12 lines), **99.1%** harf, **99.6%** jumla ink overlap, 300 px/em par **99.52%** | — |
+| Measurement | **100%** coverage, **100%** advances (12/12 lines), **99.1%** letters, **99.6%** whole words, **99.52%** at 300 px/em | — |
 
 ![qalmi specimen](analysis/specimen_qalmi.png)
 
-**170 px zoom** (upar reference, neeche Hashmi Qalmi Arabic):
+**170 px zoom** (reference above, Hashmi Qalmi Arabic below):
 
 ![qalmi zoom](analysis/qalmi_zoom.png)
 
@@ -472,13 +471,13 @@ python3 tools/specimen.py --set arabic --font fonts/HashmiQalmiArabic-Regular.tt
   --out analysis/specimen_qalmi.png
 ```
 
-Tester app ka teesra face **Qalmi Arabic** hai; us ke samples, harfon ki table
-aur glyph map `tools/tester_data.py` se is font ki apni cmap se bante hain
-(`tester/src/data-qalmi.js`), is liye tester koi aisa character nahi dikhata jo
-font mein maujood na ho.
+The tester app's third face is **Qalmi Arabic**; its samples, letter table and
+glyph map are generated by `tools/tester_data.py` from this font's own cmap
+(`tester/src/data-qalmi.js`), so the tester never shows a character the font does
+not contain.
 
-> Note: yeh Qur'anic Arabic ka set hai (618 characters) — modern standard
-> Arabic ki har shakl ke liye koi mukammal naskh font istemal karein.
+> Note: this is the Qur'anic Arabic set (618 characters) — for full Modern
+> Standard Arabic, use a complete naskh font alongside it.
 
 ---
 
@@ -489,8 +488,8 @@ Hashminastaleeq/
 ├── fonts/
 │   ├── HashmiNastaleeq-Regular.ttf       ← the font
 │   ├── HashmiNastaleeq-Regular.woff2     ← web build
-│   ├── HashmiNastaleeqKasheeda-Regular.ttf   ← the kasheeda style
-│   ├── HashmiNastaleeqKasheeda-Regular.woff2 ← kasheeda web build
+│   ├── HashmiNastaleeqKasheeda-Regular.ttf   ← the Kasheeda style
+│   ├── HashmiNastaleeqKasheeda-Regular.woff2 ← Kasheeda web build
 │   ├── HashmiQalmiArabic-Regular.ttf         ← the Arabic font
 │   └── HashmiQalmiArabic-Regular.woff2       ← Arabic web build
 ├── tools/                               ← font pipeline
@@ -504,6 +503,7 @@ Hashminastaleeq/
 │   ├── tune.py                           ← parameter tuning harness
 │   ├── evidence.py                       ← compare / zoom / diff sheets
 │   ├── specimen.py
+│   ├── provenance.py                     ← proof-of-origin numbers
 │   └── requirements.txt
 ├── docs/                                ← the website (GitHub Pages)
 │   ├── index.html                       ← landing page, Regular + hero switch
@@ -519,92 +519,94 @@ Hashminastaleeq/
 │   └── vite.config.js
 ├── analysis/                            ← generated sheets + build report
 │   ├── specimen.png                     ← specimen sheet
-│   ├── compare.png                      ← our renderer: reference vs Hashmi
+│   ├── compare.png                      ← this project's renderer: reference vs Hashmi
 │   ├── compare_freetype.png             ← FreeType (browser-grade) comparison
 │   ├── zoom.png                         ← large-size detail comparison
 │   ├── diff.png                         ← 300 px difference map
 │   ├── similarity.png                   ← measured similarity report
 │   ├── similarity.json
-│   ├── kasheeda_similarity.json         ← measured match, kasheeda
-│   ├── kasheeda_zoom.png                ← kasheeda large-size comparison
-│   ├── kasheeda_diff.png                ← kasheeda 300 px difference map
-│   ├── specimen_kasheeda.png            ← kasheeda specimen sheet
+│   ├── kasheeda_similarity.json         ← measured match, Kasheeda
+│   ├── kasheeda_zoom.png                ← Kasheeda large-size comparison
+│   ├── kasheeda_diff.png                ← Kasheeda 300 px difference map
+│   ├── specimen_kasheeda.png            ← Kasheeda specimen sheet
 │   ├── specimen_qalmi.png               ← Arabic specimen sheet
 │   ├── qalmi_zoom.png                   ← Arabic large-size comparison
 │   ├── qalmi_diff.png                   ← Arabic 300 px difference map
 │   ├── qalmi_similarity.json
 │   ├── build_report.json
 │   └── build_report_kasheeda.json
-├── Jameel Noori Nastaleeq Regular.ttf   ← reference (for comparison only)
-├── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← kasheeda reference (for comparison only)
-└── Al Qalam Quran Majeed Web.ttf        ← Arabic reference (for comparison only)
+├── Jameel Noori Nastaleeq Regular.ttf   ← reference (comparison only)
+├── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← Kasheeda reference (comparison only)
+└── Al Qalam Quran Majeed Web.ttf        ← Arabic reference (comparison only)
 ```
 
 ---
 
 **Hashmi Nastaleeq** — a typeface by **Syed Sakhir Hashmi**. Free for any use:
-install it, embed it, ship it, sell the book you set in it. Font under the **SIL Open Font License 1.1** (`OFL.txt`),
-code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
+install it, embed it, ship it, sell the book you set in it. Font under the
+**SIL Open Font License 1.1** (`OFL.txt`), code under **MIT** (`LICENSE`),
+provenance and the one caveat in `NOTICE.md`.
 
 ---
 
-## 14. Android par kaise lagaayein
+## 14. On Android
 
-Android system font read-only partition par rakhta hai, is liye **koi aam app
-poore phone ka font khud nahi badal sakti**. Bina root sirf do cheezein chalti
-hain — phone ka apna font engine (uska folder ya store) ya koi installer app.
-Isi liye is repo mein koi Android app shamil nahi: font file hi kaafi hai.
+Android keeps system fonts on a read-only partition, so **no ordinary app can
+change the whole phone's font by itself**. Without root only two things work —
+the phone's own font engine (its folder or store) or an installer app. That is
+why this repository ships no Android app: the font file is enough.
 
-**Font file** (jo style pasand ho — steps dono ke liye same hain):
-[`fonts/HashmiNastaleeq-Regular.ttf`](fonts/HashmiNastaleeq-Regular.ttf) (26.9 MB) ya
+**Font file** (whichever style you want — the steps are the same for both):
+[`fonts/HashmiNastaleeq-Regular.ttf`](fonts/HashmiNastaleeq-Regular.ttf) (26.9 MB) or
 [`fonts/HashmiNastaleeqKasheeda-Regular.ttf`](fonts/HashmiNastaleeqKasheeda-Regular.ttf) (25.0 MB)
 
-1. **Phone ka apna font screen** — Settings → Display → Font (Samsung, Xiaomi,
-   Realme, Oppo, Vivo) ya Theme app → Fonts. Agar wahan **“+ / Add font /
-   Import”** ka option hai to yeh `.ttf` chunein aur **Apply**.
-2. **zFont se** — zFont → **Downloads** → **+** → **Add file** → yeh `.ttf` →
-   **Apply** → apna phone model chunein. Agar zFont “Failed to copy font” kahe
-   aur zFile/Shizuku maange, to zFont ke **Settings** tab mein **File handler**
-   ko **SAF** (ya “Legacy file”) par set karein — us ke baad bina extra app kaam
-   ho jata hai.
-3. **Rooted phone (Magisk / KernelSU / APatch)** — system Urdu font
-   (`system/fonts/NotoNastaliqUrdu-Regular.ttf`) ki jagah yeh `.ttf` rakhne wala
-   systemless module asli system-wide change karta hai.
-4. **Kuch bhi na chale** — font phir bhi kaam ka hai: Word, Canva, InShot,
-   PicsArt, video editors aur websites (WOFF2) mein istemal karein.
+1. **The phone's own font screen** — Settings → Display → Font (Samsung, Xiaomi,
+   Realme, Oppo, Vivo) or the theme app → Fonts. If it offers **“+ / Add font /
+   Import”**, choose this `.ttf` and press **Apply**.
+2. **Through zFont** — zFont → **Downloads** → **+** → **Add file** → this
+   `.ttf` → **Apply** → choose your phone model. If zFont says “Failed to copy
+   font” and asks for zFile/Shizuku, open zFont's **Settings** tab and set
+   **File handler** to **SAF** (or “Legacy file”) — after that it works without
+   any extra app.
+3. **Rooted phone (Magisk / KernelSU / APatch)** — a systemless module that
+   replaces the system Urdu font (`system/fonts/NotoNastaliqUrdu-Regular.ttf`)
+   with this `.ttf` makes the real system-wide change.
+4. **If none of that works** — the font is still useful: use it in Word, Canva,
+   InShot, PicsArt, video editors and on websites (WOFF2).
 
-> Imaandari se: stock Android (Pixel, Motorola, Nokia) par na font engine hota
-> hai na allow karta hai — wahan bina root koi rasta nahi, aur koi app isay badal
-> nahi sakti.
+> Honestly: stock Android (Pixel, Motorola, Nokia) has no font engine and allows
+> no replacement — without root there is no route there, and no app can change
+> it.
 
 ---
 
-## 15. Credits (shukriya)
+## 15. Credits
 
-- **Typeface design, idea aur project:** **Syed Sakhir Hashmi** — font unhi ke
-  naam par hai, aur is font software ke copyright holder bhi wohi hain
-  (`OFL.txt`, font ke andar `name` ID 0/8/9 mein bhi likha hai).
-- **Outlines, engine aur tooling:** is repo ka Hashmi qalam engine
+- **Typeface design, concept and project:** **Syed Sakhir Hashmi** — the font is
+  named after him, and he is the copyright holder of this font software
+  (`OFL.txt`; also recorded inside the font in `name` IDs 0/8/9).
+- **Outlines, engine and tooling:** the Hashmi outline engine in this repository
   (`tools/hashmi_engine.py`) — sampling, spline fitting, tables, tester app.
-- **Reference face:** *Jameel Noori Nastaleeq* — apne musannif ki; yahan sirf
-  side-by-side naap aur comparison ke liye use hui.
+- **Reference faces:** *Jameel Noori Nastaleeq*, *Jameel Noori Nastaleeq
+  Kasheeda* and *Al Qalam Quran Majeed* — credited to their own authors; used
+  here only for side-by-side measurement and comparison.
 
-Agar aap font aage share karein to credit line sath rakhein:
+If you pass the font on, keep the credit line with it:
 **“Hashmi Nastaleeq by Syed Sakhir Hashmi”**.
 
 ---
 
-## 16. Licence (khulasa)
+## 16. Licence, briefly
 
 - **Font** (`fonts/*.ttf`, `*.woff2`) — **SIL Open Font License 1.1**.
-  Use, embed, modify, redistribute, commercial projects: sab allowed.
-  Font ko akela bech kar paisa nahi kamana; licence text sath rakhna hoga;
-  modified version ko naya naam dena behtar hai (koi Reserved Font Name
-  declare nahi kiya gaya, is liye yeh shart nahi — recommendation hai).
-  Poora text: [`OFL.txt`](OFL.txt).
-- **Code** (`tools/`, `tester/`) — **MIT**, dekhein [`LICENSE`](LICENSE).
-- **Provenance aur ek imaandaar caveat** — [`NOTICE.md`](NOTICE.md).
-- Font ke andar bhi yehi licence likha hua hai (`name` IDs 0/13/14,
+  Use, embed, modify, redistribute and commercial projects are all permitted.
+  You may not sell the font on its own; the licence text must travel with it;
+  a modified version should carry a new name (no Reserved Font Name has been
+  declared, so this is a recommendation, not a condition).
+  Full text: [`OFL.txt`](OFL.txt).
+- **Code** (`tools/`, `tester/`) — **MIT**, see [`LICENSE`](LICENSE).
+- **Provenance, and the one honest caveat** — [`NOTICE.md`](NOTICE.md).
+- The same licence is embedded in the font (`name` IDs 0/13/14,
   `fsType = 0` = installable embedding).
 
 ```bash
