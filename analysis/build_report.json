@@ -8,8 +8,11 @@
   "contours_in": 79260,
   "contours_out": 79239,
   "ttf_bytes": 26902736,
-  "woff2_bytes": 10749940,
+  "woff2_bytes": 10749884,
   "num_glyphs": 19658,
   "upem": 2048,
-  "cmap_codepoints": 352
+  "cmap_codepoints": 352,
+  "family": "Hashmi Nastaleeq",
+  "style": "Regular",
+  "reference": "Jameel Noori Nastaleeq Regular.ttf"
 }

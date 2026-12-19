@@ -319,13 +319,15 @@ def rebuild_name(font):
     style = CONFIG["style"]
     ps_name = CONFIG["ps_name"]
     version = CONFIG["version"]
+    # "Version 1.002" -> "1.002" for the unique name (ID 3)
+    short_version = version.split()[-1] if version.split() else version
     family_desc = "%s — a Nastaleeq typeface for Urdu, drawn with the Hashmi qalam engine." % family
     name = newTable("name")
     recs = [
         (0, CONFIG["copyright"]),
         (1, family),
         (2, style),
-        (3, "%s; 1.003; HSHM; %s" % (family, ps_name)),
+        (3, "%s; %s; HSHM; %s" % (family, short_version, ps_name)),
         (4, "%s %s" % (family, style)),
         (5, version),
         (6, ps_name),
@@ -390,6 +392,8 @@ def update_metrics(font):
         hhea.xMaxExtent = max_ext
     hhea.numberOfHMetrics = len(order)
     hhea.ascent, hhea.descent, hhea.lineGap = 1976, -900, 0
+    hhea.caretSlopeRise, hhea.caretSlopeRun, hhea.caretOffset = 1, 0, 0
+    font["head"].macStyle = 0          # upright, never the italic bit
 
     maxp = font["maxp"]
     maxp.tableVersion = 0x00010000
@@ -408,7 +412,14 @@ def update_metrics(font):
         os2.usFirstCharIndex = min(min(cmap), 0xFFFF)
         os2.usLastCharIndex = min(max(cmap), 0xFFFF)
     os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = 1300, -748, 0
-    os2.usWinAscent, os2.usWinDescent = 2570, 900
+    # The Windows clipping box has to cover every outline in the font, or tall
+    # Arabic marks get cut off in GDI applications. The design metrics above
+    # stay as they are; this box only ever grows.
+    win_asc, win_desc = 2570, 900
+    if bbox:
+        win_asc = max(win_asc, int(np.ceil(bbox[3])))
+        win_desc = max(win_desc, int(np.ceil(-bbox[1])))
+    os2.usWinAscent, os2.usWinDescent = win_asc, win_desc
     os2.fsSelection = (os2.fsSelection & ~0x21) | 0x40
     os2.fsType = 0                     # installable embedding, OFL
     os2.usWeightClass = 400
