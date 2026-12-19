@@ -94,6 +94,10 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<MaterialButton>(R.id.btnCheck).setOnClickListener { showPhoneCheck() }
 
+        findViewById<MaterialButton>(R.id.btnFontList).setOnClickListener {
+            startActivity(Intent(this, FontListActivity::class.java))
+        }
+
         findViewById<MaterialButton>(R.id.btnPhoneFont).setOnClickListener {
             addToPhoneFonts()
         }
