@@ -70,4 +70,17 @@
     <string name="direct_restore_none">Nothing to restore — this app has not replaced anything yet.</string>
     <string name="direct_restore_lost">The folder with the font is no longer accessible. Apply any other font from My fonts to undo the change.</string>
     <string name="direct_note">Hum sirf apni file add karte hain. Replacing is optional aur reversible. System partition ko chhoti bhi nahi jati. Jo phones aisa folder rakhte hi nahi (stock Android, Pixel) un par baghair root koi rasta nahi.</string>
+
+    <!-- One-tap hero -->
+    <string name="hero_label">One tap</string>
+    <string name="hero_button">Apply on this phone</string>
+    <string name="hero_sub">Hi Theme, My Fonts — sab kuch ek hi jagah.</string>
+    <string name="hero_sub_phone_folder">Aap ke phone ka apna font folder mila. Tap karein: app apni file wahan rakhti hai — aap ke purane fonts waise hi rehte hain.</string>
+    <string name="hero_sub_zfont">zFont is phone par maujood hai. Tap karein: app file bhej degi, aap zFont mein sirf “Apply” dabayein.</string>
+    <string name="hero_sub_direct">Tap karein: app font phone ke apne font folder mein rakhti hai, phir My fonts se Apply.</string>
+    <string name="hero_hint_zfont">zFont khul gaya — wahan Apply dabayein. Bas.</string>
+    <string name="hero_hint_direct">Agle screen par ek dafa folder chunein, phir My fonts se Apply.</string>
+    <string name="sec_more">Agar one tap se kaam na bane</string>
+    <string name="sec_more_body">Yahan wohi raste hain, tafseel ke sath — phone ka apna font list, direct install, aur rooted phones ke liye system font.</string>
+    <string name="btn_phone_list">Open my phone font list</string>
 </resources>
