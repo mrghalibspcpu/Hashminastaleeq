@@ -32,6 +32,9 @@ jobs:
         continue-on-error: true
         with:
           gradle-version: '8.7'
+          # GitHub's cache service has been answering 400/"unavailable" for this
+          # repo; a red X on a working build is worse than a slower build.
+          cache-disabled: true
 
       - name: Make sure Gradle is installed
         run: |
