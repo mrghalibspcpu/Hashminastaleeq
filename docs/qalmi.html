@@ -42,7 +42,7 @@
   "license": "https://openfontlicense.org",
   "inLanguage": ["ar", "fa", "ur", "en"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" },
-  "description": "An Arabic naskh typeface for Qur’anic text: 2,188 glyphs, 618 mapped characters, full vocalisation, re-drawn with the Hashmi qalam engine from Al Qalam Quran Majeed, released under the SIL Open Font License 1.1.",
+  "description": "An Arabic naskh typeface for Qur’anic text: 2,188 glyphs, 618 mapped characters, full vocalisation, re-drawn with the Hashmi outline engine from Al Qalam Quran Majeed, released under the SIL Open Font License 1.1.",
   "featureList": "2,188 glyphs, 618 mapped characters, vocalised Arabic, GSUB/GPOS shaping, TTF and WOFF2",
   "isPartOf": {
     "@type": "SoftwareApplication",
@@ -109,8 +109,8 @@
       الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ
     </p>
     <p class="small">
-      Upar ki lines aap ke browser mein asli WOFF2 se chal rahi hain — tasveer
-      nahi.
+      The lines above are set live in the shipped WOFF2 in your browser — they are
+      not pictures.
     </p>
   </section>
 
@@ -122,28 +122,28 @@
   </section>
 
   <section id="match">
-    <h2>Reference se kitna qareeb hai?</h2>
+    <h2>How close is it to the reference?</h2>
     <p>
-      Naap, andaza nahi: dono fonts HarfBuzz se shape aur FreeType se draw hote
-      hain — wahi pipeline jo browser aur phone chalata hai.
+      Measured, not estimated: both fonts are shaped with HarfBuzz and rasterised
+      with FreeType — the pipeline browsers and phones use.
     </p>
     <ul class="facts">
       <li><b>Character coverage:</b> 618/618 = <b>100%</b></li>
-      <li><b>Line breaking:</b> 12/12 sample lines par bilkul same glyph run aur advances</li>
-      <li><b>Harf ka ink overlap:</b> mean <b>99.1%</b> (median 99.4%)</li>
-      <li><b>Poore jumle:</b> mean <b>99.6%</b></li>
+      <li><b>Line breaking:</b> identical glyph runs and advances on 12 of 12 sample lines</li>
+      <li><b>Letter ink overlap:</b> mean <b>99.1%</b> (median 99.4%)</li>
+      <li><b>Whole words:</b> mean <b>99.6%</b></li>
       <li><b>300 px/em diff:</b> <b>99.52%</b> shared ink</li>
     </ul>
     <div class="grid2">
       <figure>
         <img src="img/qalmi-zoom.png" width="1314" height="556" loading="lazy"
              alt="The basmala at 170 px in Al Qalam Quran Majeed (top) and Hashmi Qalmi Arabic (bottom)">
-        <figcaption>170 px — upar reference, neeche Hashmi Qalmi Arabic.</figcaption>
+        <figcaption>170 px — reference above, Hashmi Qalmi Arabic below.</figcaption>
       </figure>
       <figure>
         <img src="img/qalmi-diff.png" width="2303" height="505" loading="lazy"
              alt="Difference map at 300 px per em: black is shared ink, red is the reference only, blue is Hashmi Qalmi Arabic only">
-        <figcaption>300 px diff — kaala = dono same, laal = sirf reference, neela = sirf Hashmi.</figcaption>
+        <figcaption>300 px difference map — black = both, red = reference only, blue = Hashmi only.</figcaption>
       </figure>
     </div>
   </section>
@@ -166,27 +166,27 @@
       </tbody>
     </table>
     <p class="small">
-      Kis ke liye kaun sa? <b>Qur’an / Arabic text</b> → Qalmi Arabic;
-      <b>Urdu</b> rozmarra aur websites → <a href="index.html">Regular</a>;
-      headings aur poetry → <a href="kasheeda.html">Kasheeda</a>.
+      Which one where? <b>Qur’anic / Arabic text</b> → Qalmi Arabic;
+      everyday <b>Urdu</b> and websites → <a href="index.html">Regular</a>;
+      headings and poetry → <a href="kasheeda.html">Kasheeda</a>.
     </p>
   </section>
 
   <section id="install">
-    <h2>Install kaise karein</h2>
+    <h2>How to install</h2>
     <ol>
-      <li><b>Windows</b> — TTF par right-click → <i>Install for all users</i>.</li>
+      <li><b>Windows</b> — right-click the TTF → <i>Install for all users</i>.</li>
       <li><b>macOS</b> — TTF double-click → Font Book → <i>Install Font</i>.</li>
       <li><b>Linux</b> — <code>cp HashmiQalmiArabic-Regular.ttf ~/.local/share/fonts/ &amp;&amp; fc-cache -f</code></li>
-      <li><b>Android</b> — zFont → Downloads → <b>+</b> → Add file → yeh TTF →
-        Apply. “Failed to copy font” aaye to zFont → Settings → <b>File handler</b>
-        → <b>SAF</b>.</li>
+      <li><b>Android</b> — zFont → Downloads → <b>+</b> → Add file → this TTF →
+        Apply. If it says “Failed to copy font”, open zFont → Settings →
+        <b>File handler</b> → <b>SAF</b>.</li>
     </ol>
-    <p class="small">Poori tafseel: <a href="install.html">install guide</a>.</p>
+    <p class="small">Full step-by-step: <a href="install.html">install guide</a>.</p>
   </section>
 
   <section id="web">
-    <h2>Website par</h2>
+    <h2>On a website</h2>
     <pre><code>@font-face {
   font-family: "Hashmi Qalmi Arabic";
   src: url("HashmiQalmiArabic-Regular.woff2") format("woff2");
@@ -196,9 +196,9 @@
 p.ayah { font-family: "Hashmi Qalmi Arabic", serif; direction: rtl; }
 </code></pre>
     <p class="small">
-      Kya yeh font har Arabic letter cover karta hai? Jee nahi — yeh Qur’anic
-      Arabic ka set hai (618 characters). Modern standard Arabic ki har shakl ke
-      liye koi mukammal naskh font istemal karein.
+      Does it cover every Arabic letter? No — this is the Qur’anic Arabic set
+      (618 characters). For full Modern Standard Arabic use a complete naskh
+      font alongside it.
     </p>
   </section>
 
@@ -207,15 +207,16 @@ p.ayah { font-family: "Hashmi Qalmi Arabic", serif; direction: rtl; }
     <p>
       <a href="https://openfontlicense.org">SIL Open Font License 1.1</a> —
       websites, apps, books, print, embedding, modification, redistribution,
-      commercial projects: sab jaiz. Shartein: licence font ke sath rahe, aur
-      font akela bech kar paisa na kamaya jaye.
+      commercial projects are all permitted. The conditions: keep the licence
+      with the font, and do not sell the font on its own.
     </p>
     <p class="small">
-      Naap se sabit hota hai ke file copy nahi: reference ki koi outline byte
-      tak same nahi — tafseel <a href="proof.html">How it’s made</a>.
-      Outlines, engine aur tooling is repository mein bane hain; reference
-      <i>Al Qalam Quran Majeed</i> sirf naap ke liye use hua. Poori imandaari
-      <code>NOTICE.md</code> mein.
+      The measurement proves the file is not a copy: not one drawn outline is
+      byte-identical to the reference — see
+      <a href="proof.html">how it’s made</a>. The outlines, the engine and the
+      tooling were written in this repository; the reference
+      <i>Al Qalam Quran Majeed</i> was used only for measurement. The full,
+      honest account is in <code>NOTICE.md</code>.
     </p>
     <p class="cta">
       <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiQalmiArabic-Regular.ttf">Download Qalmi Arabic TTF</a>
