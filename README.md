@@ -6,6 +6,8 @@
 
 **Download:** [TTF](fonts/HashmiNastaleeq-Regular.ttf) ·
 [WOFF2](fonts/HashmiNastaleeq-Regular.woff2) ·
+**Kasheeda** [TTF](fonts/HashmiNastaleeqKasheeda-Regular.ttf) /
+[WOFF2](fonts/HashmiNastaleeqKasheeda-Regular.woff2) ·
 [latest release](https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest) ·
 [web page](https://mrghalibspcpu.github.io/Hashminastaleeq/)
 
@@ -20,6 +22,7 @@ and commercial use: install it, embed it in websites and apps, print with it.
 |---|---|
 | **Font file** | `fonts/HashmiNastaleeq-Regular.ttf` (26.9 MB) |
 | **Web file** | `fonts/HashmiNastaleeq-Regular.woff2` (10.7 MB) |
+| **Second style** | **Hashmi Nastaleeq Kasheeda** — `fonts/HashmiNastaleeqKasheeda-Regular.ttf` (25.0 MB), 19,671 glyphs, v1.003 |
 | **Glyphs** | 19,658 (79,239 contours) |
 | **Mapped characters** | 352 |
 | **Units per em** | 2048 |
@@ -163,7 +166,9 @@ npm run build && npm run preview
 ```
 
 App `fonts/` directory ko `/fonts/` par serve karta hai, is liye font ki sirf
-**ek** copy repository mein rehti hai.
+**ek** copy repository mein rehti hai. Header par **Regular / Kasheeda** ka
+switch hai — pura app (preview, compare, forms, glyph map) usi style par switch
+ho jata hai, reference column bhi apne mutabiq reference font dikhata hai.
 
 ---
 
@@ -184,7 +189,9 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/probe.py` | ek glyph ka reference vs Hashmi comparison |
 | `tools/verify.py` | structure + shaping parity + visual sheet |
 | `tools/ft_render.py` | **independent** renderer: HarfBuzz + FreeType |
-| `tools/specimen.py` | specimen sheet |
+| `tools/similarity.py` | measured match (`--ref --new --out --prefix`) |
+| `tools/evidence.py` | compare / zoom / diff sheets (`--ref --new --tag`) |
+| `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version`) |
 
 Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
 (gitignored) — parameters badalne par cache khud invalid ho jata hai.
@@ -348,13 +355,78 @@ python3 tools/evidence.py        # → compare_freetype.png, zoom.png, diff.png
 
 ---
 
-## 11. Repository layout
+## 11. Kasheeda style — ہاشمی نستعلیق کشیدہ
+
+Kasheeda nastaleeq ki "khinchi hui" shakl hai: wahi qalam, magar huruf ke darmiyan
+jornay wali lakeerein khench kar lambi kar di jati hain — jaise khushnavees
+safha bharne ke liye line ko tana deta hai. Yeh ek **alag font** hai, isi family
+ka doosra style:
+
+| | Regular | Kasheeda |
+|---|---|---|
+| Family | Hashmi Nastaleeq | Hashmi Nastaleeq Kasheeda |
+| File | `fonts/HashmiNastaleeq-Regular.ttf` (26.9 MB) | `fonts/HashmiNastaleeqKasheeda-Regular.ttf` (25.0 MB) |
+| WOFF2 | 10.7 MB | 7.1 MB |
+| Glyphs | 19,658 | 19,671 |
+| Version | 1.002 | 1.003 |
+| Reference it tracks | `Jameel Noori Nastaleeq Regular.ttf` | `Jameel-Noori-Nastaleeq-Kasheeda.ttf` |
+
+Naap (HarfBuzz + FreeType, wahi pipeline jo browser chalata hai):
+
+- **coverage** 352/352 characters = **100%**, koi missing ya extra glyph nahi,
+- **line breaking** 12/12 sample lines par bilkul same glyph run + advances,
+- **harf ka ink overlap** mean **99.3%** (median 99.4%, minimum 96.3%),
+- **poore jumle** mean **99.4%**,
+- **300 px/em diff** par **99.54%** shared ink.
+
+![kasheeda specimen](analysis/specimen_kasheeda.png)
+
+**170 px zoom** (upar reference, neeche Hashmi Kasheeda):
+
+![kasheeda zoom](analysis/kasheeda_zoom.png)
+
+Banane ka tareeqa bilkul Regular jaisa hi hai — reference ki koi glyph copy nahi
+hoti, har outline `hashmi_engine.Qalam` se dobara banaya jata hai (naye glyph
+naam, naye `glyf`/`loca`/`hmtx`, GSUB/GPOS/GDEF dobara point kiye gaye):
+
+```bash
+env PYTHONPATH=tools python3 tools/build.py \
+  --reference "Jameel-Noori-Nastaleeq-Kasheeda.ttf" \
+  --family "Hashmi Nastaleeq Kasheeda" --version "Version 1.003" \
+  --ps-name "HashmiNastaleeqKasheeda-Regular" \
+  --out fonts/HashmiNastaleeqKasheeda-Regular.ttf \
+  --cache analysis/reauthor_cache_kasheeda.pkl \
+  --report analysis/build_report_kasheeda.json
+```
+
+Naapne aur dikhane ke tools (regular aur kasheeda dono par chalte hain):
+
+```bash
+python3 tools/similarity.py --ref "Jameel-Noori-Nastaleeq-Kasheeda.ttf" \
+  --new fonts/HashmiNastaleeqKasheeda-Regular.ttf --prefix kasheeda_
+python3 tools/evidence.py --ref "Jameel-Noori-Nastaleeq-Kasheeda.ttf" \
+  --new fonts/HashmiNastaleeqKasheeda-Regular.ttf --tag kasheeda_ \
+  --ref-label "Jameel Noori Kasheeda" --new-label "Hashmi Kasheeda"
+python3 tools/specimen.py --font fonts/HashmiNastaleeqKasheeda-Regular.ttf \
+  --out analysis/specimen_kasheeda.png --title "ہاشمی نستعلیق کشیدہ" \
+  --latin "Hashmi Nastaleeq Kasheeda" --version v1.003
+```
+
+Tester app mein header par **Regular / Kasheeda** ka switch hai — dono styles,
+dono reference fonts, aur har panel (preview, compare, forms, glyph map) usi
+style par switch ho jata hai.
+
+---
+
+## 12. Repository layout
 
 ```
 Hashminastaleeq/
 ├── fonts/
-│   ├── HashmiNastaleeq-Regular.ttf      ← the font
-│   └── HashmiNastaleeq-Regular.woff2    ← web build
+│   ├── HashmiNastaleeq-Regular.ttf       ← the font
+│   ├── HashmiNastaleeq-Regular.woff2     ← web build
+│   ├── HashmiNastaleeqKasheeda-Regular.ttf   ← the kasheeda style
+│   └── HashmiNastaleeqKasheeda-Regular.woff2 ← kasheeda web build
 ├── tools/                               ← font pipeline
 │   ├── hashmi_engine.py
 │   ├── build.py
@@ -379,8 +451,14 @@ Hashminastaleeq/
 │   ├── diff.png                         ← 300 px difference map
 │   ├── similarity.png                   ← measured similarity report
 │   ├── similarity.json
-│   └── build_report.json
-└── Jameel Noori Nastaleeq Regular.ttf   ← reference (for comparison only)
+│   ├── kasheeda_similarity.json         ← measured match, kasheeda
+│   ├── kasheeda_zoom.png                ← kasheeda large-size comparison
+│   ├── kasheeda_diff.png                ← kasheeda 300 px difference map
+│   ├── specimen_kasheeda.png            ← kasheeda specimen sheet
+│   ├── build_report.json
+│   └── build_report_kasheeda.json
+├── Jameel Noori Nastaleeq Regular.ttf   ← reference (for comparison only)
+└── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← kasheeda reference (for comparison only)
 ```
 
 ---
@@ -391,15 +469,16 @@ code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
 
 ---
 
-## 12. Android par kaise lagaayein
+## 13. Android par kaise lagaayein
 
 Android system font read-only partition par rakhta hai, is liye **koi aam app
 poore phone ka font khud nahi badal sakti**. Bina root sirf do cheezein chalti
 hain — phone ka apna font engine (uska folder ya store) ya koi installer app.
 Isi liye is repo mein koi Android app shamil nahi: font file hi kaafi hai.
 
-**Font file:**
-[`fonts/HashmiNastaleeq-Regular.ttf`](fonts/HashmiNastaleeq-Regular.ttf) (26.9 MB)
+**Font file** (jo style pasand ho — steps dono ke liye same hain):
+[`fonts/HashmiNastaleeq-Regular.ttf`](fonts/HashmiNastaleeq-Regular.ttf) (26.9 MB) ya
+[`fonts/HashmiNastaleeqKasheeda-Regular.ttf`](fonts/HashmiNastaleeqKasheeda-Regular.ttf) (25.0 MB)
 
 1. **Phone ka apna font screen** — Settings → Display → Font (Samsung, Xiaomi,
    Realme, Oppo, Vivo) ya Theme app → Fonts. Agar wahan **“+ / Add font /
@@ -421,7 +500,7 @@ Isi liye is repo mein koi Android app shamil nahi: font file hi kaafi hai.
 
 ---
 
-## 13. Credits (shukriya)
+## 14. Credits (shukriya)
 
 - **Typeface design, idea aur project:** **Syed Sakhir Hashmi** — font unhi ke
   naam par hai, aur is font software ke copyright holder bhi wohi hain
@@ -436,7 +515,7 @@ Agar aap font aage share karein to credit line sath rakhein:
 
 ---
 
-## 14. Licence (khulasa)
+## 15. Licence (khulasa)
 
 - **Font** (`fonts/*.ttf`, `*.woff2`) — **SIL Open Font License 1.1**.
   Use, embed, modify, redistribute, commercial projects: sab allowed.

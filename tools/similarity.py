@@ -22,10 +22,21 @@ from PIL import Image, ImageDraw, ImageFont
 import freetype
 import uharfbuzz as hb
 
+import argparse
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "Jameel Noori Nastaleeq Regular.ttf")
 NEW = os.path.join(ROOT, "fonts", "HashmiNastaleeq-Regular.ttf")
 OUT = os.path.join(ROOT, "analysis")
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="Measure one font against its reference.")
+    ap.add_argument("--ref", help="reference font")
+    ap.add_argument("--new", help="font to measure")
+    ap.add_argument("--out", help="output directory")
+    ap.add_argument("--prefix", default="", help="file-name prefix for the report")
+    return ap.parse_args(argv)
 
 EM = 128          # pixels per em for the glyph comparison
 PAD = 40
@@ -339,7 +350,16 @@ def cmap_of_cached(path):
     return _CACHE[path]
 
 
-def main():
+def main(argv=None):
+    global REF, NEW, OUT
+    args = parse_args(argv)
+    if args.ref:
+        REF = os.path.abspath(args.ref)
+    if args.new:
+        NEW = os.path.abspath(args.new)
+    if args.out:
+        OUT = os.path.abspath(args.out)
+    prefix = args.prefix
     os.makedirs(OUT, exist_ok=True)
     ref_cmap, new_cmap = cmap_of(REF), cmap_of(NEW)
     shared = sorted(set(ref_cmap) & set(new_cmap))
@@ -407,9 +427,9 @@ def main():
         "worst": sorted(rows, key=lambda r: r["iou"])[:12],
         "best": sorted(rows, key=lambda r: r["iou"])[-6:][::-1],
     }
-    with open(os.path.join(OUT, "similarity.json"), "w") as f:
+    with open(os.path.join(OUT, prefix + "similarity.json"), "w") as f:
         json.dump(summary, f, indent=1, ensure_ascii=False)
-    sheet(rows, summary, words, os.path.join(OUT, "similarity.png"))
+    sheet(rows, summary, words, os.path.join(OUT, prefix + "similarity.png"))
 
     print(f"coverage  {len(shared)}/{len(ref_cmap)} = {summary['coverage']['percent']:.1f}%"
           f"  (missing {len(missing)}, extra {len(extra)})")
@@ -426,7 +446,7 @@ def main():
         print(f"{k:18s} n={st['n']:4d} mean {st['mean']*100:5.1f}%  median {st['median']*100:5.1f}%"
               f"  p10 {st['p10']*100:5.1f}%  min {st['min']*100:5.1f}%")
     print("worst:", ", ".join(f"{r['char']} {r['iou']*100:.0f}%" for r in summary["worst"]))
-    print("wrote analysis/similarity.json and analysis/similarity.png")
+    print("wrote %s" % os.path.relpath(os.path.join(OUT, prefix + "similarity.json"), ROOT))
 
 
 if __name__ == "__main__":

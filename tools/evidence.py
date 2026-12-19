@@ -10,6 +10,7 @@ browser or an operating system will show.
       analysis/diff.png              one line at 300 px with a difference map
                                      (red = reference only, blue = Hashmi only)
 """
+import argparse
 import os
 import sys
 
@@ -25,6 +26,15 @@ NEW = os.path.join(ROOT, "fonts", "HashmiNastaleeq-Regular.ttf")
 OUT = os.path.join(ROOT, "analysis")
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SANS_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+TAG = ""
+REF_LABEL = "Jameel Noori"
+NEW_LABEL = "Hashmi"
+
+
+def _out(name):
+    return os.path.join(OUT, TAG + name)
+
 
 LINES = [
     ("بسم اللہ الرحمن الرحیم", 60),
@@ -62,7 +72,7 @@ def compare():
             a = img[..., None]
             rgb[y:y + img.shape[0], 10:10 + img.shape[1]] *= (1 - a)
         tiles.append((rgb * 255).astype(np.uint8))
-    title = "HarfBuzz + FreeType  —  reference above, Hashmi below"
+    title = "HarfBuzz + FreeType  —  %s above, %s below" % (REF_LABEL, NEW_LABEL)
     title_w = ImageDraw.Draw(Image.new("RGB", (10, 10))).textlength(title, font=SANS_B and ImageFont.truetype(SANS_B, 26))
     W = max(max(t.shape[1] for t in tiles), int(title_w) + 28)
     H = sum(t.shape[0] + 14 for t in tiles) + 70
@@ -75,8 +85,8 @@ def compare():
     for t in tiles:
         sheet.paste(Image.fromarray(t), (0, y))
         y += t.shape[0] + 14
-    sheet.save(os.path.join(OUT, "compare_freetype.png"))
-    print("wrote analysis/compare_freetype.png", sheet.size)
+    sheet.save(_out("compare_freetype.png"))
+    print("wrote", os.path.relpath(_out("compare_freetype.png"), ROOT), sheet.size)
 
 
 def zoom():
@@ -87,12 +97,12 @@ def zoom():
     H = top.shape[0] + bot.shape[0] + 80
     img = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(img)
-    for arr, y, tag in ((top, 44, "Jameel Noori"), (bot, top.shape[0] + 66, "Hashmi")):
+    for arr, y, tag in ((top, 44, REF_LABEL), (bot, top.shape[0] + 66, NEW_LABEL)):
         rgb = np.ones((arr.shape[0], arr.shape[1], 3), np.float32) * (1 - arr[..., None])
         img.paste(Image.fromarray((rgb * 255).astype(np.uint8)), (12, y))
         d.text((14, y - 24), tag, font=ImageFont.truetype(SANS, 17), fill=(108, 112, 126))
-    img.save(os.path.join(OUT, "zoom.png"))
-    print("wrote analysis/zoom.png", img.size)
+    img.save(_out("zoom.png"))
+    print("wrote", os.path.relpath(_out("zoom.png"), ROOT), img.size)
 
 
 def diff():
@@ -136,17 +146,43 @@ def diff():
     W, H = w + 28, h + 86
     sheet = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(sheet)
-    d.text((14, 12), "300 px per em — black = both, red = reference only, blue = Hashmi only",
+    d.text((14, 12), "300 px per em — black = both, red = reference only, blue = %s only" % NEW_LABEL,
            font=ImageFont.truetype(SANS_B, 20), fill=(24, 26, 34))
     d.text((14, 40), "ink overlap %.2f%%  (best alignment, shift %+d,%+d px)"
            % (100.0 * inter / max(union, 1), dx, dy),
            font=ImageFont.truetype(SANS, 18), fill=(14, 116, 92))
     sheet.paste(Image.fromarray((rgb * 255).astype(np.uint8)), (14, 72))
-    sheet.save(os.path.join(OUT, "diff.png"))
-    print("wrote analysis/diff.png", sheet.size, "ink overlap %.2f%%" % (100.0 * inter / max(union, 1)))
+    sheet.save(_out("diff.png"))
+    print("wrote", os.path.relpath(_out("diff.png"), ROOT), sheet.size,
+          "ink overlap %.2f%%" % (100.0 * inter / max(union, 1)))
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    ap.add_argument("--ref", help="reference font (default: Jameel Noori Nastaleeq Regular)")
+    ap.add_argument("--new", help="our font (default: fonts/HashmiNastaleeq-Regular.ttf)")
+    ap.add_argument("--out", help="output directory (default: analysis)")
+    ap.add_argument("--tag", default="", help="filename prefix, e.g. 'kasheeda_'")
+    ap.add_argument("--ref-label", default="Jameel Noori")
+    ap.add_argument("--new-label", default="Hashmi")
+    return ap.parse_args(argv)
+
+
+def main(argv=None):
+    global REF, NEW, OUT, TAG, REF_LABEL, NEW_LABEL
+    args = parse_args(argv)
+    if args.ref:
+        REF = os.path.abspath(args.ref)
+    if args.new:
+        NEW = os.path.abspath(args.new)
+    if args.out:
+        OUT = os.path.abspath(args.out)
+    TAG, REF_LABEL, NEW_LABEL = args.tag, args.ref_label, args.new_label
+    os.makedirs(OUT, exist_ok=True)
     compare()
     zoom()
     diff()
+
+
+if __name__ == "__main__":
+    main()

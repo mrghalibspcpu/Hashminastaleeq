@@ -44,10 +44,38 @@ h1 {
   line-height: 1.05;
 }
 
+/* The site draws its Urdu samples with the real font files, pulled from the
+   same repository through jsDelivr (WOFF2, ~11 MB / ~7 MB). A visitor's browser
+   only downloads them when an element actually uses the family. */
+@font-face {
+  font-family: "Hashmi Nastaleeq";
+  src: url("https://cdn.jsdelivr.net/gh/mrghalibspcpu/Hashminastaleeq@main/fonts/HashmiNastaleeq-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hashmi Nastaleeq Kasheeda";
+  src: url("https://cdn.jsdelivr.net/gh/mrghalibspcpu/Hashminastaleeq@main/fonts/HashmiNastaleeqKasheeda-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 .urdu {
   margin: 12px 0 0;
   font-size: clamp(22px, 3.4vw, 30px);
   color: var(--accent);
+  font-family: "Hashmi Nastaleeq", "Noto Nastaliq Urdu", serif;
+  line-height: 2;
+}
+
+.kasheeda-line {
+  direction: rtl;
+  font-family: "Hashmi Nastaleeq Kasheeda", "Hashmi Nastaleeq", "Noto Nastaliq Urdu", serif;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 2.2;
+  color: var(--ink, #14171f);
+  margin: 18px 0;
 }
 
 .lede {
@@ -172,7 +200,21 @@ article blockquote {
   background: #f3faf7; border-radius: 0 8px 8px 0; color: #2b3a35;
 }
 .lead { font-size: 18px; color: #2c303c; }
-.urdu-line { direction: rtl; lang: ur; font-size: 22px; line-height: 2; color: var(--accent); }
+.urdu-line {
+  direction: rtl;
+  font-family: "Hashmi Nastaleeq", "Noto Nastaliq Urdu", serif;
+  font-size: 22px;
+  line-height: 2.1;
+  color: var(--accent);
+}
+.kasheeda-line {
+  direction: rtl;
+  font-family: "Hashmi Nastaleeq Kasheeda", "Hashmi Nastaleeq", "Noto Nastaliq Urdu", serif;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 2.2;
+  color: #14171f;
+  margin: 18px 0;
+}
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0; }
 .card-link {
   display: block; padding: 18px; border: 1px solid var(--line); border-radius: 12px;

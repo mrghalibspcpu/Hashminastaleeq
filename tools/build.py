@@ -12,6 +12,7 @@ Outputs:
     fonts/HashmiNastaleeq-Regular.woff2   (when brotli is available)
     analysis/build_report.json
 """
+import argparse
 import copy
 import json
 import os
@@ -30,20 +31,24 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hashmi_engine import ContourPen, Qalam, reauthor_glyph  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REFERENCE = os.path.join(ROOT, "Jameel Noori Nastaleeq Regular.ttf")
-OUT_DIR = os.path.join(ROOT, "fonts")
-OUT_TTF = os.path.join(OUT_DIR, "HashmiNastaleeq-Regular.ttf")
-OUT_WOFF2 = os.path.join(OUT_DIR, "HashmiNastaleeq-Regular.woff2")
-REPORT = os.path.join(ROOT, "analysis", "build_report.json")
-CACHE = os.path.join(ROOT, "analysis", "reauthor_cache.pkl")
 
-FAMILY = "Hashmi Nastaleeq"
-STYLE = "Regular"
-VERSION = "Version 1.002"
-VENDOR_URL = "https://github.com/mrghalibspcpu/Hashminastaleeq"
-AUTHOR = "Syed Sakhir Hashmi"
-COPYRIGHT = ("Copyright (c) 2026 Syed Sakhir Hashmi (Hashmi Nastaleeq Project)\n"
-             "https://github.com/mrghalibspcpu/Hashminastaleeq")
+# Filled in by main() from the command line; the defaults build the regular
+# Hashmi Nastaleeq from the regular reference, exactly as before.
+CONFIG = {
+    "reference": os.path.join(ROOT, "Jameel Noori Nastaleeq Regular.ttf"),
+    "family": "Hashmi Nastaleeq",
+    "style": "Regular",
+    "version": "Version 1.002",
+    "ps_name": "HashmiNastaleeq-Regular",
+    "out_ttf": os.path.join(ROOT, "fonts", "HashmiNastaleeq-Regular.ttf"),
+    "out_woff2": os.path.join(ROOT, "fonts", "HashmiNastaleeq-Regular.woff2"),
+    "cache": os.path.join(ROOT, "analysis", "reauthor_cache.pkl"),
+    "report": os.path.join(ROOT, "analysis", "build_report.json"),
+    "vendor_url": "https://github.com/mrghalibspcpu/Hashminastaleeq",
+    "author": "Syed Sakhir Hashmi",
+    "copyright": ("Copyright (c) 2026 Syed Sakhir Hashmi (Hashmi Nastaleeq Project)\n"
+                  "https://github.com/mrghalibspcpu/Hashminastaleeq"),
+}
 LICENSE_URL = "https://openfontlicense.org"
 LICENSE_DESC = (
     "This Font Software is licensed under the SIL Open Font License, "
@@ -89,15 +94,17 @@ def _cache_key(q, ref_path):
     return params, st.st_size, int(st.st_mtime)
 
 
-def reauthor_all(font, q):
+def reauthor_all(font, q, reference=None, cache=None):
     """Returns ({glyphName: reauthored contours}, stats)."""
     gs = font.getGlyphSet()
     order = font.getGlyphOrder()
-    key = _cache_key(q, REFERENCE)
+    reference = reference or CONFIG["reference"]
+    cache = cache or CONFIG["cache"]
+    key = _cache_key(q, reference)
 
-    if os.path.exists(CACHE):
+    if os.path.exists(cache):
         try:
-            with open(CACHE, "rb") as fh:
+            with open(cache, "rb") as fh:
                 cached = pickle.load(fh)
             if cached.get("key") == key:
                 print("  re-using cached outlines (%d glyphs)"
@@ -141,10 +148,10 @@ def reauthor_all(font, q):
     print("  re-authored %d glyphs in %.1fs" % (stats["reauthored"],
                                                 time.time() - t0))
     try:
-        with open(CACHE, "wb") as fh:
+        with open(cache, "wb") as fh:
             pickle.dump({"key": key, "data": new_data, "stats": stats}, fh,
                         protocol=pickle.HIGHEST_PROTOCOL)
-        print("  cached -> analysis/%s" % os.path.basename(CACHE))
+        print("  cached -> %s" % os.path.relpath(cache, ROOT))
     except Exception as exc:                           # noqa: BLE001
         print("  (could not write cache: %s)" % exc)
     return new_data, stats
@@ -308,28 +315,32 @@ def assemble(ref, new_data, mapping, new_order):
 
 
 def rebuild_name(font):
+    family = CONFIG["family"]
+    style = CONFIG["style"]
+    ps_name = CONFIG["ps_name"]
+    version = CONFIG["version"]
+    family_desc = "%s — a Nastaleeq typeface for Urdu, drawn with the Hashmi qalam engine." % family
     name = newTable("name")
     recs = [
-        (0, COPYRIGHT),
-        (1, FAMILY),
-        (2, STYLE),
-        (3, "Hashmi Nastaleeq; 1.002; HSHM; HashmiNastaleeq-Regular"),
-        (4, "%s %s" % (FAMILY, STYLE)),
-        (5, VERSION),
-        (6, "HashmiNastaleeq-Regular"),
-        (7, "Hashmi Nastaleeq is a project of the Hashmi type foundry."),
-        (8, AUTHOR),
-        (9, AUTHOR),
-        (10, "Hashmi Nastaleeq — a Nastaleeq typeface for Urdu, drawn with the "
-             "Hashmi qalam engine."),
-        (11, VENDOR_URL),
-        (12, VENDOR_URL),
+        (0, CONFIG["copyright"]),
+        (1, family),
+        (2, style),
+        (3, "%s; 1.003; HSHM; %s" % (family, ps_name)),
+        (4, "%s %s" % (family, style)),
+        (5, version),
+        (6, ps_name),
+        (7, "%s is a project of the Hashmi type foundry." % family),
+        (8, CONFIG["author"]),
+        (9, CONFIG["author"]),
+        (10, family_desc),
+        (11, CONFIG["vendor_url"]),
+        (12, CONFIG["vendor_url"]),
         (13, LICENSE_DESC),
         (14, LICENSE_URL),
-        (16, FAMILY),
-        (17, STYLE),
-        (19, "Hashmi Nastaleeq"),
-        (20, "Hashmi Nastaleeq"),
+        (16, family),
+        (17, style),
+        (19, family),
+        (20, family),
     ]
     for nid, val in recs:
         name.setName(val, nid, 3, 1, 0x409)
@@ -423,16 +434,58 @@ def update_metrics(font):
 
 
 # ---------------------------------------------------------------------------
-def main():
-    os.makedirs(OUT_DIR, exist_ok=True)
-    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
-    print("Reference:", os.path.basename(REFERENCE))
-    ref = TTFont(REFERENCE, recalcTimestamp=False)
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="Build a Hashmi Nastaleeq font from a reference.")
+    ap.add_argument("--reference", help="reference TTF to study")
+    ap.add_argument("--family", help="font family name")
+    ap.add_argument("--style", default=None)
+    ap.add_argument("--version", default=None)
+    ap.add_argument("--ps-name", dest="ps_name", default=None)
+    ap.add_argument("--out", help="output .ttf path")
+    ap.add_argument("--woff2", help="output .woff2 path (empty string to skip)")
+    ap.add_argument("--cache", help="re-authoring cache file")
+    ap.add_argument("--report", help="build report json path")
+    return ap.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    if args.reference:
+        CONFIG["reference"] = os.path.abspath(args.reference)
+    if args.family:
+        CONFIG["family"] = args.family
+    if args.style:
+        CONFIG["style"] = args.style
+    if args.version:
+        CONFIG["version"] = args.version
+    if args.ps_name:
+        CONFIG["ps_name"] = args.ps_name
+    if args.out:
+        CONFIG["out_ttf"] = os.path.abspath(args.out)
+        if not args.woff2:
+            CONFIG["out_woff2"] = os.path.splitext(CONFIG["out_ttf"])[0] + ".woff2"
+    if args.woff2 is not None:
+        CONFIG["out_woff2"] = os.path.abspath(args.woff2) if args.woff2 else ""
+    if args.cache:
+        CONFIG["cache"] = os.path.abspath(args.cache)
+    if args.report:
+        CONFIG["report"] = os.path.abspath(args.report)
+
+    reference = CONFIG["reference"]
+    out_ttf = CONFIG["out_ttf"]
+    out_woff2 = CONFIG["out_woff2"]
+    report = CONFIG["report"]
+
+    os.makedirs(os.path.dirname(out_ttf), exist_ok=True)
+    os.makedirs(os.path.dirname(report), exist_ok=True)
+    print("Reference:", os.path.basename(reference))
+    print("Family:   ", CONFIG["family"], CONFIG["style"])
+    ref = TTFont(reference, recalcTimestamp=False)
     ref["glyf"].ensureDecompiled()
 
     q = Qalam(ref["head"].unitsPerEm)
     print("Re-authoring glyphs with the Hashmi qalam ...")
-    new_data, stats = reauthor_all(ref, q)
+    new_data, stats = reauthor_all(ref, q, reference)
 
     print("Naming ...")
     roles = glyph_roles(ref)
@@ -449,29 +502,32 @@ def main():
     font = assemble(ref, new_data, mapping, new_order)
 
     print("Saving ...")
-    font.save(OUT_TTF)
-    size = os.path.getsize(OUT_TTF)
-    print("  fonts/%s  (%.1f MB)" % (os.path.basename(OUT_TTF), size / 1e6))
+    font.save(out_ttf)
+    size = os.path.getsize(out_ttf)
+    print("  %s  (%.1f MB)" % (os.path.relpath(out_ttf, ROOT), size / 1e6))
 
     woff2_size = None
-    try:
-        import brotli  # noqa: F401
-        f2 = TTFont(OUT_TTF, recalcTimestamp=False)
-        f2.flavor = "woff2"
-        f2.save(OUT_WOFF2)
-        woff2_size = os.path.getsize(OUT_WOFF2)
-        print("  fonts/%s  (%.1f MB)" % (os.path.basename(OUT_WOFF2),
-                                         woff2_size / 1e6))
-    except ImportError:
-        print("  (brotli not installed: skipping woff2)")
+    if out_woff2:
+        try:
+            import brotli  # noqa: F401
+            f2 = TTFont(out_ttf, recalcTimestamp=False)
+            f2.flavor = "woff2"
+            f2.save(out_woff2)
+            woff2_size = os.path.getsize(out_woff2)
+            print("  %s  (%.1f MB)" % (os.path.relpath(out_woff2, ROOT),
+                                       woff2_size / 1e6))
+        except ImportError:
+            print("  (brotli not installed: skipping woff2)")
 
     stats.update({"ttf_bytes": size, "woff2_bytes": woff2_size,
                   "num_glyphs": len(new_order),
                   "upem": font["head"].unitsPerEm,
-                  "cmap_codepoints": len(font.getBestCmap())})
-    with open(REPORT, "w", encoding="utf-8") as fh:
+                  "cmap_codepoints": len(font.getBestCmap()),
+                  "family": CONFIG["family"], "style": CONFIG["style"],
+                  "reference": os.path.basename(reference)})
+    with open(report, "w", encoding="utf-8") as fh:
         json.dump(stats, fh, indent=2)
-    print("Report: analysis/build_report.json")
+    print("Report:", os.path.relpath(report, ROOT))
 
 
 if __name__ == "__main__":

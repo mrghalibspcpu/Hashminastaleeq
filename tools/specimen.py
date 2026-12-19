@@ -1,4 +1,11 @@
-"""Generate a specimen sheet for Hashmi Nastaleeq."""
+"""Generate a specimen sheet for Hashmi Nastaleeq.
+
+    python3 tools/specimen.py                     # regular
+    python3 tools/specimen.py --font fonts/HashmiNastaleeqKasheeda-Regular.ttf \
+        --out analysis/specimen_kasheeda.png --title "ہاشمی نستعلیق کشیدہ" \
+        --latin "Hashmi Nastaleeq Kasheeda" --version v1.003
+"""
+import argparse
 import os
 import sys
 
@@ -11,6 +18,10 @@ from render import flatten_contours, glyph_contours, rasterize, shape_text  # no
 
 FONT = "fonts/HashmiNastaleeq-Regular.ttf"
 OUT = "analysis/specimen.png"
+TITLE = "ہاشمی نستعلیق"
+LATIN = "Hashmi Nastaleeq"
+TAGLINE = "اردو کے لیے ایک نیا نستعلیق فونٹ"
+VERSION = "v1.000"
 
 W = 1500
 PAD = 56
@@ -104,11 +115,10 @@ def main():
     canvas = np.ones((2600, W, 3), dtype=np.float32) * np.array(BG, dtype=np.float32)
 
     y = 46
-    y = text_block(canvas, ttf, "ہاشمی نستعلیق", y, 150)
-    y = text_block(canvas, ttf, "Hashmi Nastaleeq", y + 2, 30, MUTED,
+    y = text_block(canvas, ttf, TITLE, y, 150)
+    y = text_block(canvas, ttf, LATIN, y + 2, 30, MUTED,
                    direction="ltr", align="right")
-    y = text_block(canvas, ttf,
-                   "اردو کے لیے ایک نیا نستعلیق فونٹ", y, 30, ACCENT)
+    y = text_block(canvas, ttf, TAGLINE, y, 30, ACCENT)
     y += 18
     y = rule(canvas, y + 4)
     y += 34
@@ -150,9 +160,11 @@ def main():
 
     y = rule(canvas, y)
     y += 24
+    n_glyphs = len(ttf.getGlyphOrder())
+    upem = ttf["head"].unitsPerEm
     y = text_block(canvas, ttf,
-                   "Hashmi Nastaleeq · 19,658 glyphs · UPM 2048 · v1.000", y, 22,
-                   MUTED, direction="ltr")
+                   "%s · %s glyphs · UPM %d · %s" % (LATIN, format(n_glyphs, ","), upem, VERSION),
+                   y, 22, MUTED, direction="ltr")
 
     img = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
     img = img.crop((0, 0, W, min(2600, int(y) + 40)))
@@ -161,5 +173,19 @@ def main():
     print("wrote", OUT, img.size)
 
 
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="specimen sheet")
+    ap.add_argument("--font", default=FONT)
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--title", default=TITLE)
+    ap.add_argument("--latin", default=LATIN)
+    ap.add_argument("--tagline", default=TAGLINE)
+    ap.add_argument("--version", default=VERSION)
+    return ap.parse_args(argv)
+
+
 if __name__ == "__main__":
+    _a = parse_args()
+    FONT, OUT = _a.font, _a.out
+    TITLE, LATIN, TAGLINE, VERSION = _a.title, _a.latin, _a.tagline, _a.version
     main()
