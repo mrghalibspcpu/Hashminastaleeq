@@ -420,6 +420,9 @@ App kya karti hai:
   kholta hai); wahan “+” tile se file chun kar apply,
 - apna Urdu text **Hashmi Nastaleeq** mein preview (size slider + samples),
 - `.ttf` ko **Downloads** mein save karna aur doosri apps ke sath share karna,
+- **“Share your text as image”** — Urdu likhein, Hashmi Nastaleeq mein PNG ban
+  kar share/save; **har phone par chalta hai** (font engine ya root ki zaroorat
+  nahi),
 - **“Check what this phone can do”** — is phone par kaun sa rasta chalta hai
   (font folder / store / installer app / root) aur ek saaf verdict,
 - **rooted phone**: ek tap par **Magisk module** banati hai jo Android ka system
