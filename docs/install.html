@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to install an Urdu Nastaleeq font — Windows, Android, iPhone, Word</title>
-<meta name="description" content="Step by step: how to install the free Hashmi Nastaleeq font in Windows 10/11, macOS, Android, iPhone, Linux, Microsoft Word and Google Docs — plus fixes when the font does not appear.">
-<meta name="keywords" content="how to install urdu font, urdu nastaleeq font install, install font windows, install font android, jameel noori install, urdu font in word, nastaleeq keyboard">
+<meta name="description" content="Step by step: install the free Hashmi Nastaleeq font in Windows 10/11, macOS, Android, iPhone and Linux, use it in Microsoft Word, and fix it when the font does not appear in the list.">
+<meta name="keywords" content="how to install urdu font, urdu nastaleeq font install, install font windows, install font android, urdu font in word, nastaleeq keyboard, install font iphone">
 <link rel="canonical" href="https://mrghalibspcpu.github.io/Hashminastaleeq/install.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to install an Urdu Nastaleeq font (all devices)">
@@ -19,15 +19,15 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to install the Hashmi Nastaleeq Urdu font",
-  "description": "Install a free Urdu Nastaleeq font on Windows, Android, iPhone, macOS, Linux and use it in Word.",
+  "description": "Install a free Urdu Nastaleeq font on Windows, Android, iPhone, macOS and Linux, and use it in Word.",
   "totalTime": "PT5M",
   "tool": [{ "@type": "HowToTool", "name": "HashmiNastaleeq-Regular.ttf" }],
   "step": [
-    { "@type": "HowToStep", "name": "Download the font", "text": "Download HashmiNastaleeq-Regular.ttf (26.9 MB) from the releases page." },
-    { "@type": "HowToStep", "name": "Install on Windows", "text": "Right-click the .ttf file and choose Install for all users, then restart Word." },
-    { "@type": "HowToStep", "name": "Install on Android", "text": "Open Settings > Display > Font and use Add font if the phone offers it, otherwise import the .ttf in a font installer such as zFont (set its file handler to SAF so zFile or Shizuku are not needed). Rooted phones can flash a systemless module that replaces the system Urdu font." },
-    { "@type": "HowToStep", "name": "Install on iPhone", "text": "Save the .ttf to Files, tap it, then install the profile from Settings." },
-    { "@type": "HowToStep", "name": "Use it in Word", "text": "Select the text and choose Hashmi Nastaleeq in the font list; set the paragraph direction to right-to-left." }
+    { "@type": "HowToStep", "name": "Download the font", "text": "Download HashmiNastaleeq-Regular.ttf (26.9 MB) — the direct link is on this page, and the releases page holds the same file." },
+    { "@type": "HowToStep", "name": "Install on Windows", "text": "Right-click the .ttf file and choose Install for all users, then close and reopen Word." },
+    { "@type": "HowToStep", "name": "Install on Android", "text": "Open Settings > Display > Font and use Add font if the phone offers it; otherwise import the .ttf in a font installer such as zFont, with its file handler set to SAF so zFile or Shizuku are not needed. A rooted phone can flash a systemless module that replaces the system Urdu font." },
+    { "@type": "HowToStep", "name": "Install on iPhone", "text": "Save the .ttf to Files, tap it, then approve the downloaded profile in Settings." },
+    { "@type": "HowToStep", "name": "Use it in Word", "text": "Select the text, choose Hashmi Nastaleeq in the font list, and set the paragraph direction to right-to-left." }
   ]
 }
 </script>
@@ -36,12 +36,14 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Font install ho gaya magar Word mein nazar nahi aa raha?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Word ko band karke dobara kholein. Agar phir bhi na aaye to Control Panel > Fonts mein check karein ke font install hua hai; kabhi kabhi file ko 'Install for all users' ke bajaye user install karna padta hai." } },
-    { "@type": "Question", "name": "Urdu likhne ke liye alag keyboard chahiye?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Font aur keyboard alag cheezein hain. Font sirf shakl badalta hai. Urdu likhne ke liye Windows/macOS/Android mein Urdu keyboard add karein (Settings > Language > Add keyboard)." } },
-    { "@type": "Question", "name": "Kya yeh font mobile par bhi chalta hai?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Haan. Android par zFont jaise installer se, iPhone par profile install karke, aur websites par WOFF2 file ke zariye." } }
+    { "@type": "Question", "name": "The font installed but Word does not list it. What now?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Close Word completely and open it again, because Word reads the font list at start-up. If the name is still missing, check Settings > Personalization > Fonts on Windows to confirm the install, and try the per-user Install option instead of Install for all users." } },
+    { "@type": "Question", "name": "Do I need a separate keyboard to type Urdu?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. A font only changes how text is drawn; the keyboard decides which characters are typed. Add an Urdu keyboard in Settings > Language on Windows, macOS or Android, then switch layouts with the shortcut your system uses." } },
+    { "@type": "Question", "name": "Does the font work on a phone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. On Android, import the .ttf in a font installer such as zFont or use the phone maker's own font screen. On iPhone, install the font profile. On the web, load the WOFF2 with @font-face — no installation needed." } },
+    { "@type": "Question", "name": "Does installing it replace my existing Urdu font?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It installs alongside the fonts you already have. Jameel Noori, Noto Nastaliq and Hashmi Nastaleeq can all be present at once, and you pick one per document or per app." } }
   ]
 }
 </script>
@@ -57,7 +59,6 @@
     <a href="web.html">For websites</a>
     <a href="compare.html">Compare</a>
     <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download</a>
-  
   </div>
 </nav>
 
@@ -65,101 +66,102 @@
 
   <h1>How to install an Urdu Nastaleeq font</h1>
   <p class="lead">
-    Hashmi Nastaleeq ki TTF file install karna har device par 1–2 minute ka kaam
-    hai. Neeche Windows, Android, iPhone, macOS, Linux aur Microsoft Word ke
-    steps hain — aur agar font list mein na aaye to us ka hal bhi.
+    Installing the Hashmi Nastaleeq TTF takes one or two minutes on any device.
+    Below are the steps for Windows, Android, iPhone, macOS, Linux and Microsoft
+    Word, plus what to do when the font does not show up in the list.
   </p>
   <p class="urdu-line" lang="ur" dir="rtl">اردو نستعلیق فونٹ انسٹال کرنے کا آسان طریقہ</p>
 
   <p>
-    <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download the font (TTF)</a>
+    <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf">Download the font (TTF)</a>
   </p>
 
   <p class="small">
-    Do styles hain, dono TTF seedha repository se:
+    The family has three fonts, all downloadable straight from the repository:
     <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf"><code>HashmiNastaleeq-Regular.ttf</code></a>
-    (26.9 MB — aam nastaleeq) aur
+    (26.9 MB — everyday Nastaleeq),
     <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.ttf"><code>HashmiNastaleeqKasheeda-Regular.ttf</code></a>
-    (25.0 MB — kasheeda / khinchi hui shakl). Install ke steps dono ke liye
-    bilkul same hain — neeche jahan bhi file ka naam aaye, apni chuni hui file
-    rakhein. Chahein to <b>dono</b> install karein aur font list mein se koi bhi
-    chunein.
+    (25.0 MB — the stretched Kasheeda cut) and
+    <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiQalmiArabic-Regular.ttf"><code>HashmiQalmiArabic-Regular.ttf</code></a>
+    (2.1 MB — Arabic for Qur’anic text). The steps are identical for all three:
+    wherever a file name appears below, use the one you chose. You can install
+    more than one and pick per document.
   </p>
 
   <h2>Windows 10 / 11</h2>
   <ol>
-    <li>TTF file download karein.</li>
-    <li>File par <b>right-click</b> → <b>Install for all users</b> (agar ye option na ho to <b>Install</b>).</li>
-    <li>Word / LibreOffice / InDesign ko <b>band karke dobara kholein</b>.</li>
-    <li>Font list mein <b>Hashmi Nastaleeq</b> ya <b>Hashmi Nastaleeq Kasheeda</b> chunein.</li>
+    <li>Download the <code>.ttf</code> file.</li>
+    <li><b>Right-click</b> it → <b>Install for all users</b> (use <b>Install</b> if that option is not offered).</li>
+    <li><b>Close and reopen</b> Word, LibreOffice or InDesign — they read the font list at start-up.</li>
+    <li>Pick <b>Hashmi Nastaleeq</b>, <b>Hashmi Nastaleeq Kasheeda</b> or <b>Hashmi Qalmi Arabic</b> in the font list.</li>
   </ol>
 
-  <h2 id="android">Android — bina root</h2>
+  <h2 id="android">Android — without root</h2>
   <p>
-    Android system font read-only partition par rakhta hai, is liye <b>koi aam app
-    poore phone ka font khud nahi badal sakti</b>. Bina root sirf do darwaze
-    hain: phone banane wale ka apna font screen, ya koi font installer app.
+    Android keeps system fonts on a read-only partition, so <b>no ordinary app
+    can replace the phone-wide font by itself</b>. Without root there are only
+    two doors: the phone maker’s own font screen, or a font installer app.
   </p>
   <p>
-    Font file (jo shakl pasand ho):
+    Font file (whichever style you want):
     <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf"><code>HashmiNastaleeq-Regular.ttf</code></a>
-    (26.9 MB) ya
+    (26.9 MB) or
     <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.ttf"><code>HashmiNastaleeqKasheeda-Regular.ttf</code></a>
     (25.0 MB).
   </p>
 
-  <h3>1 · Phone ke apne font screen se</h3>
+  <h3>1 · The phone’s own font screen</h3>
   <ol>
-    <li><b>Settings → Display → Font</b> (Samsung, Xiaomi, Realme, Oppo, Vivo)
-      ya Theme app → <b>Fonts</b> kholein.</li>
-    <li>Agar wahan <b>“+ / Add font / Import”</b> ka option hai to
-      <code>HashmiNastaleeq-Regular.ttf</code> chunein → <b>Apply</b>.</li>
+    <li>Open <b>Settings → Display → Font</b> (Samsung, Xiaomi, Realme, Oppo,
+      Vivo) or the theme app → <b>Fonts</b>.</li>
+    <li>If there is a <b>“+ / Add font / Import”</b> option, choose the
+      <code>.ttf</code> and press <b>Apply</b>.</li>
   </ol>
   <p class="small">
-    Bohat se phones par wahan sirf store ke fonts hote hain — aap ki apni
-    <code>.ttf</code> list nahi hoti. Us soorat mein neeche wala rasta.
+    Many phones only list fonts from their own store and never show a local
+    <code>.ttf</code>. In that case use the route below.
   </p>
 
-  <h3>2 · zFont se</h3>
+  <h3>2 · With zFont</h3>
   <ol>
-    <li>Play Store se <b>zFont 3</b> install karein.</li>
-    <li>zFont → <b>Downloads</b> → <b>+</b> → <b>Add file</b> →
-      <code>HashmiNastaleeq-Regular.ttf</code> chunein.</li>
-    <li><b>Apply</b> dabayein → apna phone model chunein (Infinix / Tecno,
-      Samsung, Xiaomi, Oppo…) → zFont ki hidayat follow karein.</li>
-    <li><b>“Failed to copy font” aa jaye?</b> zFont → <b>Settings</b> tab →
-      <b>File handler / File method</b> → <b>SAF</b> (ya “Legacy file”) chunein —
-      phir <b>zFile ya Shizuku ki zaroorat nahi</b> padti. Us ke baad Apply dobara
-      dabayein aur picker mein phone ka font folder chunein.</li>
+    <li>Install <b>zFont 3</b> from the Play Store.</li>
+    <li>zFont → <b>Downloads</b> → <b>+</b> → <b>Add file</b> → pick the
+      <code>.ttf</code>.</li>
+    <li>Press <b>Apply</b>, choose your phone model (Infinix / Tecno, Samsung,
+      Xiaomi, Oppo…) and follow zFont’s instructions.</li>
+    <li>If zFont says <b>“Failed to copy font”</b>: open zFont’s
+      <b>Settings</b> tab → <b>File handler / File method</b> → <b>SAF</b> (or
+      “Legacy file”). After that <b>zFile and Shizuku are not needed</b>. Press
+      Apply again and pick your phone’s font folder in the picker.</li>
   </ol>
 
   <h3>3 · Rooted phone</h3>
   <p>
-    Magisk / KernelSU / APatch par systemless module asli tabdeeli karta hai:
-    module ke andar <code>system/fonts/NotoNastaliqUrdu-Regular.ttf</code> ki
-    jagah yeh font rakh kar flash karein, phir reboot. Us ke baad poore phone par
-    Urdu Hashmi Nastaleeq mein.
+    On Magisk, KernelSU or APatch a systemless module makes the real system-wide
+    change: put this font inside the module as
+    <code>system/fonts/NotoNastaliqUrdu-Regular.ttf</code>, flash it and reboot.
+    Urdu is then drawn in Hashmi Nastaleeq everywhere on the phone.
   </p>
 
   <blockquote>
-    <b>Imaandari se:</b> stock Android (Pixel, Motorola, Nokia) par font engine
-    hota hi nahi — wahan bina root koi rasta nahi, aur duniya ki koi app isay
-    badal nahi sakti. Wahan font phir bhi kaam ka hai: Word, Canva, InShot,
-    PicsArt aur websites (WOFF2) mein.
+    <b>Honest note:</b> stock Android builds (Pixel, Motorola, Nokia) ship no
+    font engine and allow no replacement — without root there is no route there,
+    and no app can change it. The font is still useful on those phones in Word,
+    Canva, InShot, PicsArt and on websites (WOFF2).
   </blockquote>
 
   <h2>iPhone / iPad</h2>
   <ol>
-    <li>TTF file ko <b>Files</b> app mein save karein (Downloads → Files).</li>
-    <li>File par tap karein → <b>Share</b> → <b>Install</b> (ya “Font profile”).</li>
-    <li><b>Settings → General → VPN &amp; Device Management</b> mein profile install karein.</li>
-    <li>Ab app jaisay Pages ya Keynote ke font list mein nazar aayegi.</li>
+    <li>Save the <code>.ttf</code> into the <b>Files</b> app (Downloads → Files).</li>
+    <li>Tap the file → <b>Share</b> → <b>Install</b> (it may be labelled “Font profile”).</li>
+    <li>Approve it in <b>Settings → General → VPN &amp; Device Management</b>.</li>
+    <li>The font now appears in the font list of apps such as Pages or Keynote.</li>
   </ol>
 
   <h2>macOS</h2>
   <ol>
-    <li>TTF par double-click → <b>Install Font</b> (Font Book khul jayega).</li>
-    <li>Ya file ko <code>~/Library/Fonts</code> mein copy kar dein.</li>
+    <li>Double-click the <code>.ttf</code> → <b>Install Font</b> (Font Book opens).</li>
+    <li>Or copy the file into <code>~/Library/Fonts</code>.</li>
   </ol>
 
   <h2>Linux</h2>
@@ -170,33 +172,39 @@ fc-list | grep -i hashmi</code></pre>
 
   <h2>Microsoft Word / Google Docs</h2>
   <ul>
-    <li><b>Word:</b> font install karne ke baad text select karein → Home → font box mein <b>Hashmi Nastaleeq</b> → paragraph direction <b>Right-to-left</b> set karein.</li>
-    <li><b>Google Docs:</b> Docs apne fonts use karta hai, system font nahi. Wahan <b>Upload font</b> karke (paid Workspace) ya “More fonts” se koi Nastaliq chunein; warna Docs mein sirf fallback nazar aayega.</li>
-    <li><b>Web pages:</b> browser ko font install ki zaroorat nahi — <a href="web.html">@font-face se load karein</a>.</li>
+    <li><b>Word:</b> install the font, select your text → Home → type or choose
+      <b>Hashmi Nastaleeq</b> in the font box → set the paragraph direction to
+      <b>Right-to-left</b>.</li>
+    <li><b>Google Docs:</b> Docs draws with its own font list, not with system
+      fonts. Upload the font there (paid Workspace plans) or choose any Nastaliq
+      face under “More fonts”; otherwise Docs will fall back to another face.</li>
+    <li><b>Web pages:</b> browsers do not need an installed font — load the WOFF2
+      with <a href="web.html">@font-face</a> instead.</li>
   </ul>
 
-  <h2>Font list mein nazar nahi aa raha?</h2>
+  <h2>The font does not appear in the list</h2>
   <ol>
-    <li>Application (Word, WhatsApp Desktop, Photoshop) <b>poora band</b> karke dobara kholein — font list app start par load hoti hai.</li>
-    <li>Windows: <b>Settings → Personalization → Fonts</b> mein dekhein ke “Hashmi Nastaleeq” listed hai.</li>
-    <li>Duplicate/conflict: purani copy (agar kisi aur naam se install hai) remove karein.</li>
-    <li>File corrupt lagti ho to dobara download karein — size <b>26.9 MB</b> hona chahiye.</li>
+    <li><b>Quit the application completely</b> (Word, WhatsApp Desktop, Photoshop) and open it again — font lists are read at start-up.</li>
+    <li>Windows: open <b>Settings → Personalization → Fonts</b> and check that “Hashmi Nastaleeq” is listed.</li>
+    <li>Look for an older copy installed under a different name and remove it to avoid a conflict.</li>
+    <li>If the file looks corrupted, download it again — the TTF should be exactly <b>26.9 MB</b> (Kasheeda 25.0 MB, Qalmi Arabic 2.1 MB).</li>
   </ol>
 
-  <h2>Urdu keyboard add karna (likhne ke liye)</h2>
+  <h2>Adding an Urdu keyboard (for typing)</h2>
   <ul>
-    <li><b>Windows:</b> Settings → Time &amp; Language → Language → <i>Add a language</i> → Urdu → keyboard add karein (<code>Alt+Shift</code> se switch).</li>
+    <li><b>Windows:</b> Settings → Time &amp; Language → Language → <i>Add a language</i> → Urdu → add its keyboard, then switch with <code>Alt+Shift</code>.</li>
     <li><b>Android:</b> Settings → System → Languages &amp; input → On-screen keyboard → Gboard → Languages → Urdu.</li>
     <li><b>iPhone:</b> Settings → General → Keyboard → Keyboards → Add New Keyboard → Urdu.</li>
   </ul>
 
   <p class="note">
-    Font bilkul free hai (SIL OFL 1.1) — ghar, office, commercial project, sab
-    mein use kar sakte hain. Tafseel: <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/blob/main/NOTICE.md">NOTICE.md</a>.
+    The font is free for any use (SIL OFL 1.1) — home, office and commercial
+    projects alike. Details in
+    <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/blob/main/NOTICE.md">NOTICE.md</a>.
   </p>
 
   <p>
-    <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download Hashmi Nastaleeq</a>
+    <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf">Download Hashmi Nastaleeq</a>
     <a class="btn ghost" href="index.html">Back to the font page</a>
   </p>
 

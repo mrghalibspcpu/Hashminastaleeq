@@ -56,7 +56,7 @@
   "license": "https://openfontlicense.org",
   "inLanguage": ["ur", "en"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" },
-  "description": "A free Urdu Nastaleeq typeface with 19,658 glyphs and full OpenType shaping, re-drawn with the Hashmi qalam engine; 99.3% letter ink overlap with the reference Nastaleeq, released under the SIL Open Font License 1.1. A second style, Hashmi Nastaleeq Kasheeda (19,671 glyphs), is the stretched calligraphic cut.",
+  "description": "A free Urdu Nastaleeq typeface with 19,658 glyphs and full OpenType shaping, re-drawn with the Hashmi outline engine; 99.3% letter ink overlap with the reference Nastaleeq, released under the SIL Open Font License 1.1. A second style, Hashmi Nastaleeq Kasheeda (19,671 glyphs), is the stretched calligraphic cut.",
   "featureList": "19,658 glyphs (Regular) and 19,671 glyphs (Kasheeda), 352 mapped characters, Urdu Nastaleeq, GSUB/GPOS contextual shaping, TTF and WOFF2",
   "author": { "@type": "Person", "name": "Syed Sakhir Hashmi" },
   "creator": { "@type": "Person", "name": "Syed Sakhir Hashmi" }
@@ -170,20 +170,20 @@
     <p class="meta" data-face="regular">TTF 26.9 MB · WOFF2 10.7 MB · Version 1.002 · OFL 1.1 · by Syed Sakhir Hashmi</p>
     <p class="meta" data-face="kasheeda">TTF 25.0 MB · WOFF2 7.1 MB · Version 1.003 · OFL 1.1 · by Syed Sakhir Hashmi</p>
     <p class="meta" data-face="qalmi">TTF 2.1 MB · WOFF2 0.6 MB · Version 1.000 · OFL 1.1 · by Syed Sakhir Hashmi</p>
-    <p class="small" data-face="qalmi"><a href="qalmi.html">Qalmi Arabic ki poori tafseel</a></p>
+    <p class="small" data-face="qalmi"><a href="qalmi.html">Everything about Qalmi Arabic</a></p>
     <p class="small" data-face="regular">Stretched headlines too? <a href="#kasheeda">Kasheeda style</a> is part of this family.</p>
-    <p class="small" data-face="kasheeda"><a href="#kasheeda">Kasheeda ki poori tafseel</a> · <a href="index.html#specimen">Regular style</a></p>
+    <p class="small" data-face="kasheeda"><a href="#kasheeda">Everything about Kasheeda</a> · <a href="index.html#specimen">Regular style</a></p>
   </div>
 </header>
 
 <main class="wrap">
 
   <section id="styles">
-    <h2>Ek hi family, teen fonts</h2>
+    <h2>One family, three fonts</h2>
     <p>
-      Hashmi Nastaleeq do nastaleeq shaklon mein aata hai, aur usi qalam se ek
-      <b>arabi</b> font bhi — teenon isi site se. Neeche wahi ek jumla teenon
-      mein, seedha aap ke browser mein:
+      Hashmi Nastaleeq comes in two Nastaleeq cuts, plus an <b>Arabic</b> font
+      drawn with the same pen — all three from this project. Below is one sentence
+      in the first two, and a Qur’anic line in the third, set live in your browser:
     </p>
     <div class="styles-rows">
       <div class="styles-row">
@@ -200,16 +200,16 @@
       </div>
     </div>
     <p class="small">
-      Regular rozmarra ke text, UI aur websites ke liye; Kasheeda headings,
-      poetry, posters aur un jagahon ke liye jahan line khinch kar bharni ho.
-      Dono ek sath install ho sakte hain.
+      Use Regular for body text, interfaces and websites; Kasheeda for headings,
+      poetry, posters and anywhere a line has to be stretched to fill the measure.
+      Both install side by side.
     </p>
     <p class="cta">
       <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf">Regular .ttf</a>
       <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.ttf">Kasheeda .ttf</a>
-      <a class="btn ghost" href="kasheeda.html">Kasheeda ki page</a>
+      <a class="btn ghost" href="kasheeda.html">Kasheeda page</a>
       <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiQalmiArabic-Regular.ttf">Qalmi Arabic .ttf</a>
-      <a class="btn ghost" href="qalmi.html">Qalmi Arabic ki page</a>
+      <a class="btn ghost" href="qalmi.html">Qalmi Arabic page</a>
       <a class="btn ghost" href="fonts.html">All Hashmi fonts</a>
     </p>
   </section>
@@ -229,7 +229,7 @@
       stretches a line to fill the page. It is a second font in this family —
       <b>Hashmi Nastaleeq Kasheeda</b> — built by the same pipeline from
       <i>Jameel Noori Nastaleeq Kasheeda</i>: every outline re-authored by the
-      Hashmi qalam engine, glyph names regenerated, the shaping tables re-pointed
+      Hashmi outline engine, glyph names regenerated, the shaping tables re-pointed
       at the new glyphs.
     </p>
     <p class="kasheeda-line" dir="rtl" lang="ur">
@@ -295,21 +295,22 @@
   </section>
 
   <section id="proof">
-    <h2>Copy nahi — numbers dekh lein</h2>
+    <h2>Not copies — here are the numbers</h2>
     <p>
-      Yeh fonts reference se milte julte hain, magar file copy nahi hai. Farq
-      naap se zahir hota hai — reference ki `.ttf` aur hamari `.ttf` dono kholein:
+      These fonts look like their references, but no file was copied. The
+      difference is measurable: open the reference <code>.ttf</code> and ours side
+      by side and compare:
     </p>
     <ul class="facts">
       <li><b>0 of 345</b> drawn glyphs byte-identical to the reference (Kasheeda: 0 of 345 · Qalmi Arabic: 0 of 475)</li>
-      <li><b>0 glyph names</b> shared — hamare naam <code>uniXXXX</code> / <code>hashmi.NNNNN</code></li>
-      <li>Outlines dobara bane: <b>3.36 M → 8.73 M</b> points (Nastaleeq), <b>265 k → 668 k</b> (Qalmi Arabic)</li>
-      <li>Reference ki hinting (<code>cvt </code>, <code>fpgm</code>, <code>prep</code>) shamil nahi — 17–19 tables ki jagah <b>14</b></li>
-      <li>Advance widths <b>jaan boojh kar</b> same hain — isi liye line-breaking bilkul match karta hai</li>
-      <li>Look bhi jaan boojh kar match kiya gaya: <b>99.3%</b> (Nastaleeq/Kasheeda), <b>99.1%</b> (Qalmi Arabic)</li>
+      <li><b>0 glyph names</b> shared — ours are <code>uniXXXX</code> / <code>hashmi.NNNNN</code></li>
+      <li>Outlines drawn again: <b>3.36 M → 8.73 M</b> points (Nastaleeq), <b>265 k → 668 k</b> (Qalmi Arabic)</li>
+      <li>None of the reference’s hinting (<code>cvt </code>, <code>fpgm</code>, <code>prep</code>) is carried over — <b>14</b> tables instead of 17–19</li>
+      <li>Advance widths are <b>deliberately</b> identical, which is why line breaking matches exactly</li>
+      <li>The look is matched deliberately too: <b>99.3%</b> (Nastaleeq / Kasheeda), <b>99.1%</b> (Qalmi Arabic)</li>
     </ul>
     <p class="cta">
-      <a class="btn" href="proof.html">Poora saboot aur check karne ke commands</a>
+      <a class="btn" href="proof.html">Full evidence and the commands to check it</a>
     </p>
   </section>
 
@@ -323,7 +324,7 @@
       <li>No hinting, clean quadratic outlines, installable embedding (<code>fsType = 0</code>)</li>
       <li>Typeface design and project by <b>Syed Sakhir Hashmi</b></li>
       <li>Two styles from one pipeline: <b>Regular</b> (19,658 glyphs) and <b>Kasheeda</b> (19,671 glyphs)</li>
-      <li>Documentation in Roman Urdu, a React tester app and a reproducible build pipeline</li>
+      <li>Documentation, a React tester app and a reproducible build pipeline</li>
     </ul>
   </section>
 
@@ -366,7 +367,7 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
       from the Nastaleeq design of <i>Jameel Noori Nastaleeq</i> (whose metadata
       says “This Font Is Free Of Charge For Urdu Lovers”). The outlines here are
       new — 8,725,863 points on this project's own sampling grid versus
-      3,556,636 in the reference. Read <code>NOTICE.md</code> in the repository
+      3,358,893 in the reference. Read <code>NOTICE.md</code> in the repository
       for the full, honest picture before large-scale commercial
       redistribution.
     </p>
@@ -381,7 +382,7 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
     </p>
     <p class="cta">
       <a class="btn" href="install.html#android">Android install guide</a>
-      <a class="btn ghost" href="fonts/HashmiNastaleeq-Regular.ttf">Download the .ttf</a>
+      <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf">Download the .ttf</a>
     </p>
     <p class="small">
       <b>Honest note:</b> on Samsung, Xiaomi, Realme, Oppo and Vivo the font
@@ -414,8 +415,9 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
   <section id="more-fonts">
     <h2>More fonts from Hashmi</h2>
     <p>
-      Yeh family do se zyada fonts deti hai — teenon apne qalam engine se, teenon
-      <b>SIL Open Font License 1.1</b> ke tehat, teenon TTF + WOFF2:
+      The family is larger than one font: three cuts from the same outline engine,
+      all three under the <b>SIL Open Font License 1.1</b>, all three as TTF and
+      WOFF2:
     </p>
     <div class="font-grid">
 
@@ -425,7 +427,7 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
         <p class="sample u-regular" dir="rtl" lang="ur">اردو کے لیے نستعلیق</p>
         <ul>
           <li><b>19,658</b> glyphs · v1.002</li>
-          <li>Rozmarra, UI aur websites ke liye</li>
+          <li>Everyday text, interfaces and websites</li>
         </ul>
         <div class="links">
           <a class="primary" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf">TTF</a>
@@ -439,7 +441,7 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
         <p class="sample u-kasheeda" dir="rtl" lang="ur">ستاروں سے آگے</p>
         <ul>
           <li><b>19,671</b> glyphs · v1.003</li>
-          <li>Headings, poetry aur posters ke liye</li>
+          <li>Headings, poetry and posters</li>
         </ul>
         <div class="links">
           <a class="primary" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.ttf">TTF</a>
@@ -453,7 +455,7 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
         <p class="sample u-qalmi" dir="rtl" lang="ar">بِسْمِ اللَّهِ</p>
         <ul>
           <li><b>2,188</b> glyphs · v1.000</li>
-          <li>Qur’anic Arabic, poore harakat ke sath</li>
+          <li>Qur’anic Arabic, fully vocalised</li>
         </ul>
         <div class="links">
           <a class="primary" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiQalmiArabic-Regular.ttf">TTF</a>
@@ -463,16 +465,16 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
 
     </div>
     <p class="cta">
-      <a class="btn" href="fonts.html">All Hashmi fonts, ek page par</a>
+      <a class="btn" href="fonts.html">All Hashmi fonts on one page</a>
     </p>
   </section>
 
   <section id="faq">
     <h2>Questions</h2>
     <dl class="faq">
-      <dt>Aur kasheeda style bhi hai?</dt>
-      <dd>Haan — <a href="kasheeda.html">Hashmi Nastaleeq Kasheeda</a>: usi qalam ki khinchi hui shakl, 19,671 glyphs,
-        alag TTF/WOFF2. Dono ek sath install ho sakte hain.</dd>
+      <dt>Is there a Kasheeda style too?</dt>
+      <dd>Yes — <a href="kasheeda.html">Hashmi Nastaleeq Kasheeda</a>: the stretched cut of the same hand, 19,671
+        glyphs, its own TTF and WOFF2. Both install side by side.</dd>
       <dt>Is it a copy of Jameel Noori — or from scratch?</dt>
       <dd>Neither word fits. No outline or table of the reference was copied: every glyph is
         generated by this project's own engine. But the shapes were measured to match it

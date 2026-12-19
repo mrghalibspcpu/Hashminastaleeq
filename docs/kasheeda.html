@@ -42,7 +42,7 @@
   "license": "https://openfontlicense.org",
   "inLanguage": ["ur", "en"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" },
-  "description": "The kasheeda (stretched) cut of the Hashmi Nastaleeq typeface: 19,671 glyphs, 352 mapped characters, full OpenType Urdu shaping, re-drawn with the Hashmi qalam engine from Jameel Noori Nastaleeq Kasheeda, released under the SIL Open Font License 1.1.",
+  "description": "The kasheeda (stretched) cut of the Hashmi Nastaleeq typeface: 19,671 glyphs, 352 mapped characters, full OpenType Urdu shaping, re-drawn with the Hashmi outline engine from Jameel Noori Nastaleeq Kasheeda, released under the SIL Open Font License 1.1.",
   "featureList": "19,671 glyphs, 352 mapped characters, kasheeda Nastaleeq, GSUB/GPOS contextual shaping, TTF and WOFF2",
   "isPartOf": {
     "@type": "SoftwareApplication",
@@ -102,19 +102,19 @@
 <main class="wrap">
 
   <section>
-    <h2>Kasheeda kya hai?</h2>
+    <h2>What is kasheeda?</h2>
     <p>
-      Nastaleeq mein <b>kasheeda</b> wo khinchav hai jo khushnavees safha bharne ke
-      liye lakiron ko tana deta hai — harf ke darmiyan join lamba ho jata hai,
-      laikin harf ki shakl, qalam ka zawiya aur contrast wahi rehta hai. Yeh
-      file us shakl ko mukammal font ki tarah deti hai.
+      In Nastaleeq, <b>kasheeda</b> is the stretch a calligrapher uses to fill a
+      line: the joins between letters are drawn out long, while each letter’s
+      shape, the pen angle and the contrast stay exactly the same. This file
+      gives you that cut as a complete font.
     </p>
     <p class="kasheeda-line" dir="rtl" lang="ur">
       بسم اللہ الرحمن الرحیم — ستاروں سے آگے جہاں اور بھی ہیں
     </p>
     <p class="small">
-      Upar wali line aap ke browser mein asli WOFF2 se chal rahi hai — tasveer
-      nahi.
+      The line above is set live in the shipped WOFF2 in your browser — it is not
+      a picture.
     </p>
   </section>
 
@@ -122,33 +122,33 @@
     <h2>Specimen</h2>
     <img src="img/specimen-kasheeda.png" width="1500" height="1407" loading="lazy"
          alt="Hashmi Nastaleeq Kasheeda specimen: Urdu alphabet, paragraph sizes and poetry set in the stretched kasheeda cut">
-    <p class="cap">Alphabet, paragraph sizes aur poetry — kasheeda cut mein.</p>
+    <p class="cap">Alphabet, paragraph sizes and poetry in the Kasheeda cut.</p>
   </section>
 
   <section id="match">
-    <h2>Reference se kitna qareeb hai?</h2>
+    <h2>How close is it to the reference?</h2>
     <p>
-      Andaza nahi, naap: dono fonts HarfBuzz se shape hote hain aur FreeType se
-      draw — wahi pipeline jo browser aur phone chalata hai — phir ink ka overlap
-      nikala jata hai.
+      This is measured, not estimated: both fonts are shaped with HarfBuzz and
+      rasterised with FreeType — the pipeline browsers and phones use — and the
+      ink is then compared pixel by pixel.
     </p>
     <ul class="facts">
-      <li><b>Character coverage:</b> 352/352 = <b>100%</b> — koi harf missing nahi</li>
-      <li><b>Line breaking:</b> 12/12 sample lines par bilkul same glyph run aur advances</li>
-      <li><b>Harf ka ink overlap:</b> mean <b>99.3%</b> (median 99.4%, minimum 96.3%)</li>
-      <li><b>Poore jumle:</b> mean <b>99.4%</b></li>
+      <li><b>Character coverage:</b> 352/352 = <b>100%</b> — no character missing</li>
+      <li><b>Line breaking:</b> identical glyph runs and advances on 12 of 12 sample lines</li>
+      <li><b>Letter ink overlap:</b> mean <b>99.3%</b> (median 99.4%, minimum 96.3%)</li>
+      <li><b>Whole words:</b> mean <b>99.4%</b></li>
       <li><b>300 px/em diff:</b> <b>99.54%</b> shared ink</li>
     </ul>
     <div class="grid2">
       <figure>
         <img src="img/kasheeda-zoom.png" width="1278" height="424" loading="lazy"
              alt="The same Urdu sentence at 170 px in Jameel Noori Nastaleeq Kasheeda (top) and Hashmi Nastaleeq Kasheeda (bottom)">
-        <figcaption>170 px — upar reference, neeche Hashmi Kasheeda.</figcaption>
+        <figcaption>170 px — reference above, Hashmi Kasheeda below.</figcaption>
       </figure>
       <figure>
         <img src="img/kasheeda-diff.png" width="2239" height="390" loading="lazy"
              alt="Difference map at 300 px per em: black is shared ink, red is the reference only, blue is Hashmi Kasheeda only">
-        <figcaption>300 px diff — kaala = dono same, laal = sirf reference, neela = sirf Hashmi.</figcaption>
+        <figcaption>300 px difference map — black = both, red = reference only, blue = Hashmi only.</figcaption>
       </figure>
     </div>
   </section>
@@ -171,31 +171,31 @@
       </tbody>
     </table>
     <p class="small">
-      Kaun sa style chunein? Rozmarra ke text, UI aur websites ke liye
-      <a href="index.html">Regular</a> behtar hai; headings, poetry, posters aur
-      wo jagah jahan line ko khinch kar bharna ho — <b>Kasheeda</b>. Dono ek sath
-      install kar lein aur font list mein se chunein.
+      Which style should you choose? For body text, interfaces and websites the
+      <a href="index.html">Regular</a> is the better fit; for headings, poetry,
+      posters and anywhere a line has to be stretched to fill the measure, use
+      <b>Kasheeda</b>. You can install both and pick per document.
     </p>
   </section>
 
   <section id="install">
-    <h2>Install kaise karein</h2>
+    <h2>How to install</h2>
     <ol>
-      <li><b>Windows</b> — TTF par right-click → <i>Install for all users</i>.</li>
+      <li><b>Windows</b> — right-click the TTF → <i>Install for all users</i>.</li>
       <li><b>macOS</b> — TTF double-click → Font Book → <i>Install Font</i>.</li>
       <li><b>Linux</b> — <code>cp HashmiNastaleeqKasheeda-Regular.ttf ~/.local/share/fonts/ &amp;&amp; fc-cache -f</code></li>
-      <li><b>Android</b> — zFont → Downloads → <b>+</b> → Add file → yeh TTF →
-        Apply. “Failed to copy font” aaye to zFont → Settings → <b>File handler</b>
-        → <b>SAF</b> (phir zFile/Shizuku ki zaroorat nahi).</li>
+      <li><b>Android</b> — zFont → Downloads → <b>+</b> → Add file → this TTF →
+        Apply. If it says “Failed to copy font”, open zFont → Settings →
+        <b>File handler</b> → <b>SAF</b> (then zFile and Shizuku are not needed).</li>
     </ol>
     <p class="small">
-      Poori tafseel har device, Word aur Google Docs ke sath:
+      Step-by-step for every device, Word and Google Docs:
       <a href="install.html">install guide</a>.
     </p>
   </section>
 
   <section id="web">
-    <h2>Website par</h2>
+    <h2>On a website</h2>
     <pre><code>@font-face {
   font-family: "Hashmi Nastaleeq Kasheeda";
   src: url("HashmiNastaleeqKasheeda-Regular.woff2") format("woff2");
@@ -205,7 +205,7 @@
 h1.kasheeda { font-family: "Hashmi Nastaleeq Kasheeda", serif; direction: rtl; }
 </code></pre>
     <p class="small">
-      Preload, <code>unicode-range</code> aur RTL tips:
+      Preload, <code>unicode-range</code> and RTL tips:
       <a href="web.html">use it on a website</a>.
     </p>
   </section>
@@ -215,15 +215,16 @@ h1.kasheeda { font-family: "Hashmi Nastaleeq Kasheeda", serif; direction: rtl; }
     <p>
       <a href="https://openfontlicense.org">SIL Open Font License 1.1</a> —
       websites, apps, books, print, video, embedding, modification,
-      redistribution, commercial projects: sab jaiz. Shartein yeh hain ke
-      licence font ke sath rahe aur font akela bech kar paisa na kamaya jaye.
+      redistribution and commercial projects are all permitted. The conditions:
+      keep the licence with the font, and do not sell the font on its own.
     </p>
     <p class="small">
-      Naap se sabit hota hai ke file copy nahi: reference ki koi outline byte
-      tak same nahi — tafseel <a href="proof.html">How it’s made</a>.
-      Outlines, engine aur tooling is repository mein bane hain; reference
-      <i>Jameel Noori Nastaleeq Kasheeda</i> sirf naap ke liye use hui. Poori
-      imandaari <code>NOTICE.md</code> mein hai.
+      The measurement proves the file is not a copy: not one drawn outline is
+      byte-identical to the reference — see
+      <a href="proof.html">how it’s made</a>. The outlines, the engine and the
+      tooling were written in this repository; the reference
+      <i>Jameel Noori Nastaleeq Kasheeda</i> was used only for measurement.
+      The full, honest account is in <code>NOTICE.md</code>.
     </p>
     <p class="cta">
       <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.ttf">Download Kasheeda TTF</a>

@@ -35,7 +35,6 @@
     <a href="web.html">For websites</a>
     <a href="compare.html">Compare</a>
     <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download</a>
-  
   </div>
 </nav>
 
@@ -43,12 +42,13 @@
 
   <h1>Hashmi Nastaleeq vs Jameel Noori vs Alvi Nastaleeq</h1>
   <p class="lead">
-    Urdu mein teen naam sab se zyada sunne ko milte hain. Yahan naap, features
-    aur licence — teenon ka saaf muqabla, baghair kisi marketing ke.
+    Three names come up again and again in Urdu typography. Here is the
+    comparison that matters — measurements, features and licences — with no
+    marketing gloss on top.
   </p>
   <p class="urdu-line" lang="ur" dir="rtl">تین نستعلیق فونٹس کا موازنہ</p>
 
-  <h2>Ek nazar mein</h2>
+  <h2>At a glance</h2>
   <table>
     <thead>
       <tr><th>&nbsp;</th><th>Hashmi Nastaleeq</th><th>Jameel Noori Nastaleeq</th><th>Alvi Nastaleeq</th></tr>
@@ -58,101 +58,104 @@
       <tr><td>Mapped characters</td><td>352</td><td>352</td><td>Urdu + Arabic set</td></tr>
       <tr><td>Shaping</td><td>GSUB/GPOS: init, medi, fina, curs, rlig, calt, mark, mkmk</td><td>same feature set</td><td>same feature set</td></tr>
       <tr><td>File size (TTF)</td><td>26.9 MB</td><td>11 MB</td><td>~9–12 MB</td></tr>
-      <tr><td>Licence</td><td><b>SIL OFL 1.1</b> (open source, commercial OK)</td><td>“free of charge”, no formal open-source licence in the file</td><td>proprietary / free download — read its own terms</td></tr>
+      <tr><td>Licence</td><td><b>SIL OFL 1.1</b> (open source, commercial use allowed)</td><td>“free of charge”, no formal open-source licence in the file</td><td>proprietary / free download — read its own terms</td></tr>
       <tr><td>Redistribution allowed?</td><td><b>Yes</b>, with the licence</td><td>not stated</td><td>not stated</td></tr>
       <tr><td>Web (WOFF2)</td><td><b>Yes</b>, 10.7 MB</td><td>not officially</td><td>not officially</td></tr>
-      <tr><td>Second style (kasheeda)</td><td><b>Yes</b> — Hashmi Nastaleeq Kasheeda, 19,671 glyphs</td><td>separate Kasheeda file exists</td><td>no</td></tr>
-      <tr><td>Source / build scripts</td><td><b>Yes</b>, full pipeline in the repo</td><td>no</td><td>no</td></tr>
+      <tr><td>Second style (Kasheeda)</td><td><b>Yes</b> — Hashmi Nastaleeq Kasheeda, 19,671 glyphs</td><td>a separate Kasheeda file exists</td><td>no</td></tr>
+      <tr><td>Source / build scripts</td><td><b>Yes</b>, the full pipeline is in the repository</td><td>no</td><td>no</td></tr>
     </tbody>
   </table>
 
-  <h2>Hashmi aur Jameel Noori kitna qareeb hain?</h2>
+  <h2>How close are Hashmi and Jameel Noori?</h2>
   <p>
-    Yeh andaza nahi, naap hai: dono fonts ko HarfBuzz se shape kiya aur FreeType
-    se draw kiya gaya — wahi pipeline jo browser use karta hai — phir ink ka
-    overlap nikala gaya.
+    This is a measurement, not an impression: both fonts are shaped with
+    HarfBuzz and rasterised with FreeType — the pipeline browsers and phones
+    use — and the ink is then compared pixel by pixel.
   </p>
   <ul>
-    <li><b>Harf ki shakl:</b> 99.3% mean ink overlap (median 99.4%)</li>
-    <li><b>Poore jumle:</b> 99.4% mean</li>
-    <li><b>Line breaking:</b> 12/12 sample lines par bilkul same advances</li>
-    <li><b>300 px/em par:</b> 99.54% overlap — farq sirf antialiased kinaron par</li>
+    <li><b>Letter shapes:</b> 99.3% mean ink overlap (median 99.4%)</li>
+    <li><b>Whole words:</b> 99.4% mean</li>
+    <li><b>Line breaking:</b> identical advances on 12 of 12 sample lines</li>
+    <li><b>At 300 px/em:</b> 99.54% overlap — the remaining difference sits on the anti-aliased edges</li>
   </ul>
   <figure>
     <img src="img/diff.png" width="1519" height="391" loading="lazy"
          alt="Pixel difference between Hashmi Nastaleeq and Jameel Noori Nastaleeq at 300 px per em">
-    <figcaption>Kaala = dono font same, laal = sirf Jameel, neela = sirf Hashmi.</figcaption>
+    <figcaption>Black = both fonts agree, red = Jameel only, blue = Hashmi only.</figcaption>
   </figure>
 
-  <h2>Kasheeda style ka naap</h2>
+  <h2>The Kasheeda cut, measured</h2>
   <p>
-    <b>Hashmi Nastaleeq Kasheeda</b> ko usi tareeqe se naapa gaya, is baar
-    <i>Jameel Noori Nastaleeq Kasheeda</i> ke saamne:
+    <b>Hashmi Nastaleeq Kasheeda</b> was measured the same way, this time against
+    <i>Jameel Noori Nastaleeq Kasheeda</i>:
   </p>
   <ul>
-    <li><b>Harf ki shakl:</b> 99.3% mean ink overlap (median 99.4%, minimum 96.3%)</li>
-    <li><b>Poore jumle:</b> 99.4% mean</li>
+    <li><b>Letter shapes:</b> 99.3% mean ink overlap (median 99.4%, minimum 96.3%)</li>
+    <li><b>Whole words:</b> 99.4% mean</li>
     <li><b>Coverage:</b> 352/352 characters = 100%</li>
-    <li><b>Line breaking:</b> 12/12 sample lines par bilkul same advances</li>
-    <li><b>300 px/em par:</b> 99.54% overlap</li>
+    <li><b>Line breaking:</b> identical advances on 12 of 12 sample lines</li>
+    <li><b>At 300 px/em:</b> 99.54% overlap</li>
   </ul>
   <figure>
     <img src="img/kasheeda-zoom.png" width="1278" height="424" loading="lazy"
          alt="Same Urdu sentence in Jameel Noori Nastaleeq Kasheeda (top) and Hashmi Nastaleeq Kasheeda (bottom) at 170 px">
-    <figcaption>Kasheeda: 170 px — upar reference, neeche Hashmi.</figcaption>
+    <figcaption>Kasheeda at 170 px — reference above, Hashmi below.</figcaption>
   </figure>
   <figure>
     <img src="img/kasheeda-diff.png" width="2239" height="390" loading="lazy"
          alt="Difference map at 300 px per em between Jameel Noori Nastaleeq Kasheeda and Hashmi Nastaleeq Kasheeda">
-    <figcaption>Kasheeda ka 300 px diff — kaala = dono same, laal = sirf reference, neela = sirf Hashmi.</figcaption>
+    <figcaption>The Kasheeda 300 px difference map — black = both, red = reference only, blue = Hashmi only.</figcaption>
   </figure>
 
-  <h2>Alvi aur Jameel alag kyun hain?</h2>
+  <h2>Why do Alvi and Jameel look similar?</h2>
   <p>
-    Dono ek hi calligraphic riwayat (nastaleeq) follow karte hain — wahi qalam,
-    wahi zawiya, wahi proportion. Is liye overall look qareeb hota hai, magar:
+    Both follow the same calligraphic tradition — the same pen, the same angle,
+    the same proportions. That is why they feel close at a glance. They are still
+    different typefaces:
   </p>
   <ul>
-    <li>har harf ke curves aur contrast ka exact naqsha alag,</li>
-    <li>advance widths aur word spacing alag (line kahin aur tootti hai),</li>
-    <li>ligature/contextual variant sets alag,</li>
-    <li>kasheeda (justification) ka tareeqa alag,</li>
-    <li>dots ki position aur stroke ka weight alag.</li>
+    <li>the curves and contrast of each letter are drawn differently,</li>
+    <li>advance widths and word spacing differ, so lines break in different places,</li>
+    <li>the ligature and contextual variant sets differ,</li>
+    <li>they justify (kasheeda) differently,</li>
+    <li>dot placement and stroke weight differ.</li>
   </ul>
   <p>
-    Hashmi Nastaleeq bhi isi asool par khara hai: <b>design</b> wahi riwayat
-    follow karta hai, magar <b>file</b> poori tarah nayi hai — apni sampling, apna
-    spline fit, apne glyph names, apni tables. Reference ki koi outline data
-    copy nahi hui (points: 8.7 million vs 3.6 million).
+    Hashmi Nastaleeq sits on exactly that principle: the <b>design</b> follows the
+    same tradition, while the <b>file</b> is entirely new — its own sampling, its
+    own spline fitting, its own glyph names and tables. None of the reference’s
+    outline data is carried over: 0 of 345 drawn outlines are byte-identical,
+    and the point count grows from 3.36 M to 8.73 M
+    (<a href="proof.html">the full numbers</a>).
   </p>
 
-  <h2>Licence ki saaf baat</h2>
+  <h2>The licence, plainly</h2>
   <ul>
-    <li><b>Hashmi Nastaleeq:</b> SIL OFL 1.1 — use, embed, modify, redistribute,
-      commercial sab allowed; font akela bech kar paisa nahi kamana.</li>
-    <li><b>Jameel Noori:</b> file ke andar likha hai “This Font Is Free Of Charge
-      For Urdu Lovers” — yani muft, magar modification/redistribution ki explicit
-      ijazat nahi likhi. Commercial bundle karne se pehle us ke maalik se pooch
-      lein.</li>
-    <li><b>Alvi Nastaleeq:</b> apni terms hain — unhi ki site se check karein.</li>
+    <li><b>Hashmi Nastaleeq:</b> SIL OFL 1.1 — use, embed, modify, redistribute
+      and ship commercially; you may not sell the font on its own.</li>
+    <li><b>Jameel Noori:</b> the file itself says “This Font Is Free Of Charge
+      For Urdu Lovers” — free to use, but it states no explicit permission for
+      modification or redistribution. Ask its author before bundling it
+      commercially.</li>
+    <li><b>Alvi Nastaleeq:</b> its own terms — check them on its own site.</li>
   </ul>
   <blockquote>
-    Font ka <b>design</b> aam tor par copyright se protect nahi hota; protect
-    <b>font software</b> (outline data, tables, code) hota hai. Isi liye do
-    companies ek jaisa dikhne wala nastaleeq bana sakti hain, magar ek doosre ki
-    file copy nahi kar sakti. Yeh legal advice nahi — bare commercial use se
-    pehle apne lawyer se pooch lein.
+    A font <b>design</b> is generally not protected by copyright; the
+    <b>font software</b> is (outline data, tables, code). That is why two
+    companies can make Nastaleeq faces that look alike, while neither may copy
+    the other’s file. This is not legal advice — for large commercial use, ask a
+    lawyer in your jurisdiction.
   </blockquote>
 
-  <h2>To kaun sa chunein?</h2>
+  <h2>Which one should you pick?</h2>
   <ul>
-    <li><b>Website / app / product</b> jahan licence saaf chahiye → <b>Hashmi Nastaleeq</b></li>
-    <li>Sirf apne computer par purana setup chal raha hai → Jameel Noori waisa hi theek hai</li>
-    <li>Kisi khaas kitab/printing ke liye koi mahsus look chahiye → dono ko test karein</li>
+    <li><b>Website, app or product</b> that needs a clear licence → <b>Hashmi Nastaleeq</b></li>
+    <li>An existing setup on your own computer → Jameel Noori is fine as it is</li>
+    <li>A specific book or print job with its own look → test both side by side</li>
   </ul>
 
   <p>
-    <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download Hashmi Nastaleeq</a>
+    <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf">Download Hashmi Nastaleeq</a>
     <a class="btn ghost" href="install.html">Install guide</a>
   </p>
 
