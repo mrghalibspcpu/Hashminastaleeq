@@ -1,6 +1,43 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SAMPLES, LETTERS, MAPPED, hex, ch } from './data.js'
 
+const FACES = {
+  regular: {
+    key: 'regular',
+    label: 'Regular',
+    urdu: 'ہاشمی نستعلیق',
+    name: 'Hashmi Nastaleeq',
+    refName: 'Jameel Noori Nastaleeq',
+    cssFamily: "'Hashmi Nastaleeq'",
+    cssRef: "'Jameel Noori Nastaleeq'",
+    ttf: '/fonts/HashmiNastaleeq-Regular.ttf',
+    woff2: '/fonts/HashmiNastaleeq-Regular.woff2',
+    glyphs: '19,658',
+    version: 'v1.002',
+    ttfSize: '26.9 MB',
+    woff2Size: '10.7 MB',
+    letterIoU: '99.3%',
+    wordIoU: '99.4%',
+  },
+  kasheeda: {
+    key: 'kasheeda',
+    label: 'Kasheeda',
+    urdu: 'ہاشمی نستعلیق کشیدہ',
+    name: 'Hashmi Nastaleeq Kasheeda',
+    refName: 'Jameel Noori Nastaleeq Kasheeda',
+    cssFamily: "'Hashmi Nastaleeq Kasheeda'",
+    cssRef: "'Jameel Noori Nastaleeq Kasheeda'",
+    ttf: '/fonts/HashmiNastaleeqKasheeda-Regular.ttf',
+    woff2: '/fonts/HashmiNastaleeqKasheeda-Regular.woff2',
+    glyphs: '19,671',
+    version: 'v1.003',
+    ttfSize: '25.0 MB',
+    woff2Size: '7.1 MB',
+    letterIoU: '99.3%',
+    wordIoU: '99.4%',
+  },
+}
+
 const THEMES = {
   paper: { name: 'Paper', bg: '#f6f1e7', fg: '#1c1a17', border: '#e0d7c6' },
   white: { name: 'White', bg: '#ffffff', fg: '#14161c', border: '#e3e6ec' },
@@ -9,24 +46,33 @@ const THEMES = {
 }
 
 /* ------------------------------------------------------------------ */
-function Header({ onJump }) {
+function Header({ onJump, face, faceKey, setFaceKey }) {
   return (
     <header className="site-header">
       <div className="brand">
         <div className="brand-mark" aria-hidden="true">ح</div>
         <div className="brand-text">
-          <h1>Hashmi Nastaleeq</h1>
+          <h1>{face.name}</h1>
           <p className="brand-sub">
-            ہاشمی نستعلیق — a Nastaleeq typeface for Urdu
-            <span className="pill">v1.000</span>
+            {face.urdu} — a Nastaleeq typeface for Urdu
+            <span className="pill">{face.version}</span>
           </p>
         </div>
       </div>
       <nav className="header-nav">
-        <a className="btn btn-ghost" href="/fonts/HashmiNastaleeq-Regular.ttf" download>
+        <div className="face-switch" role="group" aria-label="Font style">
+          {Object.values(FACES).map((f) => (
+            <button key={f.key}
+              className={'face-btn' + (faceKey === f.key ? ' is-active' : '')}
+              onClick={() => setFaceKey(f.key)}>
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <a className="btn btn-ghost" href={face.ttf} download>
           Download TTF
         </a>
-        <a className="btn btn-ghost" href="/fonts/HashmiNastaleeq-Regular.woff2" download>
+        <a className="btn btn-ghost" href={face.woff2} download>
           WOFF2
         </a>
         <button className="btn btn-solid" onClick={() => onJump('preview')}>
@@ -134,9 +180,9 @@ function Preview(props) {
   return (
     <section className="stack">
       <SampleBar text={props.text} setText={props.setText} />
-      <TextPane {...props} font="Hashmi Nastaleeq" editable />
+      <TextPane {...props} font={props.face.cssFamily} editable />
       <p className="hint">
-        Type Urdu above — the panel uses <b>Hashmi Nastaleeq</b> with the same
+        Type Urdu above — the panel uses <b>{props.face.name}</b> with the same
         OpenType shaping features (curs, init/medi/fina, rlig, calt) as a
         professional Nastaleeq face.
       </p>
@@ -147,6 +193,7 @@ function Preview(props) {
 /* ------------------------------------------------------------------ */
 function Compare(props) {
   const t = THEMES[props.theme]
+  const face = props.face
   const shared = {
     fontSize: props.size,
     lineHeight: props.lineHeight,
@@ -158,33 +205,33 @@ function Compare(props) {
   return (
     <section className="stack">
       <SampleBar text={props.text} setText={props.setText} />
-      <TextPane {...props} font="Hashmi Nastaleeq" editable />
+      <TextPane {...props} font={face.cssFamily} editable />
 
       <div className="sim-strip">
         <div><b>100%</b><span>characters covered (352/352)</span></div>
         <div><b>100%</b><span>identical word breaks</span></div>
-        <div><b>99.3%</b><span>letter ink overlap</span></div>
-        <div><b>99.4%</b><span>whole-word ink overlap</span></div>
+        <div><b>{face.letterIoU}</b><span>letter ink overlap</span></div>
+        <div><b>{face.wordIoU}</b><span>whole-word ink overlap</span></div>
       </div>
 
       <div className="compare-grid">
         <div className="compare-col">
           <div className="compare-head">
             <span className="dot dot-hashmi" />
-            Hashmi Nastaleeq
+            {face.name}
             <span className="tag">this font</span>
           </div>
           <div className="compare-body" dir="rtl" lang="ur"
-            style={{ ...shared, fontFamily: 'Hashmi Nastaleeq' }}>{props.text}</div>
+            style={{ ...shared, fontFamily: face.cssFamily }}>{props.text}</div>
         </div>
         <div className="compare-col">
           <div className="compare-head">
             <span className="dot dot-jameel" />
-            Jameel Noori Nastaleeq
+            {face.refName}
             <span className="tag tag-ref">reference</span>
           </div>
           <div className="compare-body" dir="rtl" lang="ur"
-            style={{ ...shared, fontFamily: 'Jameel Noori Nastaleeq' }}>{props.text}</div>
+            style={{ ...shared, fontFamily: face.cssRef }}>{props.text}</div>
           {props.refReady === false && (
             <p className="compare-note">
               The reference face is not available in this build, so this column
@@ -296,15 +343,15 @@ function GlyphMap({ size }) {
 }
 
 /* ------------------------------------------------------------------ */
-function About() {
+function About({ face }) {
   return (
     <section className="stack about">
-      <h2 className="section-title">About Hashmi Nastaleeq</h2>
+      <h2 className="section-title">About {face.name}</h2>
       <div className="about-grid">
         <div className="card">
           <h3>Who made it</h3>
           <p>
-            <b>Hashmi Nastaleeq</b> is a typeface by <b>Syed Sakhir Hashmi</b> —
+            <b>{face.name}</b> is a typeface by <b>Syed Sakhir Hashmi</b> —
             the font is named after him and he holds the copyright of this font
             software. Outlines, engine and tooling were drawn in this
             repository with the Hashmi qalam engine.
@@ -313,7 +360,7 @@ function About() {
         <div className="card">
           <h3>What it is</h3>
           <p>
-            Hashmi Nastaleeq is an Urdu Nastaleeq typeface drawn with the
+            {face.name} is an Urdu Nastaleeq typeface drawn with the
             <b> Hashmi qalam engine</b>: every glyph outline in this font was
             re-authored from the letterform’s structure — its own spacing, its
             own smoothing, its own flat-nib contrast model and its own quadratic
@@ -323,12 +370,12 @@ function About() {
         <div className="card">
           <h3>Numbers</h3>
           <ul className="stats">
-            <li><b>19,658</b><span>glyphs</span></li>
+            <li><b>{face.glyphs}</b><span>glyphs</span></li>
             <li><b>352</b><span>mapped characters</span></li>
             <li><b>2,048</b><span>units per em</span></li>
             <li><b>79,239</b><span>contours re-drawn</span></li>
-            <li><b>26.9 MB</b><span>TTF</span></li>
-            <li><b>10.7 MB</b><span>WOFF2</span></li>
+            <li><b>{face.ttfSize}</b><span>TTF</span></li>
+            <li><b>{face.woff2Size}</b><span>WOFF2</span></li>
           </ul>
         </div>
         <div className="card">
@@ -374,6 +421,8 @@ const TABS = [
 
 export default function App() {
   const [tab, setTab] = useState('preview')
+  const [faceKey, setFaceKey] = useState('regular')
+  const face = FACES[faceKey]
   const [text, setText] = useState(SAMPLES[0].text)
   const [size, setSize] = useState(52)
   const [lineHeight, setLineHeight] = useState(2.1)
@@ -385,32 +434,38 @@ export default function App() {
   const bodyRef = useRef(null)
 
   useEffect(() => {
+    const root = document.documentElement
+    root.style.setProperty('--nastaleeq', face.cssFamily)
+    root.style.setProperty('--nastaleeq-ref', face.cssRef)
+    setReady(false)
+    setRefReady(null)
     if (document.fonts) {
-      document.fonts.load('48px "Hashmi Nastaleeq"').finally(() => setReady(true))
-      document.fonts.load('48px "Jameel Noori Nastaleeq"')
+      document.fonts.load('48px ' + face.cssFamily).finally(() => setReady(true))
+      document.fonts.load('48px ' + face.cssRef)
         .then((f) => setRefReady(f && f.length > 0))
         .catch(() => setRefReady(false))
     } else {
       setReady(true)
     }
-  }, [])
+  }, [face])
 
   const props = {
     text, setText, size, setSize, lineHeight, setLineHeight,
-    theme, setTheme, weight, setWeight, justify, setJustify, refReady,
+    theme, setTheme, weight, setWeight, justify, setJustify, refReady, face,
   }
 
   return (
     <div className="app">
-      <Header onJump={() => { setTab('preview'); bodyRef.current?.scrollIntoView({ behavior: 'smooth' }) }} />
+      <Header face={face} faceKey={faceKey} setFaceKey={setFaceKey}
+        onJump={() => { setTab('preview'); bodyRef.current?.scrollIntoView({ behavior: 'smooth' }) }} />
 
       <main className="main" ref={bodyRef}>
         <div className="hero">
           <div className="hero-text" dir="rtl" lang="ur">
-            ہاشمی نستعلیق
+            {face.urdu}
           </div>
           <div className="hero-sub">
-            اردو کے لیے ایک نیا نستعلیق فونٹ — ۱۹,۶۵۸ گلِف
+            اردو کے لیے ایک نیا نستعلیق فونٹ — {face.glyphs} گلِف
           </div>
         </div>
 
@@ -435,11 +490,11 @@ export default function App() {
         {tab === 'compare' && <Compare {...props} />}
         {tab === 'forms' && <Forms size={size} />}
         {tab === 'glyphs' && <GlyphMap size={Math.max(28, size * 0.7)} />}
-        {tab === 'about' && <About />}
+        {tab === 'about' && <About face={face} />}
       </main>
 
       <footer className="site-footer">
-        <span>Hashmi Nastaleeq — free of charge for Urdu lovers.</span>
+        <span>{face.name} — free of charge for Urdu lovers.</span>
         <a href="https://github.com/mrghalibspcpu/Hashminastaleeq" target="_blank"
           rel="noreferrer">github.com/mrghalibspcpu/Hashminastaleeq</a>
       </footer>

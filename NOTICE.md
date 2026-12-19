@@ -25,11 +25,12 @@ Shartein sirf itni hain:
 
 | Path | What it is | Licence |
 |---|---|---|
-| `fonts/HashmiNastaleeq-Regular.ttf`, `fonts/HashmiNastaleeq-Regular.woff2` | the font itself | **SIL Open Font License 1.1** (`OFL.txt`) |
+| `fonts/HashmiNastaleeq-Regular.ttf`, `fonts/HashmiNastaleeq-Regular.woff2` | the font itself (regular) | **SIL Open Font License 1.1** (`OFL.txt`) |
+| `fonts/HashmiNastaleeqKasheeda-Regular.ttf`, `fonts/HashmiNastaleeqKasheeda-Regular.woff2` | the font itself (kasheeda style) | **SIL Open Font License 1.1** (`OFL.txt`) |
 | `tools/` | the font-authoring pipeline (Python) | **MIT** (`LICENSE`) |
 | `tester/` | the React preview app | **MIT** (`LICENSE`) |
 | `analysis/` | generated proof sheets | same as the code that made them |
-| `Jameel Noori Nastaleeq Regular.ttf` | the reference face, **not** part of this project | belongs to its own author; used here only for side-by-side comparison |
+| `Jameel Noori Nastaleeq Regular.ttf`, `Jameel-Noori-Nastaleeq-Kasheeda.ttf` | the reference faces, **not** part of this project | belong to their own author; used here only for side-by-side comparison |
 
 The font carries the same licence inside its `name` table (IDs 13 and 14), and
 `fsType` is 0 = *installable embedding*, so it may be installed, embedded in
@@ -44,6 +45,15 @@ own engine (8,725,863 points on its own sampling grid versus 3,556,636 in the
 reference), with its own glyph names, its own tables and no hinting. The
 measured match is 99.3% letter overlap and 99.4% word overlap — see
 `analysis/similarity.png`.
+
+The **Kasheeda** style (`fonts/HashmiNastaleeqKasheeda-Regular.ttf`, 19,671
+glyphs, v1.003) was made by exactly the same procedure from
+*Jameel Noori Nastaleeq Kasheeda*: 19,657 glyphs re-authored by the engine,
+107,929 glyph references re-pointed at the new glyphs, new `glyf`/`loca`/`hmtx`,
+new name tables. Measured against its own reference: 100% character coverage,
+100% identical advances on the sample lines, 99.3% letter and 99.4% whole-word
+ink overlap — see `analysis/kasheeda_similarity.png` and
+`analysis/kasheeda_diff.png`.
 
 ## The one honest caveat
 
@@ -73,8 +83,9 @@ is legal advice.
   (see `OFL.txt`).
 - **Outlines, engine and tooling:** drawn by the Hashmi qalam engine in
   `tools/` — this repository.
-- **Comparison reference:** *Jameel Noori Nastaleeq*, credited to its own
-  author; used here only for side-by-side measurement.
+- **Comparison references:** *Jameel Noori Nastaleeq* and *Jameel Noori
+  Nastaleeq Kasheeda*, credited to their own author; used here only for
+  side-by-side measurement.
 
 If you use, embed or redistribute this font, please keep the credit line
 “Hashmi Nastaleeq by Syed Sakhir Hashmi” with it.

@@ -8,6 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const FONT_DIR = path.resolve(__dirname, '..', 'fonts')
 const REFERENCE_TTF = path.resolve(__dirname, '..', 'Jameel Noori Nastaleeq Regular.ttf')
 const REFERENCE_ALIAS = 'reference.ttf'
+const REFERENCE_KASHEEDA_TTF = path.resolve(__dirname, '..', 'Jameel-Noori-Nastaleeq-Kasheeda.ttf')
+const REFERENCE_KASHEEDA_ALIAS = 'reference-kasheeda.ttf'
 
 /**
  * Serve the repository's `fonts/` directory at /fonts/ in dev, and copy it
@@ -26,11 +28,15 @@ function repoFonts() {
         const m = url.match(/^\/fonts\/(.+)$/)
         if (!m) return next()
         const asked = decodeURIComponent(m[1])
-        if (asked === REFERENCE_ALIAS) {
-          if (!fs.existsSync(REFERENCE_TTF)) return next()
+        const alias = {
+          [REFERENCE_ALIAS]: REFERENCE_TTF,
+          [REFERENCE_KASHEEDA_ALIAS]: REFERENCE_KASHEEDA_TTF,
+        }[asked]
+        if (alias) {
+          if (!fs.existsSync(alias)) return next()
           res.setHeader('Content-Type', 'font/ttf')
           res.setHeader('Cache-Control', 'no-cache')
-          return fs.createReadStream(REFERENCE_TTF).pipe(res)
+          return fs.createReadStream(alias).pipe(res)
         }
         const file = path.join(FONT_DIR, asked)
         if (!file.startsWith(FONT_DIR) || !fs.existsSync(file) ||
@@ -49,6 +55,9 @@ function repoFonts() {
       }
       if (fs.existsSync(REFERENCE_TTF)) {
         fs.copyFileSync(REFERENCE_TTF, path.join(out, REFERENCE_ALIAS))
+      }
+      if (fs.existsSync(REFERENCE_KASHEEDA_TTF)) {
+        fs.copyFileSync(REFERENCE_KASHEEDA_TTF, path.join(out, REFERENCE_KASHEEDA_ALIAS))
       }
     },
   }

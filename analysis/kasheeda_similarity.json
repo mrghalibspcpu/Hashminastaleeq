@@ -1,0 +1,2920 @@
+{
+ "fonts": {
+  "reference": "Jameel-Noori-Nastaleeq-Kasheeda.ttf",
+  "hashmi": "HashmiNastaleeqKasheeda-Regular.ttf"
+ },
+ "coverage": {
+  "ref_cmap": 352,
+  "new_cmap": 352,
+  "shared": 352,
+  "missing": 0,
+  "missing_cps": [],
+  "extra": 0,
+  "percent": 100.0
+ },
+ "advance": {
+  "texts": 12,
+  "same_glyph_run": 12,
+  "same_advance": 12,
+  "percent": 100.0,
+  "detail": [
+   {
+    "text": "اردو زبان بہت خوبصورت ہے",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 19
+   },
+   {
+    "text": "کتاب طوطا ھمارا محبت",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 11
+   },
+   {
+    "text": "السلام علیکم، آپ کیسے ہیں؟",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 14
+   },
+   {
+    "text": "پاکستان زندہ باد",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 14
+   },
+   {
+    "text": "لاہور کراچی اسلام آباد",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 17
+   },
+   {
+    "text": "نستعلیق خطاطی کا حسن",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 8
+   },
+   {
+    "text": "میں نے کہا تھا کہ وہ آئے گا",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 17
+   },
+   {
+    "text": "جمعہ مبارک، عید مبارک",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 12
+   },
+   {
+    "text": "خوبصورت خط، صاف تحریر",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 15
+   },
+   {
+    "text": "طبیعت، ظلم، ضبط، غرور",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 12
+   },
+   {
+    "text": "Hashmi Nastaleeq 2026",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 21
+   },
+   {
+    "text": "The quick brown fox 0123456789",
+    "same_glyphs": true,
+    "same_advance": true,
+    "glyphs": 30
+   }
+  ]
+ },
+ "glyph_iou_all": {
+  "n": 345,
+  "mean": 0.9931999115371687,
+  "median": 0.9941520467836257,
+  "p10": 0.9882907998444155,
+  "min": 0.9629508196721311,
+  "over_90": 345,
+  "over_80": 345,
+  "over_70": 345
+ },
+ "glyph_iou_letters": {
+  "n": 325,
+  "mean": 0.9933483645210771,
+  "median": 0.9942013705851345,
+  "p10": 0.9885057471264368,
+  "min": 0.9629508196721311,
+  "over_90": 325,
+  "over_80": 325,
+  "over_70": 325
+ },
+ "glyph_iou_marks": {
+  "n": 20,
+  "mean": 0.9907875505486574,
+  "median": 0.9917910447761193,
+  "p10": 0.982628634056299,
+  "min": 0.9789029535864979,
+  "over_90": 20,
+  "over_80": 20,
+  "over_70": 20
+ },
+ "word_iou": {
+  "n": 12,
+  "mean": 0.9938420238975954,
+  "median": 0.9939851714494494,
+  "p10": 0.9921375493630755,
+  "min": 0.9910011248593926,
+  "over_90": 12,
+  "over_80": 12,
+  "over_70": 12
+ },
+ "blocks": {
+  "arabic": {
+   "n": 131,
+   "mean": 0.9922469306722269,
+   "median": 0.993006993006993,
+   "p10": 0.9875862068965517,
+   "min": 0.9741176470588235,
+   "over_90": 131,
+   "over_80": 131,
+   "over_70": 131
+  },
+  "latin": {
+   "n": 194,
+   "mean": 0.9937050061469251,
+   "median": 0.9947794306022665,
+   "p10": 0.9882938749283036,
+   "min": 0.9629508196721311,
+   "over_90": 194,
+   "over_80": 194,
+   "over_70": 194
+  },
+  "symbols": {
+   "n": 20,
+   "mean": 0.9945425184878987,
+   "median": 0.9949493661199398,
+   "p10": 0.9900546261522704,
+   "min": 0.9885736800630418,
+   "over_90": 20,
+   "over_80": 20,
+   "over_70": 20
+  }
+ },
+ "rows": [
+  {
+   "cp": 33,
+   "char": "!",
+   "name": "EXCLAMATION MARK",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 34,
+   "char": "\"",
+   "name": "QUOTATION MARK",
+   "mark": false,
+   "iou": 0.9985163204747775
+  },
+  {
+   "cp": 35,
+   "char": "#",
+   "name": "NUMBER SIGN",
+   "mark": false,
+   "iou": 0.9819427148194272
+  },
+  {
+   "cp": 36,
+   "char": "$",
+   "name": "DOLLAR SIGN",
+   "mark": false,
+   "iou": 0.9947807933194155
+  },
+  {
+   "cp": 37,
+   "char": "%",
+   "name": "PERCENT SIGN",
+   "mark": false,
+   "iou": 0.9946452476572959
+  },
+  {
+   "cp": 38,
+   "char": "&",
+   "name": "AMPERSAND",
+   "mark": false,
+   "iou": 0.9940204009848751
+  },
+  {
+   "cp": 39,
+   "char": "'",
+   "name": "APOSTROPHE",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 40,
+   "char": "(",
+   "name": "LEFT PARENTHESIS",
+   "mark": false,
+   "iou": 0.9978947368421053
+  },
+  {
+   "cp": 41,
+   "char": ")",
+   "name": "RIGHT PARENTHESIS",
+   "mark": false,
+   "iou": 0.9978925184404637
+  },
+  {
+   "cp": 42,
+   "char": "*",
+   "name": "ASTERISK",
+   "mark": false,
+   "iou": 0.9923736892278361
+  },
+  {
+   "cp": 43,
+   "char": "+",
+   "name": "PLUS SIGN",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 44,
+   "char": ",",
+   "name": "COMMA",
+   "mark": false,
+   "iou": 0.9908256880733946
+  },
+  {
+   "cp": 45,
+   "char": "-",
+   "name": "HYPHEN-MINUS",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 46,
+   "char": ".",
+   "name": "FULL STOP",
+   "mark": false,
+   "iou": 0.99375
+  },
+  {
+   "cp": 47,
+   "char": "/",
+   "name": "SOLIDUS",
+   "mark": false,
+   "iou": 0.996039603960396
+  },
+  {
+   "cp": 48,
+   "char": "0",
+   "name": "DIGIT ZERO",
+   "mark": false,
+   "iou": 0.9927461139896373
+  },
+  {
+   "cp": 49,
+   "char": "1",
+   "name": "DIGIT ONE",
+   "mark": false,
+   "iou": 0.9971830985915493
+  },
+  {
+   "cp": 50,
+   "char": "2",
+   "name": "DIGIT TWO",
+   "mark": false,
+   "iou": 0.9879437374413932
+  },
+  {
+   "cp": 51,
+   "char": "3",
+   "name": "DIGIT THREE",
+   "mark": false,
+   "iou": 0.9934354485776805
+  },
+  {
+   "cp": 52,
+   "char": "4",
+   "name": "DIGIT FOUR",
+   "mark": false,
+   "iou": 0.9969192852741836
+  },
+  {
+   "cp": 53,
+   "char": "5",
+   "name": "DIGIT FIVE",
+   "mark": false,
+   "iou": 0.9876458476321208
+  },
+  {
+   "cp": 54,
+   "char": "6",
+   "name": "DIGIT SIX",
+   "mark": false,
+   "iou": 0.9913892078071183
+  },
+  {
+   "cp": 55,
+   "char": "7",
+   "name": "DIGIT SEVEN",
+   "mark": false,
+   "iou": 0.9947780678851175
+  },
+  {
+   "cp": 56,
+   "char": "8",
+   "name": "DIGIT EIGHT",
+   "mark": false,
+   "iou": 0.994060475161987
+  },
+  {
+   "cp": 57,
+   "char": "9",
+   "name": "DIGIT NINE",
+   "mark": false,
+   "iou": 0.9903189066059226
+  },
+  {
+   "cp": 58,
+   "char": ":",
+   "name": "COLON",
+   "mark": false,
+   "iou": 0.9875776397515528
+  },
+  {
+   "cp": 59,
+   "char": ";",
+   "name": "SEMICOLON",
+   "mark": false,
+   "iou": 0.9918032786885246
+  },
+  {
+   "cp": 60,
+   "char": "<",
+   "name": "LESS-THAN SIGN",
+   "mark": false,
+   "iou": 0.9961489088575096
+  },
+  {
+   "cp": 61,
+   "char": "=",
+   "name": "EQUALS SIGN",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 62,
+   "char": ">",
+   "name": "GREATER-THAN SIGN",
+   "mark": false,
+   "iou": 0.993573264781491
+  },
+  {
+   "cp": 63,
+   "char": "?",
+   "name": "QUESTION MARK",
+   "mark": false,
+   "iou": 0.9960474308300395
+  },
+  {
+   "cp": 64,
+   "char": "@",
+   "name": "COMMERCIAL AT",
+   "mark": false,
+   "iou": 0.9629508196721311
+  },
+  {
+   "cp": 65,
+   "char": "A",
+   "name": "LATIN CAPITAL LETTER A",
+   "mark": false,
+   "iou": 0.9973219068023568
+  },
+  {
+   "cp": 66,
+   "char": "B",
+   "name": "LATIN CAPITAL LETTER B",
+   "mark": false,
+   "iou": 0.995711222301644
+  },
+  {
+   "cp": 67,
+   "char": "C",
+   "name": "LATIN CAPITAL LETTER C",
+   "mark": false,
+   "iou": 0.9902801600914809
+  },
+  {
+   "cp": 68,
+   "char": "D",
+   "name": "LATIN CAPITAL LETTER D",
+   "mark": false,
+   "iou": 0.9895716945996276
+  },
+  {
+   "cp": 69,
+   "char": "E",
+   "name": "LATIN CAPITAL LETTER E",
+   "mark": false,
+   "iou": 0.986950217496375
+  },
+  {
+   "cp": 70,
+   "char": "F",
+   "name": "LATIN CAPITAL LETTER F",
+   "mark": false,
+   "iou": 0.9965317919075144
+  },
+  {
+   "cp": 71,
+   "char": "G",
+   "name": "LATIN CAPITAL LETTER G",
+   "mark": false,
+   "iou": 0.9956616052060737
+  },
+  {
+   "cp": 72,
+   "char": "H",
+   "name": "LATIN CAPITAL LETTER H",
+   "mark": false,
+   "iou": 0.9967391304347826
+  },
+  {
+   "cp": 73,
+   "char": "I",
+   "name": "LATIN CAPITAL LETTER I",
+   "mark": false,
+   "iou": 0.9961059190031153
+  },
+  {
+   "cp": 74,
+   "char": "J",
+   "name": "LATIN CAPITAL LETTER J",
+   "mark": false,
+   "iou": 0.9984251968503937
+  },
+  {
+   "cp": 75,
+   "char": "K",
+   "name": "LATIN CAPITAL LETTER K",
+   "mark": false,
+   "iou": 0.9976923076923077
+  },
+  {
+   "cp": 76,
+   "char": "L",
+   "name": "LATIN CAPITAL LETTER L",
+   "mark": false,
+   "iou": 0.99812734082397
+  },
+  {
+   "cp": 77,
+   "char": "M",
+   "name": "LATIN CAPITAL LETTER M",
+   "mark": false,
+   "iou": 0.9935503685503686
+  },
+  {
+   "cp": 78,
+   "char": "N",
+   "name": "LATIN CAPITAL LETTER N",
+   "mark": false,
+   "iou": 0.9978373702422145
+  },
+  {
+   "cp": 79,
+   "char": "O",
+   "name": "LATIN CAPITAL LETTER O",
+   "mark": false,
+   "iou": 0.9945810754481034
+  },
+  {
+   "cp": 80,
+   "char": "P",
+   "name": "LATIN CAPITAL LETTER P",
+   "mark": false,
+   "iou": 0.9956310679611651
+  },
+  {
+   "cp": 81,
+   "char": "Q",
+   "name": "LATIN CAPITAL LETTER Q",
+   "mark": false,
+   "iou": 0.9931703810208483
+  },
+  {
+   "cp": 82,
+   "char": "R",
+   "name": "LATIN CAPITAL LETTER R",
+   "mark": false,
+   "iou": 0.9977246871444824
+  },
+  {
+   "cp": 83,
+   "char": "S",
+   "name": "LATIN CAPITAL LETTER S",
+   "mark": false,
+   "iou": 0.9959162838182747
+  },
+  {
+   "cp": 84,
+   "char": "T",
+   "name": "LATIN CAPITAL LETTER T",
+   "mark": false,
+   "iou": 0.9969040247678018
+  },
+  {
+   "cp": 85,
+   "char": "U",
+   "name": "LATIN CAPITAL LETTER U",
+   "mark": false,
+   "iou": 0.9824561403508771
+  },
+  {
+   "cp": 86,
+   "char": "V",
+   "name": "LATIN CAPITAL LETTER V",
+   "mark": false,
+   "iou": 0.9959954233409611
+  },
+  {
+   "cp": 87,
+   "char": "W",
+   "name": "LATIN CAPITAL LETTER W",
+   "mark": false,
+   "iou": 0.9956781914893617
+  },
+  {
+   "cp": 88,
+   "char": "X",
+   "name": "LATIN CAPITAL LETTER X",
+   "mark": false,
+   "iou": 0.9955015744489428
+  },
+  {
+   "cp": 89,
+   "char": "Y",
+   "name": "LATIN CAPITAL LETTER Y",
+   "mark": false,
+   "iou": 0.9960850111856824
+  },
+  {
+   "cp": 90,
+   "char": "Z",
+   "name": "LATIN CAPITAL LETTER Z",
+   "mark": false,
+   "iou": 0.9884884884884885
+  },
+  {
+   "cp": 91,
+   "char": "[",
+   "name": "LEFT SQUARE BRACKET",
+   "mark": false,
+   "iou": 0.9985130111524163
+  },
+  {
+   "cp": 92,
+   "char": "\\",
+   "name": "REVERSE SOLIDUS",
+   "mark": false,
+   "iou": 0.9940476190476191
+  },
+  {
+   "cp": 93,
+   "char": "]",
+   "name": "RIGHT SQUARE BRACKET",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 94,
+   "char": "^",
+   "name": "CIRCUMFLEX ACCENT",
+   "mark": false,
+   "iou": 0.9962264150943396
+  },
+  {
+   "cp": 95,
+   "char": "_",
+   "name": "LOW LINE",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 96,
+   "char": "`",
+   "name": "GRAVE ACCENT",
+   "mark": false,
+   "iou": 0.9841269841269841
+  },
+  {
+   "cp": 97,
+   "char": "a",
+   "name": "LATIN SMALL LETTER A",
+   "mark": false,
+   "iou": 0.9936708860759493
+  },
+  {
+   "cp": 98,
+   "char": "b",
+   "name": "LATIN SMALL LETTER B",
+   "mark": false,
+   "iou": 0.9984101748807631
+  },
+  {
+   "cp": 99,
+   "char": "c",
+   "name": "LATIN SMALL LETTER C",
+   "mark": false,
+   "iou": 0.9973544973544973
+  },
+  {
+   "cp": 100,
+   "char": "d",
+   "name": "LATIN SMALL LETTER D",
+   "mark": false,
+   "iou": 0.9979392065945389
+  },
+  {
+   "cp": 101,
+   "char": "e",
+   "name": "LATIN SMALL LETTER E",
+   "mark": false,
+   "iou": 0.9977011494252873
+  },
+  {
+   "cp": 102,
+   "char": "f",
+   "name": "LATIN SMALL LETTER F",
+   "mark": false,
+   "iou": 0.9806547619047619
+  },
+  {
+   "cp": 103,
+   "char": "g",
+   "name": "LATIN SMALL LETTER G",
+   "mark": false,
+   "iou": 0.9951171875
+  },
+  {
+   "cp": 104,
+   "char": "h",
+   "name": "LATIN SMALL LETTER H",
+   "mark": false,
+   "iou": 0.9978813559322034
+  },
+  {
+   "cp": 105,
+   "char": "i",
+   "name": "LATIN SMALL LETTER I",
+   "mark": false,
+   "iou": 0.9954648526077098
+  },
+  {
+   "cp": 106,
+   "char": "j",
+   "name": "LATIN SMALL LETTER J",
+   "mark": false,
+   "iou": 0.9974916387959866
+  },
+  {
+   "cp": 107,
+   "char": "k",
+   "name": "LATIN SMALL LETTER K",
+   "mark": false,
+   "iou": 0.9956140350877193
+  },
+  {
+   "cp": 108,
+   "char": "l",
+   "name": "LATIN SMALL LETTER L",
+   "mark": false,
+   "iou": 0.9981308411214953
+  },
+  {
+   "cp": 109,
+   "char": "m",
+   "name": "LATIN SMALL LETTER M",
+   "mark": false,
+   "iou": 0.9958368026644463
+  },
+  {
+   "cp": 110,
+   "char": "n",
+   "name": "LATIN SMALL LETTER N",
+   "mark": false,
+   "iou": 0.9968071519795658
+  },
+  {
+   "cp": 111,
+   "char": "o",
+   "name": "LATIN SMALL LETTER O",
+   "mark": false,
+   "iou": 0.9913106444605359
+  },
+  {
+   "cp": 112,
+   "char": "p",
+   "name": "LATIN SMALL LETTER P",
+   "mark": false,
+   "iou": 0.9974606399187405
+  },
+  {
+   "cp": 113,
+   "char": "q",
+   "name": "LATIN SMALL LETTER Q",
+   "mark": false,
+   "iou": 0.9968287526427061
+  },
+  {
+   "cp": 114,
+   "char": "r",
+   "name": "LATIN SMALL LETTER R",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 115,
+   "char": "s",
+   "name": "LATIN SMALL LETTER S",
+   "mark": false,
+   "iou": 0.9872727272727273
+  },
+  {
+   "cp": 116,
+   "char": "t",
+   "name": "LATIN SMALL LETTER T",
+   "mark": false,
+   "iou": 0.9884575026232949
+  },
+  {
+   "cp": 117,
+   "char": "u",
+   "name": "LATIN SMALL LETTER U",
+   "mark": false,
+   "iou": 0.9910958904109589
+  },
+  {
+   "cp": 118,
+   "char": "v",
+   "name": "LATIN SMALL LETTER V",
+   "mark": false,
+   "iou": 0.9882237487733072
+  },
+  {
+   "cp": 119,
+   "char": "w",
+   "name": "LATIN SMALL LETTER W",
+   "mark": false,
+   "iou": 0.9900881057268722
+  },
+  {
+   "cp": 120,
+   "char": "x",
+   "name": "LATIN SMALL LETTER X",
+   "mark": false,
+   "iou": 0.9929522317932654
+  },
+  {
+   "cp": 121,
+   "char": "y",
+   "name": "LATIN SMALL LETTER Y",
+   "mark": false,
+   "iou": 0.9920174165457184
+  },
+  {
+   "cp": 122,
+   "char": "z",
+   "name": "LATIN SMALL LETTER Z",
+   "mark": false,
+   "iou": 0.9950331125827815
+  },
+  {
+   "cp": 123,
+   "char": "{",
+   "name": "LEFT CURLY BRACKET",
+   "mark": false,
+   "iou": 0.9909456740442656
+  },
+  {
+   "cp": 124,
+   "char": "|",
+   "name": "VERTICAL LINE",
+   "mark": false,
+   "iou": 0.9985714285714286
+  },
+  {
+   "cp": 125,
+   "char": "}",
+   "name": "RIGHT CURLY BRACKET",
+   "mark": false,
+   "iou": 0.998
+  },
+  {
+   "cp": 126,
+   "char": "~",
+   "name": "TILDE",
+   "mark": false,
+   "iou": 0.9934354485776805
+  },
+  {
+   "cp": 161,
+   "char": "¡",
+   "name": "INVERTED EXCLAMATION MARK",
+   "mark": false,
+   "iou": 0.9960886571056062
+  },
+  {
+   "cp": 162,
+   "char": "¢",
+   "name": "CENT SIGN",
+   "mark": false,
+   "iou": 0.9955385595920969
+  },
+  {
+   "cp": 163,
+   "char": "£",
+   "name": "POUND SIGN",
+   "mark": false,
+   "iou": 0.9895769466584917
+  },
+  {
+   "cp": 164,
+   "char": "¤",
+   "name": "CURRENCY SIGN",
+   "mark": false,
+   "iou": 0.9966887417218543
+  },
+  {
+   "cp": 165,
+   "char": "¥",
+   "name": "YEN SIGN",
+   "mark": false,
+   "iou": 0.9909683893627697
+  },
+  {
+   "cp": 166,
+   "char": "¦",
+   "name": "BROKEN BAR",
+   "mark": false,
+   "iou": 0.9964285714285714
+  },
+  {
+   "cp": 167,
+   "char": "§",
+   "name": "SECTION SIGN",
+   "mark": false,
+   "iou": 0.9904761904761905
+  },
+  {
+   "cp": 169,
+   "char": "©",
+   "name": "COPYRIGHT SIGN",
+   "mark": false,
+   "iou": 0.9894206549118388
+  },
+  {
+   "cp": 170,
+   "char": "ª",
+   "name": "FEMININE ORDINAL INDICATOR",
+   "mark": false,
+   "iou": 0.9945295404814004
+  },
+  {
+   "cp": 171,
+   "char": "«",
+   "name": "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK",
+   "mark": false,
+   "iou": 0.9942084942084942
+  },
+  {
+   "cp": 172,
+   "char": "¬",
+   "name": "NOT SIGN",
+   "mark": false,
+   "iou": 0.9977628635346756
+  },
+  {
+   "cp": 173,
+   "char": "­",
+   "name": "SOFT HYPHEN",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 174,
+   "char": "®",
+   "name": "REGISTERED SIGN",
+   "mark": false,
+   "iou": 0.9923761118170267
+  },
+  {
+   "cp": 175,
+   "char": "¯",
+   "name": "MACRON",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 176,
+   "char": "°",
+   "name": "DEGREE SIGN",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 177,
+   "char": "±",
+   "name": "PLUS-MINUS SIGN",
+   "mark": false,
+   "iou": 0.9637750238322211
+  },
+  {
+   "cp": 178,
+   "char": "²",
+   "name": "SUPERSCRIPT TWO",
+   "mark": false,
+   "iou": 0.9854132901134521
+  },
+  {
+   "cp": 179,
+   "char": "³",
+   "name": "SUPERSCRIPT THREE",
+   "mark": false,
+   "iou": 0.9944852941176471
+  },
+  {
+   "cp": 180,
+   "char": "´",
+   "name": "ACUTE ACCENT",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 181,
+   "char": "µ",
+   "name": "MICRO SIGN",
+   "mark": false,
+   "iou": 0.9903791737408036
+  },
+  {
+   "cp": 182,
+   "char": "¶",
+   "name": "PILCROW SIGN",
+   "mark": false,
+   "iou": 0.9953994144709327
+  },
+  {
+   "cp": 183,
+   "char": "·",
+   "name": "MIDDLE DOT",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 184,
+   "char": "¸",
+   "name": "CEDILLA",
+   "mark": false,
+   "iou": 0.9875518672199171
+  },
+  {
+   "cp": 185,
+   "char": "¹",
+   "name": "SUPERSCRIPT ONE",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 186,
+   "char": "º",
+   "name": "MASCULINE ORDINAL INDICATOR",
+   "mark": false,
+   "iou": 0.9923664122137404
+  },
+  {
+   "cp": 187,
+   "char": "»",
+   "name": "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK",
+   "mark": false,
+   "iou": 0.9942084942084942
+  },
+  {
+   "cp": 188,
+   "char": "¼",
+   "name": "VULGAR FRACTION ONE QUARTER",
+   "mark": false,
+   "iou": 0.9957134109001837
+  },
+  {
+   "cp": 189,
+   "char": "½",
+   "name": "VULGAR FRACTION ONE HALF",
+   "mark": false,
+   "iou": 0.9944649446494465
+  },
+  {
+   "cp": 190,
+   "char": "¾",
+   "name": "VULGAR FRACTION THREE QUARTERS",
+   "mark": false,
+   "iou": 0.9958481613285883
+  },
+  {
+   "cp": 191,
+   "char": "¿",
+   "name": "INVERTED QUESTION MARK",
+   "mark": false,
+   "iou": 0.9960159362549801
+  },
+  {
+   "cp": 192,
+   "char": "À",
+   "name": "LATIN CAPITAL LETTER A WITH GRAVE",
+   "mark": false,
+   "iou": 0.9951550387596899
+  },
+  {
+   "cp": 193,
+   "char": "Á",
+   "name": "LATIN CAPITAL LETTER A WITH ACUTE",
+   "mark": false,
+   "iou": 0.9961221522055259
+  },
+  {
+   "cp": 194,
+   "char": "Â",
+   "name": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9958371877890841
+  },
+  {
+   "cp": 195,
+   "char": "Ã",
+   "name": "LATIN CAPITAL LETTER A WITH TILDE",
+   "mark": false,
+   "iou": 0.9959785522788204
+  },
+  {
+   "cp": 196,
+   "char": "Ä",
+   "name": "LATIN CAPITAL LETTER A WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9967786470317533
+  },
+  {
+   "cp": 197,
+   "char": "Å",
+   "name": "LATIN CAPITAL LETTER A WITH RING ABOVE",
+   "mark": false,
+   "iou": 0.9962599345488546
+  },
+  {
+   "cp": 198,
+   "char": "Æ",
+   "name": "LATIN CAPITAL LETTER AE",
+   "mark": false,
+   "iou": 0.9951887490747594
+  },
+  {
+   "cp": 199,
+   "char": "Ç",
+   "name": "LATIN CAPITAL LETTER C WITH CEDILLA",
+   "mark": false,
+   "iou": 0.9908952959028832
+  },
+  {
+   "cp": 200,
+   "char": "È",
+   "name": "LATIN CAPITAL LETTER E WITH GRAVE",
+   "mark": false,
+   "iou": 0.9876325088339223
+  },
+  {
+   "cp": 201,
+   "char": "É",
+   "name": "LATIN CAPITAL LETTER E WITH ACUTE",
+   "mark": false,
+   "iou": 0.9876215738284704
+  },
+  {
+   "cp": 202,
+   "char": "Ê",
+   "name": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9885835095137421
+  },
+  {
+   "cp": 203,
+   "char": "Ë",
+   "name": "LATIN CAPITAL LETTER E WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9886602267954641
+  },
+  {
+   "cp": 204,
+   "char": "Ì",
+   "name": "LATIN CAPITAL LETTER I WITH GRAVE",
+   "mark": false,
+   "iou": 0.9966193373901284
+  },
+  {
+   "cp": 205,
+   "char": "Í",
+   "name": "LATIN CAPITAL LETTER I WITH ACUTE",
+   "mark": false,
+   "iou": 0.995937711577522
+  },
+  {
+   "cp": 206,
+   "char": "Î",
+   "name": "LATIN CAPITAL LETTER I WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9968294229549778
+  },
+  {
+   "cp": 207,
+   "char": "Ï",
+   "name": "LATIN CAPITAL LETTER I WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9968632371392723
+  },
+  {
+   "cp": 208,
+   "char": "Ð",
+   "name": "LATIN CAPITAL LETTER ETH",
+   "mark": false,
+   "iou": 0.988815099615519
+  },
+  {
+   "cp": 209,
+   "char": "Ñ",
+   "name": "LATIN CAPITAL LETTER N WITH TILDE",
+   "mark": false,
+   "iou": 0.9977628635346756
+  },
+  {
+   "cp": 210,
+   "char": "Ò",
+   "name": "LATIN CAPITAL LETTER O WITH GRAVE",
+   "mark": false,
+   "iou": 0.9938342967244701
+  },
+  {
+   "cp": 211,
+   "char": "Ó",
+   "name": "LATIN CAPITAL LETTER O WITH ACUTE",
+   "mark": false,
+   "iou": 0.9946029298380878
+  },
+  {
+   "cp": 212,
+   "char": "Ô",
+   "name": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9944300037133309
+  },
+  {
+   "cp": 213,
+   "char": "Õ",
+   "name": "LATIN CAPITAL LETTER O WITH TILDE",
+   "mark": false,
+   "iou": 0.9945770065075922
+  },
+  {
+   "cp": 214,
+   "char": "Ö",
+   "name": "LATIN CAPITAL LETTER O WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9937269372693727
+  },
+  {
+   "cp": 215,
+   "char": "×",
+   "name": "MULTIPLICATION SIGN",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 216,
+   "char": "Ø",
+   "name": "LATIN CAPITAL LETTER O WITH STROKE",
+   "mark": false,
+   "iou": 0.9930483142161974
+  },
+  {
+   "cp": 217,
+   "char": "Ù",
+   "name": "LATIN CAPITAL LETTER U WITH GRAVE",
+   "mark": false,
+   "iou": 0.9831144465290806
+  },
+  {
+   "cp": 218,
+   "char": "Ú",
+   "name": "LATIN CAPITAL LETTER U WITH ACUTE",
+   "mark": false,
+   "iou": 0.9831223628691983
+  },
+  {
+   "cp": 219,
+   "char": "Û",
+   "name": "LATIN CAPITAL LETTER U WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9843189964157706
+  },
+  {
+   "cp": 220,
+   "char": "Ü",
+   "name": "LATIN CAPITAL LETTER U WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9826666666666667
+  },
+  {
+   "cp": 221,
+   "char": "Ý",
+   "name": "LATIN CAPITAL LETTER Y WITH ACUTE",
+   "mark": false,
+   "iou": 0.9964682139253279
+  },
+  {
+   "cp": 222,
+   "char": "Þ",
+   "name": "LATIN CAPITAL LETTER THORN",
+   "mark": false,
+   "iou": 0.9956268221574344
+  },
+  {
+   "cp": 223,
+   "char": "ß",
+   "name": "LATIN SMALL LETTER SHARP S",
+   "mark": false,
+   "iou": 0.9957527135441245
+  },
+  {
+   "cp": 224,
+   "char": "à",
+   "name": "LATIN SMALL LETTER A WITH GRAVE",
+   "mark": false,
+   "iou": 0.9937888198757764
+  },
+  {
+   "cp": 225,
+   "char": "á",
+   "name": "LATIN SMALL LETTER A WITH ACUTE",
+   "mark": false,
+   "iou": 0.9944064636420137
+  },
+  {
+   "cp": 226,
+   "char": "â",
+   "name": "LATIN SMALL LETTER A WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9941894247530505
+  },
+  {
+   "cp": 227,
+   "char": "ã",
+   "name": "LATIN SMALL LETTER A WITH TILDE",
+   "mark": false,
+   "iou": 0.9916247906197655
+  },
+  {
+   "cp": 228,
+   "char": "ä",
+   "name": "LATIN SMALL LETTER A WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9942163100057837
+  },
+  {
+   "cp": 229,
+   "char": "å",
+   "name": "LATIN SMALL LETTER A WITH RING ABOVE",
+   "mark": false,
+   "iou": 0.9935972060535506
+  },
+  {
+   "cp": 230,
+   "char": "æ",
+   "name": "LATIN SMALL LETTER AE",
+   "mark": false,
+   "iou": 0.996245893946504
+  },
+  {
+   "cp": 231,
+   "char": "ç",
+   "name": "LATIN SMALL LETTER C WITH CEDILLA",
+   "mark": false,
+   "iou": 0.9977973568281938
+  },
+  {
+   "cp": 232,
+   "char": "è",
+   "name": "LATIN SMALL LETTER E WITH GRAVE",
+   "mark": false,
+   "iou": 0.9973172367538564
+  },
+  {
+   "cp": 233,
+   "char": "é",
+   "name": "LATIN SMALL LETTER E WITH ACUTE",
+   "mark": false,
+   "iou": 0.9973208305425318
+  },
+  {
+   "cp": 234,
+   "char": "ê",
+   "name": "LATIN SMALL LETTER E WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9962616822429906
+  },
+  {
+   "cp": 235,
+   "char": "ë",
+   "name": "LATIN SMALL LETTER E WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9969078540507111
+  },
+  {
+   "cp": 236,
+   "char": "ì",
+   "name": "LATIN SMALL LETTER I WITH GRAVE",
+   "mark": false,
+   "iou": 0.9957035445757251
+  },
+  {
+   "cp": 237,
+   "char": "í",
+   "name": "LATIN SMALL LETTER I WITH ACUTE",
+   "mark": false,
+   "iou": 0.9957127545551983
+  },
+  {
+   "cp": 238,
+   "char": "î",
+   "name": "LATIN SMALL LETTER I WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9932950191570882
+  },
+  {
+   "cp": 239,
+   "char": "ï",
+   "name": "LATIN SMALL LETTER I WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9952696310312205
+  },
+  {
+   "cp": 240,
+   "char": "ð",
+   "name": "LATIN SMALL LETTER ETH",
+   "mark": false,
+   "iou": 0.9944862155388471
+  },
+  {
+   "cp": 241,
+   "char": "ñ",
+   "name": "LATIN SMALL LETTER N WITH TILDE",
+   "mark": false,
+   "iou": 0.9958720330237358
+  },
+  {
+   "cp": 242,
+   "char": "ò",
+   "name": "LATIN SMALL LETTER O WITH GRAVE",
+   "mark": false,
+   "iou": 0.9917038927887684
+  },
+  {
+   "cp": 243,
+   "char": "ó",
+   "name": "LATIN SMALL LETTER O WITH ACUTE",
+   "mark": false,
+   "iou": 0.99234205488194
+  },
+  {
+   "cp": 244,
+   "char": "ô",
+   "name": "LATIN SMALL LETTER O WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9922480620155039
+  },
+  {
+   "cp": 245,
+   "char": "õ",
+   "name": "LATIN SMALL LETTER O WITH TILDE",
+   "mark": false,
+   "iou": 0.9925756710451171
+  },
+  {
+   "cp": 246,
+   "char": "ö",
+   "name": "LATIN SMALL LETTER O WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9917306556408741
+  },
+  {
+   "cp": 247,
+   "char": "÷",
+   "name": "DIVISION SIGN",
+   "mark": false,
+   "iou": 0.9926873857404022
+  },
+  {
+   "cp": 248,
+   "char": "ø",
+   "name": "LATIN SMALL LETTER O WITH STROKE",
+   "mark": false,
+   "iou": 0.9909692956050572
+  },
+  {
+   "cp": 249,
+   "char": "ù",
+   "name": "LATIN SMALL LETTER U WITH GRAVE",
+   "mark": false,
+   "iou": 0.9921116504854369
+  },
+  {
+   "cp": 250,
+   "char": "ú",
+   "name": "LATIN SMALL LETTER U WITH ACUTE",
+   "mark": false,
+   "iou": 0.9915151515151515
+  },
+  {
+   "cp": 251,
+   "char": "û",
+   "name": "LATIN SMALL LETTER U WITH CIRCUMFLEX",
+   "mark": false,
+   "iou": 0.9920454545454546
+  },
+  {
+   "cp": 252,
+   "char": "ü",
+   "name": "LATIN SMALL LETTER U WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9915349887133182
+  },
+  {
+   "cp": 253,
+   "char": "ý",
+   "name": "LATIN SMALL LETTER Y WITH ACUTE",
+   "mark": false,
+   "iou": 0.9975535168195718
+  },
+  {
+   "cp": 254,
+   "char": "þ",
+   "name": "LATIN SMALL LETTER THORN",
+   "mark": false,
+   "iou": 0.9970530451866405
+  },
+  {
+   "cp": 255,
+   "char": "ÿ",
+   "name": "LATIN SMALL LETTER Y WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9922894424673784
+  },
+  {
+   "cp": 339,
+   "char": "œ",
+   "name": "LATIN SMALL LIGATURE OE",
+   "mark": false,
+   "iou": 0.9959165154264973
+  },
+  {
+   "cp": 352,
+   "char": "Š",
+   "name": "LATIN CAPITAL LETTER S WITH CARON",
+   "mark": false,
+   "iou": 0.9951733216322949
+  },
+  {
+   "cp": 353,
+   "char": "š",
+   "name": "LATIN SMALL LETTER S WITH CARON",
+   "mark": false,
+   "iou": 0.9899569583931134
+  },
+  {
+   "cp": 376,
+   "char": "Ÿ",
+   "name": "LATIN CAPITAL LETTER Y WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9966634890371783
+  },
+  {
+   "cp": 381,
+   "char": "Ž",
+   "name": "LATIN CAPITAL LETTER Z WITH CARON",
+   "mark": false,
+   "iou": 0.9891162385720506
+  },
+  {
+   "cp": 382,
+   "char": "ž",
+   "name": "LATIN SMALL LETTER Z WITH CARON",
+   "mark": false,
+   "iou": 0.9940119760479041
+  },
+  {
+   "cp": 732,
+   "char": "˜",
+   "name": "SMALL TILDE",
+   "mark": false,
+   "iou": 0.9919137466307277
+  },
+  {
+   "cp": 894,
+   "char": ";",
+   "name": "GREEK QUESTION MARK",
+   "mark": false,
+   "iou": 0.9918032786885246
+  },
+  {
+   "cp": 1536,
+   "char": "؀",
+   "name": "ARABIC NUMBER SIGN",
+   "mark": false,
+   "iou": 0.9862204724409449
+  },
+  {
+   "cp": 1537,
+   "char": "؁",
+   "name": "ARABIC SIGN SANAH",
+   "mark": false,
+   "iou": 0.9959016393442623
+  },
+  {
+   "cp": 1538,
+   "char": "؂",
+   "name": "ARABIC FOOTNOTE MARKER",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 1539,
+   "char": "؃",
+   "name": "ARABIC SIGN SAFHA",
+   "mark": false,
+   "iou": 0.9929577464788732
+  },
+  {
+   "cp": 1548,
+   "char": "،",
+   "name": "ARABIC COMMA",
+   "mark": false,
+   "iou": 0.9888059701492538
+  },
+  {
+   "cp": 1550,
+   "char": "؎",
+   "name": "ARABIC POETIC VERSE SIGN",
+   "mark": false,
+   "iou": 0.994908350305499
+  },
+  {
+   "cp": 1551,
+   "char": "؏",
+   "name": "ARABIC SIGN MISRA",
+   "mark": false,
+   "iou": 0.991941982272361
+  },
+  {
+   "cp": 1552,
+   "char": "ؐ",
+   "name": "ARABIC SIGN SALLALLAHOU ALAYHE WASSALLAM",
+   "mark": true,
+   "iou": 0.987012987012987
+  },
+  {
+   "cp": 1553,
+   "char": "ؑ",
+   "name": "ARABIC SIGN ALAYHE ASSALLAM",
+   "mark": true,
+   "iou": 0.9877300613496932
+  },
+  {
+   "cp": 1554,
+   "char": "ؒ",
+   "name": "ARABIC SIGN RAHMATULLAH ALAYHE",
+   "mark": true,
+   "iou": 0.9949238578680203
+  },
+  {
+   "cp": 1555,
+   "char": "ؓ",
+   "name": "ARABIC SIGN RADI ALLAHOU ANHU",
+   "mark": true,
+   "iou": 0.9900990099009901
+  },
+  {
+   "cp": 1556,
+   "char": "ؔ",
+   "name": "ARABIC SIGN TAKHALLUS",
+   "mark": true,
+   "iou": 0.9945750452079566
+  },
+  {
+   "cp": 1563,
+   "char": "؛",
+   "name": "ARABIC SEMICOLON",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 1567,
+   "char": "؟",
+   "name": "ARABIC QUESTION MARK",
+   "mark": false,
+   "iou": 0.9819354838709677
+  },
+  {
+   "cp": 1569,
+   "char": "ء",
+   "name": "ARABIC LETTER HAMZA",
+   "mark": false,
+   "iou": 0.9904076738609112
+  },
+  {
+   "cp": 1570,
+   "char": "آ",
+   "name": "ARABIC LETTER ALEF WITH MADDA ABOVE",
+   "mark": false,
+   "iou": 0.9987893462469734
+  },
+  {
+   "cp": 1571,
+   "char": "أ",
+   "name": "ARABIC LETTER ALEF WITH HAMZA ABOVE",
+   "mark": false,
+   "iou": 0.9927953890489913
+  },
+  {
+   "cp": 1572,
+   "char": "ؤ",
+   "name": "ARABIC LETTER WAW WITH HAMZA ABOVE",
+   "mark": false,
+   "iou": 0.9917355371900827
+  },
+  {
+   "cp": 1573,
+   "char": "إ",
+   "name": "ARABIC LETTER ALEF WITH HAMZA BELOW",
+   "mark": false,
+   "iou": 0.9970760233918129
+  },
+  {
+   "cp": 1574,
+   "char": "ئ",
+   "name": "ARABIC LETTER YEH WITH HAMZA ABOVE",
+   "mark": false,
+   "iou": 0.9915209326974033
+  },
+  {
+   "cp": 1575,
+   "char": "ا",
+   "name": "ARABIC LETTER ALEF",
+   "mark": false,
+   "iou": 0.9741176470588235
+  },
+  {
+   "cp": 1576,
+   "char": "ب",
+   "name": "ARABIC LETTER BEH",
+   "mark": false,
+   "iou": 0.9969314694851688
+  },
+  {
+   "cp": 1577,
+   "char": "ة",
+   "name": "ARABIC LETTER TEH MARBUTA",
+   "mark": false,
+   "iou": 0.9951830443159922
+  },
+  {
+   "cp": 1578,
+   "char": "ت",
+   "name": "ARABIC LETTER TEH",
+   "mark": false,
+   "iou": 0.9968553459119497
+  },
+  {
+   "cp": 1579,
+   "char": "ث",
+   "name": "ARABIC LETTER THEH",
+   "mark": false,
+   "iou": 0.9955621301775148
+  },
+  {
+   "cp": 1580,
+   "char": "ج",
+   "name": "ARABIC LETTER JEEM",
+   "mark": false,
+   "iou": 0.9921612541993281
+  },
+  {
+   "cp": 1581,
+   "char": "ح",
+   "name": "ARABIC LETTER HAH",
+   "mark": false,
+   "iou": 0.9924050632911392
+  },
+  {
+   "cp": 1582,
+   "char": "خ",
+   "name": "ARABIC LETTER KHAH",
+   "mark": false,
+   "iou": 0.9916060436485731
+  },
+  {
+   "cp": 1583,
+   "char": "د",
+   "name": "ARABIC LETTER DAL",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 1584,
+   "char": "ذ",
+   "name": "ARABIC LETTER THAL",
+   "mark": false,
+   "iou": 0.993920972644377
+  },
+  {
+   "cp": 1585,
+   "char": "ر",
+   "name": "ARABIC LETTER REH",
+   "mark": false,
+   "iou": 0.9895833333333334
+  },
+  {
+   "cp": 1586,
+   "char": "ز",
+   "name": "ARABIC LETTER ZAIN",
+   "mark": false,
+   "iou": 0.9897610921501706
+  },
+  {
+   "cp": 1587,
+   "char": "س",
+   "name": "ARABIC LETTER SEEN",
+   "mark": false,
+   "iou": 0.9952502740226525
+  },
+  {
+   "cp": 1588,
+   "char": "ش",
+   "name": "ARABIC LETTER SHEEN",
+   "mark": false,
+   "iou": 0.9943486020226056
+  },
+  {
+   "cp": 1589,
+   "char": "ص",
+   "name": "ARABIC LETTER SAD",
+   "mark": false,
+   "iou": 0.9944933920704846
+  },
+  {
+   "cp": 1590,
+   "char": "ض",
+   "name": "ARABIC LETTER DAD",
+   "mark": false,
+   "iou": 0.9940564635958395
+  },
+  {
+   "cp": 1591,
+   "char": "ط",
+   "name": "ARABIC LETTER TAH",
+   "mark": false,
+   "iou": 0.9947916666666666
+  },
+  {
+   "cp": 1592,
+   "char": "ظ",
+   "name": "ARABIC LETTER ZAH",
+   "mark": false,
+   "iou": 0.9939810834049871
+  },
+  {
+   "cp": 1593,
+   "char": "ع",
+   "name": "ARABIC LETTER AIN",
+   "mark": false,
+   "iou": 0.9954597048808173
+  },
+  {
+   "cp": 1594,
+   "char": "غ",
+   "name": "ARABIC LETTER GHAIN",
+   "mark": false,
+   "iou": 0.9954151808456444
+  },
+  {
+   "cp": 1601,
+   "char": "ف",
+   "name": "ARABIC LETTER FEH",
+   "mark": false,
+   "iou": 0.995742092457421
+  },
+  {
+   "cp": 1602,
+   "char": "ق",
+   "name": "ARABIC LETTER QAF",
+   "mark": false,
+   "iou": 0.9904040404040404
+  },
+  {
+   "cp": 1603,
+   "char": "ك",
+   "name": "ARABIC LETTER KAF",
+   "mark": false,
+   "iou": 0.9832234871180348
+  },
+  {
+   "cp": 1604,
+   "char": "ل",
+   "name": "ARABIC LETTER LAM",
+   "mark": false,
+   "iou": 0.9934383202099738
+  },
+  {
+   "cp": 1605,
+   "char": "م",
+   "name": "ARABIC LETTER MEEM",
+   "mark": false,
+   "iou": 0.9954441913439636
+  },
+  {
+   "cp": 1606,
+   "char": "ن",
+   "name": "ARABIC LETTER NOON",
+   "mark": false,
+   "iou": 0.997291807718348
+  },
+  {
+   "cp": 1607,
+   "char": "ه",
+   "name": "ARABIC LETTER HEH",
+   "mark": false,
+   "iou": 0.991652754590985
+  },
+  {
+   "cp": 1608,
+   "char": "و",
+   "name": "ARABIC LETTER WAW",
+   "mark": false,
+   "iou": 0.9981343283582089
+  },
+  {
+   "cp": 1609,
+   "char": "ى",
+   "name": "ARABIC LETTER ALEF MAKSURA",
+   "mark": false,
+   "iou": 0.9945717732207479
+  },
+  {
+   "cp": 1610,
+   "char": "ي",
+   "name": "ARABIC LETTER YEH",
+   "mark": false,
+   "iou": 0.9909718534253851
+  },
+  {
+   "cp": 1611,
+   "char": "ً",
+   "name": "ARABIC FATHATAN",
+   "mark": true,
+   "iou": 0.9829545454545454
+  },
+  {
+   "cp": 1612,
+   "char": "ٌ",
+   "name": "ARABIC DAMMATAN",
+   "mark": true,
+   "iou": 0.988391376451078
+  },
+  {
+   "cp": 1613,
+   "char": "ٍ",
+   "name": "ARABIC KASRATAN",
+   "mark": true,
+   "iou": 0.9942857142857143
+  },
+  {
+   "cp": 1614,
+   "char": "َ",
+   "name": "ARABIC FATHA",
+   "mark": true,
+   "iou": 0.9941520467836257
+  },
+  {
+   "cp": 1615,
+   "char": "ُ",
+   "name": "ARABIC DAMMA",
+   "mark": true,
+   "iou": 0.9836065573770492
+  },
+  {
+   "cp": 1616,
+   "char": "ِ",
+   "name": "ARABIC KASRA",
+   "mark": true,
+   "iou": 1.0
+  },
+  {
+   "cp": 1617,
+   "char": "ّ",
+   "name": "ARABIC SHADDA",
+   "mark": true,
+   "iou": 0.9789029535864979
+  },
+  {
+   "cp": 1618,
+   "char": "ْ",
+   "name": "ARABIC SUKUN",
+   "mark": true,
+   "iou": 0.99644128113879
+  },
+  {
+   "cp": 1619,
+   "char": "ٓ",
+   "name": "ARABIC MADDAH ABOVE",
+   "mark": true,
+   "iou": 0.9925373134328358
+  },
+  {
+   "cp": 1620,
+   "char": "ٔ",
+   "name": "ARABIC HAMZA ABOVE",
+   "mark": true,
+   "iou": 0.9949494949494949
+  },
+  {
+   "cp": 1621,
+   "char": "ٕ",
+   "name": "ARABIC HAMZA BELOW",
+   "mark": true,
+   "iou": 1.0
+  },
+  {
+   "cp": 1622,
+   "char": "ٖ",
+   "name": "ARABIC SUBSCRIPT ALEF",
+   "mark": true,
+   "iou": 0.9949748743718593
+  },
+  {
+   "cp": 1623,
+   "char": "ٗ",
+   "name": "ARABIC INVERTED DAMMA",
+   "mark": true,
+   "iou": 0.991044776119403
+  },
+  {
+   "cp": 1642,
+   "char": "٪",
+   "name": "ARABIC PERCENT SIGN",
+   "mark": false,
+   "iou": 0.9896142433234422
+  },
+  {
+   "cp": 1643,
+   "char": "٫",
+   "name": "ARABIC DECIMAL SEPARATOR",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 1644,
+   "char": "٬",
+   "name": "ARABIC THOUSANDS SEPARATOR",
+   "mark": false,
+   "iou": 0.9946043165467626
+  },
+  {
+   "cp": 1645,
+   "char": "٭",
+   "name": "ARABIC FIVE POINTED STAR",
+   "mark": false,
+   "iou": 0.9896373056994818
+  },
+  {
+   "cp": 1648,
+   "char": "ٰ",
+   "name": "ARABIC LETTER SUPERSCRIPT ALEF",
+   "mark": true,
+   "iou": 0.9796954314720813
+  },
+  {
+   "cp": 1652,
+   "char": "ٴ",
+   "name": "ARABIC LETTER HIGH HAMZA",
+   "mark": false,
+   "iou": 0.9949494949494949
+  },
+  {
+   "cp": 1657,
+   "char": "ٹ",
+   "name": "ARABIC LETTER TTEH",
+   "mark": false,
+   "iou": 0.9966832504145937
+  },
+  {
+   "cp": 1658,
+   "char": "ٺ",
+   "name": "ARABIC LETTER TTEHEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1659,
+   "char": "ٻ",
+   "name": "ARABIC LETTER BEEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1660,
+   "char": "ټ",
+   "name": "ARABIC LETTER TEH WITH RING",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1661,
+   "char": "ٽ",
+   "name": "ARABIC LETTER TEH WITH THREE DOTS ABOVE DOWNWARDS",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1662,
+   "char": "پ",
+   "name": "ARABIC LETTER PEH",
+   "mark": false,
+   "iou": 0.9964497041420118
+  },
+  {
+   "cp": 1663,
+   "char": "ٿ",
+   "name": "ARABIC LETTER TEHEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1664,
+   "char": "ڀ",
+   "name": "ARABIC LETTER BEHEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1665,
+   "char": "ځ",
+   "name": "ARABIC LETTER HAH WITH HAMZA ABOVE",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1667,
+   "char": "ڃ",
+   "name": "ARABIC LETTER NYEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1668,
+   "char": "ڄ",
+   "name": "ARABIC LETTER DYEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1669,
+   "char": "څ",
+   "name": "ARABIC LETTER HAH WITH THREE DOTS ABOVE",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1670,
+   "char": "چ",
+   "name": "ARABIC LETTER TCHEH",
+   "mark": false,
+   "iou": 0.9936479128856625
+  },
+  {
+   "cp": 1671,
+   "char": "ڇ",
+   "name": "ARABIC LETTER TCHEHEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1672,
+   "char": "ڈ",
+   "name": "ARABIC LETTER DDAL",
+   "mark": false,
+   "iou": 0.9901685393258427
+  },
+  {
+   "cp": 1673,
+   "char": "ډ",
+   "name": "ARABIC LETTER DAL WITH RING",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1674,
+   "char": "ڊ",
+   "name": "ARABIC LETTER DAL WITH DOT BELOW",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1676,
+   "char": "ڌ",
+   "name": "ARABIC LETTER DAHAL",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1677,
+   "char": "ڍ",
+   "name": "ARABIC LETTER DDAHAL",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1679,
+   "char": "ڏ",
+   "name": "ARABIC LETTER DAL WITH THREE DOTS ABOVE DOWNWARDS",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1681,
+   "char": "ڑ",
+   "name": "ARABIC LETTER RREH",
+   "mark": false,
+   "iou": 0.9829192546583851
+  },
+  {
+   "cp": 1683,
+   "char": "ړ",
+   "name": "ARABIC LETTER REH WITH RING",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1686,
+   "char": "ږ",
+   "name": "ARABIC LETTER REH WITH DOT BELOW AND DOT ABOVE",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1688,
+   "char": "ژ",
+   "name": "ARABIC LETTER JEH",
+   "mark": false,
+   "iou": 0.9929859719438878
+  },
+  {
+   "cp": 1689,
+   "char": "ڙ",
+   "name": "ARABIC LETTER REH WITH FOUR DOTS ABOVE",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1690,
+   "char": "ښ",
+   "name": "ARABIC LETTER SEEN WITH DOT BELOW AND DOT ABOVE",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1702,
+   "char": "ڦ",
+   "name": "ARABIC LETTER PEHEH",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 1705,
+   "char": "ک",
+   "name": "ARABIC LETTER KEHEH",
+   "mark": false,
+   "iou": 0.9832234871180348
+  },
+  {
+   "cp": 1706,
+   "char": "ڪ",
+   "name": "ARABIC LETTER SWASH KAF",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1707,
+   "char": "ګ",
+   "name": "ARABIC LETTER KAF WITH RING",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1711,
+   "char": "گ",
+   "name": "ARABIC LETTER GAF",
+   "mark": false,
+   "iou": 0.98402466367713
+  },
+  {
+   "cp": 1713,
+   "char": "ڱ",
+   "name": "ARABIC LETTER NGOEH",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1715,
+   "char": "ڳ",
+   "name": "ARABIC LETTER GUEH",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1722,
+   "char": "ں",
+   "name": "ARABIC LETTER NOON GHUNNA",
+   "mark": false,
+   "iou": 0.9984313725490196
+  },
+  {
+   "cp": 1723,
+   "char": "ڻ",
+   "name": "ARABIC LETTER RNOON",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1724,
+   "char": "ڼ",
+   "name": "ARABIC LETTER NOON WITH RING",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1726,
+   "char": "ھ",
+   "name": "ARABIC LETTER HEH DOACHASHMEE",
+   "mark": false,
+   "iou": 0.9910891089108911
+  },
+  {
+   "cp": 1729,
+   "char": "ہ",
+   "name": "ARABIC LETTER HEH GOAL",
+   "mark": false,
+   "iou": 0.991652754590985
+  },
+  {
+   "cp": 1730,
+   "char": "ۂ",
+   "name": "ARABIC LETTER HEH GOAL WITH HAMZA ABOVE",
+   "mark": false,
+   "iou": 0.9966216216216216
+  },
+  {
+   "cp": 1731,
+   "char": "ۃ",
+   "name": "ARABIC LETTER TEH MARBUTA GOAL",
+   "mark": false,
+   "iou": 0.9951830443159922
+  },
+  {
+   "cp": 1740,
+   "char": "ی",
+   "name": "ARABIC LETTER FARSI YEH",
+   "mark": false,
+   "iou": 0.9945717732207479
+  },
+  {
+   "cp": 1741,
+   "char": "ۍ",
+   "name": "ARABIC LETTER YEH WITH TAIL",
+   "mark": false,
+   "iou": 0.9923664122137404
+  },
+  {
+   "cp": 1744,
+   "char": "ې",
+   "name": "ARABIC LETTER E",
+   "mark": false,
+   "iou": 0.9923664122137404
+  },
+  {
+   "cp": 1746,
+   "char": "ے",
+   "name": "ARABIC LETTER YEH BARREE",
+   "mark": false,
+   "iou": 0.9978094194961665
+  },
+  {
+   "cp": 1748,
+   "char": "۔",
+   "name": "ARABIC FULL STOP",
+   "mark": false,
+   "iou": 0.9926650366748166
+  },
+  {
+   "cp": 1764,
+   "char": "ۤ",
+   "name": "ARABIC SMALL HIGH MADDA",
+   "mark": true,
+   "iou": 0.9894736842105263
+  },
+  {
+   "cp": 1776,
+   "char": "۰",
+   "name": "EXTENDED ARABIC-INDIC DIGIT ZERO",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 1777,
+   "char": "۱",
+   "name": "EXTENDED ARABIC-INDIC DIGIT ONE",
+   "mark": false,
+   "iou": 0.9953703703703703
+  },
+  {
+   "cp": 1778,
+   "char": "۲",
+   "name": "EXTENDED ARABIC-INDIC DIGIT TWO",
+   "mark": false,
+   "iou": 0.9962825278810409
+  },
+  {
+   "cp": 1779,
+   "char": "۳",
+   "name": "EXTENDED ARABIC-INDIC DIGIT THREE",
+   "mark": false,
+   "iou": 0.9952061361457335
+  },
+  {
+   "cp": 1780,
+   "char": "۴",
+   "name": "EXTENDED ARABIC-INDIC DIGIT FOUR",
+   "mark": false,
+   "iou": 0.9940898345153665
+  },
+  {
+   "cp": 1781,
+   "char": "۵",
+   "name": "EXTENDED ARABIC-INDIC DIGIT FIVE",
+   "mark": false,
+   "iou": 0.9960222752585521
+  },
+  {
+   "cp": 1782,
+   "char": "۶",
+   "name": "EXTENDED ARABIC-INDIC DIGIT SIX",
+   "mark": false,
+   "iou": 0.993573264781491
+  },
+  {
+   "cp": 1783,
+   "char": "۷",
+   "name": "EXTENDED ARABIC-INDIC DIGIT SEVEN",
+   "mark": false,
+   "iou": 0.996265172735761
+  },
+  {
+   "cp": 1784,
+   "char": "۸",
+   "name": "EXTENDED ARABIC-INDIC DIGIT EIGHT",
+   "mark": false,
+   "iou": 0.9960513326752222
+  },
+  {
+   "cp": 1785,
+   "char": "۹",
+   "name": "EXTENDED ARABIC-INDIC DIGIT NINE",
+   "mark": false,
+   "iou": 0.9971291866028709
+  },
+  {
+   "cp": 1789,
+   "char": "۽",
+   "name": "ARABIC SIGN SINDHI AMPERSAND",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 1790,
+   "char": "۾",
+   "name": "ARABIC SIGN SINDHI POSTPOSITION MEN",
+   "mark": false,
+   "iou": 0.9885057471264368
+  },
+  {
+   "cp": 8211,
+   "char": "–",
+   "name": "EN DASH",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 8212,
+   "char": "—",
+   "name": "EM DASH",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 8216,
+   "char": "‘",
+   "name": "LEFT SINGLE QUOTATION MARK",
+   "mark": false,
+   "iou": 0.9968847352024922
+  },
+  {
+   "cp": 8217,
+   "char": "’",
+   "name": "RIGHT SINGLE QUOTATION MARK",
+   "mark": false,
+   "iou": 1.0
+  },
+  {
+   "cp": 8220,
+   "char": "“",
+   "name": "LEFT DOUBLE QUOTATION MARK",
+   "mark": false,
+   "iou": 0.9952755905511811
+  },
+  {
+   "cp": 8221,
+   "char": "”",
+   "name": "RIGHT DOUBLE QUOTATION MARK",
+   "mark": false,
+   "iou": 0.9968798751950078
+  },
+  {
+   "cp": 8226,
+   "char": "•",
+   "name": "BULLET",
+   "mark": false,
+   "iou": 0.9987515605493134
+  },
+  {
+   "cp": 8228,
+   "char": "․",
+   "name": "ONE DOT LEADER",
+   "mark": false,
+   "iou": 0.9917355371900827
+  },
+  {
+   "cp": 8230,
+   "char": "…",
+   "name": "HORIZONTAL ELLIPSIS",
+   "mark": false,
+   "iou": 0.9896551724137931
+  },
+  {
+   "cp": 8250,
+   "char": "›",
+   "name": "SINGLE RIGHT-POINTING ANGLE QUOTATION MARK",
+   "mark": false,
+   "iou": 0.9924242424242424
+  },
+  {
+   "cp": 8364,
+   "char": "€",
+   "name": "EURO SIGN",
+   "mark": false,
+   "iou": 0.9961175818080976
+  },
+  {
+   "cp": 8482,
+   "char": "™",
+   "name": "TRADE MARK SIGN",
+   "mark": false,
+   "iou": 0.9967858577742065
+  },
+  {
+   "cp": 8729,
+   "char": "∙",
+   "name": "BULLET OPERATOR",
+   "mark": false,
+   "iou": 0.993006993006993
+  },
+  {
+   "cp": 57344,
+   "char": "",
+   "name": "?",
+   "mark": false,
+   "iou": 0.9900990099009901
+  },
+  {
+   "cp": 57345,
+   "char": "",
+   "name": "?",
+   "mark": false,
+   "iou": 0.9885736800630418
+  },
+  {
+   "cp": 57346,
+   "char": "",
+   "name": "?",
+   "mark": false,
+   "iou": 0.9949238578680203
+  },
+  {
+   "cp": 57347,
+   "char": "",
+   "name": "?",
+   "mark": false,
+   "iou": 0.9949748743718593
+  },
+  {
+   "cp": 57348,
+   "char": "",
+   "name": "?",
+   "mark": false,
+   "iou": 0.991044776119403
+  },
+  {
+   "cp": 64830,
+   "char": "﴾",
+   "name": "ORNATE LEFT PARENTHESIS",
+   "mark": false,
+   "iou": 0.9875862068965517
+  },
+  {
+   "cp": 64831,
+   "char": "﴿",
+   "name": "ORNATE RIGHT PARENTHESIS",
+   "mark": false,
+   "iou": 0.9819624819624819
+  },
+  {
+   "cp": 65010,
+   "char": "ﷲ",
+   "name": "ARABIC LIGATURE ALLAH ISOLATED FORM",
+   "mark": false,
+   "iou": 0.9917525773195877
+  },
+  {
+   "cp": 65018,
+   "char": "ﷺ",
+   "name": "ARABIC LIGATURE SALLALLAHOU ALAYHE WASALLAM",
+   "mark": false,
+   "iou": 0.9942013705851345
+  }
+ ],
+ "words": [
+  {
+   "text": "اردو زبان بہت خوبصورت ہے",
+   "iou": 0.9946777627249855,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 844,
+   "h_ref": 93,
+   "w_new": 844,
+   "h_new": 93,
+   "ink_ref": 0.13123630433674768,
+   "ink_new": 0.1313764460072364
+  },
+  {
+   "text": "کتاب طوطا ھمارا محبت",
+   "iou": 0.9934441053464451,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 707,
+   "h_ref": 98,
+   "w_new": 707,
+   "h_new": 98,
+   "ink_ref": 0.12722627947925988,
+   "ink_new": 0.12731287706030078
+  },
+  {
+   "text": "السلام علیکم، آپ کیسے ہیں؟",
+   "iou": 0.996005326231691,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 731,
+   "h_ref": 131,
+   "w_new": 731,
+   "h_new": 131,
+   "ink_ref": 0.10954355113250697,
+   "ink_new": 0.10960620711980869
+  },
+  {
+   "text": "پاکستان زندہ باد",
+   "iou": 0.9910011248593926,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 383,
+   "h_ref": 115,
+   "w_new": 383,
+   "h_new": 115,
+   "ink_ref": 0.12039959132705187,
+   "ink_new": 0.12071744806447951
+  },
+  {
+   "text": "لاہور کراچی اسلام آباد",
+   "iou": 0.9940509915014164,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 549,
+   "h_ref": 119,
+   "w_new": 549,
+   "h_new": 119,
+   "ink_ref": 0.10778956391299689,
+   "ink_new": 0.1076977238983025
+  },
+  {
+   "text": "نستعلیق خطاطی کا حسن",
+   "iou": 0.9938265357757312,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 665,
+   "h_ref": 123,
+   "w_new": 665,
+   "h_new": 123,
+   "ink_ref": 0.12037410599669907,
+   "ink_new": 0.12048413717219879
+  },
+  {
+   "text": "میں نے کہا تھا کہ وہ آئے گا",
+   "iou": 0.992822966507177,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 815,
+   "h_ref": 100,
+   "w_new": 815,
+   "h_new": 100,
+   "ink_ref": 0.13287116564417178,
+   "ink_new": 0.13287116564417178
+  },
+  {
+   "text": "جمعہ مبارک، عید مبارک",
+   "iou": 0.9920613919026198,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 1043,
+   "h_ref": 107,
+   "w_new": 1043,
+   "h_new": 107,
+   "ink_ref": 0.10111916559887456,
+   "ink_new": 0.10124461250347219
+  },
+  {
+   "text": "خوبصورت خط، صاف تحریر",
+   "iou": 0.9954612819562801,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 912,
+   "h_ref": 116,
+   "w_new": 912,
+   "h_new": 116,
+   "ink_ref": 0.10175627646702964,
+   "ink_new": 0.1018791591046582
+  },
+  {
+   "text": "طبیعت، ظلم، ضبط، غرور",
+   "iou": 0.9939193513974824,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 750,
+   "h_ref": 139,
+   "w_new": 750,
+   "h_new": 139,
+   "ink_ref": 0.08964988009592326,
+   "ink_new": 0.08964028776978417
+  },
+  {
+   "text": "Hashmi Nastaleeq 2026",
+   "iou": 0.9946211136068093,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 913,
+   "h_ref": 88,
+   "w_new": 913,
+   "h_new": 88,
+   "ink_ref": 0.21015881708652792,
+   "ink_new": 0.2098476550831425
+  },
+  {
+   "text": "The quick brown fox 0123456789",
+   "iou": 0.9942123349611142,
+   "shift": [
+    0,
+    0
+   ],
+   "w_ref": 1305,
+   "h_ref": 88,
+   "w_new": 1305,
+   "h_new": 88,
+   "ink_ref": 0.1921455938697318,
+   "ink_new": 0.191901776384535
+  }
+ ],
+ "worst": [
+  {
+   "cp": 64,
+   "char": "@",
+   "name": "COMMERCIAL AT",
+   "mark": false,
+   "iou": 0.9629508196721311,
+   "ink_ref": 0.03194728856539592,
+   "ink_new": 0.03157593184012562
+  },
+  {
+   "cp": 177,
+   "char": "±",
+   "name": "PLUS-MINUS SIGN",
+   "mark": false,
+   "iou": 0.9637750238322211,
+   "ink_ref": 0.010843616377892603,
+   "ink_new": 0.011013379452301882
+  },
+  {
+   "cp": 1575,
+   "char": "ا",
+   "name": "ARABIC LETTER ALEF",
+   "mark": false,
+   "iou": 0.9741176470588235,
+   "ink_ref": 0.004424450126791797,
+   "ink_new": 0.0044775010875446955
+  },
+  {
+   "cp": 1617,
+   "char": "ّ",
+   "name": "ARABIC SHADDA",
+   "mark": true,
+   "iou": 0.9789029535864979,
+   "ink_ref": 0.0024827849632356844,
+   "ink_new": 0.002493395155386264
+  },
+  {
+   "cp": 1648,
+   "char": "ٰ",
+   "name": "ARABIC LETTER SUPERSCRIPT ALEF",
+   "mark": true,
+   "iou": 0.9796954314720813,
+   "ink_ref": 0.0020583772772124905,
+   "ink_new": 0.00207959766151365
+  },
+  {
+   "cp": 102,
+   "char": "f",
+   "name": "LATIN SMALL LETTER F",
+   "mark": false,
+   "iou": 0.9806547619047619,
+   "ink_ref": 0.014196437097475836,
+   "ink_new": 0.014047894407367718
+  },
+  {
+   "cp": 1567,
+   "char": "؟",
+   "name": "ARABIC QUESTION MARK",
+   "mark": false,
+   "iou": 0.9819354838709677,
+   "ink_ref": 0.008180458148097062,
+   "ink_new": 0.008116796995193583
+  },
+  {
+   "cp": 35,
+   "char": "#",
+   "name": "NUMBER SIGN",
+   "mark": false,
+   "iou": 0.9819427148194272,
+   "ink_ref": 0.016955087056626596,
+   "ink_new": 0.016817154558669056
+  },
+  {
+   "cp": 64831,
+   "char": "﴿",
+   "name": "ORNATE RIGHT PARENTHESIS",
+   "mark": false,
+   "iou": 0.9819624819624819,
+   "ink_ref": 0.01456779382274613,
+   "ink_new": 0.01457840401489671
+  },
+  {
+   "cp": 85,
+   "char": "U",
+   "name": "LATIN CAPITAL LETTER U",
+   "mark": false,
+   "iou": 0.9824561403508771,
+   "ink_ref": 0.020477670850619106,
+   "ink_new": 0.020286687391908666
+  },
+  {
+   "cp": 220,
+   "char": "Ü",
+   "name": "LATIN CAPITAL LETTER U WITH DIAERESIS",
+   "mark": false,
+   "iou": 0.9826666666666667,
+   "ink_ref": 0.023766830417298858,
+   "ink_new": 0.02356523676643784
+  },
+  {
+   "cp": 1681,
+   "char": "ڑ",
+   "name": "ARABIC LETTER RREH",
+   "mark": false,
+   "iou": 0.9829192546583851,
+   "ink_ref": 0.006779912784220523,
+   "ink_new": 0.006769302592069942
+  }
+ ],
+ "best": [
+  {
+   "cp": 8217,
+   "char": "’",
+   "name": "RIGHT SINGLE QUOTATION MARK",
+   "mark": false,
+   "iou": 1.0,
+   "ink_ref": 0.0034164818724867108,
+   "ink_new": 0.0034164818724867108
+  },
+  {
+   "cp": 8212,
+   "char": "—",
+   "name": "EM DASH",
+   "mark": false,
+   "iou": 1.0,
+   "ink_ref": 0.006896624897876901,
+   "ink_new": 0.006896624897876901
+  },
+  {
+   "cp": 8211,
+   "char": "–",
+   "name": "EN DASH",
+   "mark": false,
+   "iou": 1.0,
+   "ink_ref": 0.0035013634096913494,
+   "ink_new": 0.0035013634096913494
+  },
+  {
+   "cp": 1776,
+   "char": "۰",
+   "name": "EXTENDED ARABIC-INDIC DIGIT ZERO",
+   "mark": false,
+   "iou": 1.0,
+   "ink_ref": 0.0054960795340003605,
+   "ink_new": 0.0054960795340003605
+  },
+  {
+   "cp": 1643,
+   "char": "٫",
+   "name": "ARABIC DECIMAL SEPARATOR",
+   "mark": false,
+   "iou": 1.0,
+   "ink_ref": 0.004116754554424981,
+   "ink_new": 0.004116754554424981
+  },
+  {
+   "cp": 1621,
+   "char": "ٕ",
+   "name": "ARABIC HAMZA BELOW",
+   "mark": true,
+   "iou": 1.0,
+   "ink_ref": 0.00207959766151365,
+   "ink_new": 0.00207959766151365
+  }
+ ]
+}
