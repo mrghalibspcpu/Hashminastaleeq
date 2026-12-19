@@ -405,7 +405,8 @@ App kya karti hai:
   par aim, koi chooser nahi) — wahan sirf **Apply** dabana hai; zFont na ho to
   wohi tap folder route khol deta hai,
 - **Ek app, koi doosri app nahi** (Infinix / Tecno / itel): app khud phone ke font
-  folder mein font likh deti hai — zFont ko jo kaam zFile/Shizuku ke baghair
+  folder mein **apni alag file add** karti hai (mojooda font, jaise Milkota/Jameel
+  Noori, ko chhooti nahi) — zFont ko jo kaam zFile/Shizuku ke baghair
   nahi hota woh yahan SAF se ho jata hai; picker khud khulta hai aur naya file
   khud likh diya jata hai — phone ka apna font
   screen jo fonts download karta hai, unhein
