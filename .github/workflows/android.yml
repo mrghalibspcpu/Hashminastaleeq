@@ -26,12 +26,35 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # The Gradle cache is a nicety, not a requirement: GitHub's cache service
+      # intermittently answers 400 and that must never block a release build.
       - uses: gradle/actions/setup-gradle@v3
+        continue-on-error: true
         with:
           gradle-version: '8.7'
 
+      - name: Make sure Gradle is installed
+        run: |
+          if ! command -v gradle >/dev/null 2>&1; then
+            curl -sSLo /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+            unzip -q /tmp/gradle.zip -d /opt
+            echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
+          fi
+          gradle --version
+
       - name: Assemble debug APK
-        run: gradle -p android assembleDebug --no-daemon --stacktrace
+        run: |
+          set +e
+          gradle -p android assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            # Surface the compiler's own words as annotations (the raw log is not
+            # always readable from every client).
+            grep -E "^e: |error:|FAILURE:|Unresolved|Execution failed" /tmp/build.log \
+              | head -25 | sed 's/%/%25/g; s/\r//g' \
+              | while IFS= read -r line; do echo "::error::$line"; done
+            exit "$code"
+          fi
 
       - name: Collect the APK
         run: |

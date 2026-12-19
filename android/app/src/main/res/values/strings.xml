@@ -39,44 +39,48 @@
 
     <!-- Direct apply (Infinix / Tecno / itel) -->
     <string name="btn_direct">Direct install — koi doosri app nahi (Infinix / Tecno)</string>
-    <string name="direct_title">Direct apply</string>
-    <string name="direct_lead">For Infinix, Tecno and itel phones whose own font screen keeps its downloaded fonts in a folder. This app writes the font into that folder, so you do not need zFont at all — the phone own My fonts screen applies it.</string>
-    <string name="direct_step1">1 · In Hi Theme / XTheme (or Settings → Theme &amp; lock screen) open Discovery → Font and download any one font. Do not apply it yet — it only needs to exist so the folder is created.</string>
+    <string name="direct_title">Direct install</string>
+    <string name="direct_lead">App apni file phone ke apne font folder mein rakhti hai, phir phone ka My fonts usay laga deta hai. Aap ka mojooda font (jaise Milkota) waisa hi rehta hai — hum usay chhoote nahi, sirf apni alag file rakhte hain.</string>
+    <string name="direct_step1">1 · Koi naya font download karne ki zaroorat nahi. Agar folder mein pehle se ek font hai (Milkota, ya jo bhi aap ne kabhi lagaya), bas usi ka folder chun lein.</string>
     <string name="direct_open_theme">Open the phone font screen</string>
-    <string name="direct_step2">2 · Choose that folder. In the picker open: Internal storage → Android → data → com.transsion.magicfont → files → MagicFonts → download → fonts → en, then tap “Use this folder”. (On Android 10 and older the folders are directly inside Internal storage.)</string>
-    <string name="direct_pick_folder">Select the fonts folder</string>
-    <string name="direct_no_folder">No folder chosen yet. Do step 1, then tap “Select the fonts folder”.</string>
-    <string name="direct_folder">Folder: %1$s\n\n3 · Tap the font you just downloaded in Hi Theme. It gets replaced by Hashmi Nastaleeq (the original is kept inside this app).</string>
-    <string name="direct_denied">This folder is not readable. Go back through the picker and choose the “fonts” folder itself (with the .ttf files inside), then allow access.</string>
-    <string name="direct_empty">No .ttf file in here yet. Download one font in Hi Theme first (step 1), then come back and tap “Select the fonts folder” again.</string>
-    <string name="direct_pick">Fonts found here — tap the one you downloaded in Hi Theme:</string>
-    <string name="direct_copy_new">Or simply add HashmiNastaleeq.ttf to this folder</string>
-    <string name="direct_confirm_title">Replace “%1$s”?</string>
-    <string name="direct_confirm_body">Its file will be swapped for Hashmi Nastaleeq. The original is backed up inside this app, so “Restore the original font file” puts it back any time.\n\nAfterwards open Hi Theme → My fonts → tap “%1$s” → Apply.</string>
+    <string name="direct_step2">2 · “Select the folders” dabayein. Picker mein: Internal storage → Android → data → com.transsion.magicfont → files → MagicFonts → <b>Use this folder</b> → Allow. (Agar Android/data na khule, to jo folder aap chun sakein — app khud andar tak dhoond leti hai.)</string>
+    <string name="direct_pick_folder">Select the folders</string>
+    <string name="direct_no_folder">No folder chosen yet. Tap “Select the folders”.</string>
+    <string name="direct_folder">Checked: %1$s\n\nApp ne neeche har woh folder dikhaya hai jahan fonts milte hain.</string>
+    <string name="direct_denied">This folder is not readable. Choose it again with the picker and allow access.</string>
+    <string name="direct_empty">Is folder ke andar koi .ttf nahi mila. Picker se ek level upar (MagicFonts ya Android/data) chun kar dobara koshish karein.</string>
+    <string name="direct_pick">Fonts found here:</string>
+    <string name="direct_folder_line">%1$s  ·  %2$d font</string>
+    <string name="direct_add_here">Add Hashmi Nastaleeq to this folder</string>
+    <string name="direct_replace_hint">Replace one of these instead (advanced)</string>
+    <string name="direct_added_title">Added — nothing was overwritten</string>
+    <string name="direct_added_body">HashmiNastaleeq.ttf is now in that folder (%1$d KB). Aap ke purane fonts waise hi hain.\n\nAb: Hi Theme → menu → My fonts. Agar “HashmiNastaleeq” list mein aaye to tap → Apply.\n\nNazar na aaye? Phir “Replace one of these instead” istemal karein — asli file ka backup app ke andar reh jata hai aur “Restore” se wapas aa jati hai.</string>
+    <string name="direct_replace_title">Replace “%1$s”?</string>
+    <string name="direct_confirm_title">Which font to replace?</string>
+    <string name="direct_confirm_body">Is font ki file Hashmi Nastaleeq se badal di jayegi. Asli file app ke andar backup ho jati hai, “Restore the original font file” se wapas aa jati hai.\n\nBaad mein: Hi Theme → My fonts → “%1$s” → Apply.</string>
     <string name="direct_confirm_yes">Replace</string>
+    <string name="direct_confirm_no">Add a new file instead</string>
     <string name="direct_done_title">Done — font is in place</string>
-    <string name="direct_done_body">“%1$s” is now Hashmi Nastaleeq (%2$d KB).\n\nFinish in the phone own app: Hi Theme → menu → My fonts → tap “%1$s” → Apply.\n\nIf the preview there still looks old, close Hi Theme completely and open it again.</string>
-    <string name="direct_new_title">Font added</string>
-    <string name="direct_new_body">%1$s is in the folder. Open Hi Theme → My fonts and look for it. If the list does not show it, use the replace route instead.</string>
+    <string name="direct_done_body">“%1$s” is now Hashmi Nastaleeq (%2$d KB).\n\nFinish in the phone own app: Hi Theme → menu → My fonts → tap “%1$s” → Apply.</string>
     <string name="direct_write_failed_title">Could not write the file</string>
-    <string name="direct_write_failed">Android did not allow writing into that folder: %1$s\n\nTry choosing the folder again with the picker, or use “Send to zFont” from the main screen — both work without root.</string>
+    <string name="direct_write_failed">Android did not allow writing into that folder: %1$s\n\nFolder dobara chunein, ya “Share folder report” bhej dein taake main us phone ke mutabiq rasta bata sakoon.</string>
+    <string name="direct_report">Share folder report (for support)</string>
     <string name="direct_restore">Restore the original font file</string>
-    <string name="direct_restored">Original file restored. Open Hi Theme → My fonts and apply it again to undo the change.</string>
+    <string name="direct_restored">Original file restored. Open the phone font screen and apply it again.</string>
     <string name="direct_restore_none">Nothing to restore — this app has not replaced anything yet.</string>
     <string name="direct_restore_lost">The folder with the font is no longer accessible. Apply any other font from My fonts to undo the change.</string>
-    <string name="direct_note">This is the same trick zFont uses on Infinix/Tecno, done inside this app: no root, no second app. Nothing on the system partition is touched, and “Restore the original font file” reverts it. On phones without such a font folder (stock Android, Pixel) this option cannot work — those need root or the zFont route.</string>
+    <string name="direct_note">Hum sirf apni file add karte hain. Replacing is optional aur reversible. System partition ko chhoti bhi nahi jati. Jo phones aisa folder rakhte hi nahi (stock Android, Pixel) un par baghair root koi rasta nahi.</string>
 
     <!-- One-tap hero -->
     <string name="hero_label">One tap</string>
     <string name="hero_button">Apply on this phone</string>
     <string name="hero_sub">Hi Theme, My Fonts — sab kuch ek hi jagah.</string>
+    <string name="hero_sub_phone_folder">Aap ke phone ka apna font folder mila. Tap karein: app apni file wahan rakhti hai — aap ke purane fonts waise hi rehte hain.</string>
     <string name="hero_sub_zfont">zFont is phone par maujood hai. Tap karein: app file bhej degi, aap zFont mein sirf “Apply” dabayein.</string>
-
-    <string name="hero_sub_phone_folder">Aap ke phone ka apna font folder mila. Tap karein: app font wahan likh degi — phir My fonts se Apply. Koi doosri app nahi.</string>
-    <string name="hero_sub_direct">zFont nahi mila. Tap karein: app font phone ke apne font folder mein likh degi, phir My fonts se Apply.</string>
+    <string name="hero_sub_direct">Tap karein: app font phone ke apne font folder mein rakhti hai, phir My fonts se Apply.</string>
     <string name="hero_hint_zfont">zFont khul gaya — wahan Apply dabayein. Bas.</string>
-    <string name="hero_hint_direct">Folder chunein (ek dafa), phir My fonts se Apply.</string>
+    <string name="hero_hint_direct">Agle screen par ek dafa folder chunein, phir My fonts se Apply.</string>
     <string name="sec_more">Agar one tap se kaam na bane</string>
-    <string name="sec_more_body">Yahan wohi raste hain, tafseel ke sath — phone ka apna font list, bina-zFont folder method, aur rooted phones ke liye system font.</string>
+    <string name="sec_more_body">Yahan wohi raste hain, tafseel ke sath — phone ka apna font list, direct install, aur rooted phones ke liye system font.</string>
     <string name="btn_phone_list">Open my phone font list</string>
 </resources>

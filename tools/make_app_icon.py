@@ -25,7 +25,7 @@ BG_TOP = (18, 132, 104)
 BG_BOTTOM = (5, 44, 33)
 INK = (255, 255, 255)
 
-WORD = "ح"   # first letter of حشمی — reads well even at 48 px
+WORD = "ہاشمی"
 
 
 def shaped_mask(text: str, pixel_size: int) -> Image.Image:
@@ -104,7 +104,7 @@ def legacy_icon(size: int) -> Image.Image:
     base = Image.alpha_composite(base, glow.filter(ImageFilter.GaussianBlur(size * 0.10)))
 
     word = shaped_mask(WORD, int(size * 1.30))
-    target_w = int(size * 0.56)
+    target_w = int(size * 0.68)
     target_h = int(word.height * target_w / word.width)
     word = word.resize((target_w, target_h), Image.LANCZOS)
 
@@ -128,7 +128,7 @@ def adaptive_foreground(size: int) -> Image.Image:
     """108dp canvas; the safe zone is the middle ~66%, so the word is inset."""
     base = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     word = shaped_mask(WORD, int(size * 0.62))
-    target_w = int(size * 0.36)
+    target_w = int(size * 0.52)
     target_h = int(word.height * target_w / word.width)
     word = word.resize((target_w, target_h), Image.LANCZOS)
     ink = Image.new("RGBA", word.size, INK + (255,))

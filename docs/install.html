@@ -89,55 +89,31 @@
   </p>
   <h3>Ek app, koi doosri app nahi (Infinix / Tecno / itel)</h3>
   <p>
-    Aap ke phone ka apna font screen (<b>Hi Theme / XTheme</b>) jo fonts download
-    karta hai unhein storage ke ek folder mein rakhta hai. App wahi folder Android
-    ke apne picker se khol kar us mein font likh deti hai — is liye
-    <b>na root, na zFont, na zFile, na Shizuku</b>.
+    App apni file phone ke apne font folder mein rakhti hai. <b>Aap ka mojooda font
+    (Milkota / Jameel Noori) waisa hi rehta hai</b> — app usay chhooti nahi, sirf
+    apni alag <code>HashmiNastaleeq.ttf</code> add karti hai. Is liye
+    <b>na root, na zFont, na zFile, na Shizuku</b>, aur na hi koi naya font
+    download karna.
   </p>
   <ol>
-    <li><b>Ek dafa:</b> Hi Theme → <b>Discovery → Font</b> → koi bhi ek font
-      <b>download</b> karein (apply <i>na</i> karein).</li>
     <li>App khol kar bara button <b>“Apply on this phone”</b> dabayein — folder
-      picker <b>khud</b> khul jata hai.</li>
-    <li><b>Use this folder</b> → <b>Allow</b>. Bas — app asli file ka backup le kar
-      usay Hashmi Nastaleeq se badal deti hai.</li>
-    <li>Agla screen aayega: <b>“Open font settings”</b> → Hi Theme → <b>My
-      fonts</b> → widhi font par tap → <b>Apply</b>.</li>
+      picker khud khul jata hai.</li>
+    <li>Picker mein: Internal storage → Android → data → com.transsion.magicfont
+      → files → <b>MagicFonts</b> → <b>Use this folder</b> → <b>Allow</b>. (Agar
+      Android/data na khule to jo folder aap chun sakein — app andar tak khud
+      dhoond leti hai.)</li>
+    <li>App har woh folder dikha degi jahan fonts hain (jaise
+      <code>fonts/en</code>), aur wahan apni file add kar degi.</li>
+    <li>Phir: Hi Theme → menu → <b>My fonts</b>. Agar “HashmiNastaleeq” list mein
+      aaye to tap → <b>Apply</b>.</li>
   </ol>
   <p>
-    Wapas purana font chahiye? App mein <b>“Restore the original font file”</b> —
-    asli file wapas likh di jati hai. Kuch bhi system partition par nahi jata.
+    List mein nazar na aaye? Usi folder ke neeche <b>“Replace one of these
+    instead”</b> dabayein — asli file ka backup app ke andar reh jata hai aur
+    <b>“Restore the original font file”</b> se wapas aa jati hai.
+    Phir bhi kuch ajeeb ho to <b>“Share folder report”</b> bhej dein — us se
+    aap ke phone ka asli folder structure pata chal jata hai.
   </p>
-
-  <h3>Agar zFont pehle se hai (ya upar wala rasta na chale)</h3>
-  <ol>
-    <li>App mein <b>“Apply on this phone”</b> — font save ho kar seedha
-      <b>zFont</b> khul jata hai (chooser nahi aata).</li>
-    <li>zFont mein <b>Apply</b> → phone poochhe to <b>Allow</b>.</li>
-  </ol>
-  <p>
-    <b>Note:</b> naye Android par zFont kabhi “Failed to copy font” keh kar
-    <b>zFile</b> ya <b>Shizuku</b> maangta hai — us ki zaroorat sirf zFont ko hai,
-    is app ko nahi. Aise phone par upar wala <b>folder</b> wala rasta istemal
-    karein (wahan koi extra app nahi chahiye).
-  </p>
-
-  <h3>“My Fonts” mein sirf <b>More / +</b> ka tile hai?</h3>
-  <p>
-    Woh tile aksar <b>font store</b> kholta hai — aap ki rakhi hui
-    <code>.ttf</code> wahan list nahi hoti. Yahan folder wala rasta hi kaam karta
-    hai (upar step 1–4) — kyunki app file ko store ke bajaye phone ke apne font
-    folder mein rakhti hai.
-  </p>
-
-  <blockquote>
-    <b>Kyun har phone par nahi?</b> Android system fonts read-only partition par
-    rakhta hai, is liye koi aam app unhein khud replace nahi kar sakti. Bina root
-    sirf do cheezein chalti hain: phone ka apna font folder/store, ya koi
-    installer app. Hamari app pehla rasta khud karti hai; jahan aisa folder hi
-    nahi (stock Android, Pixel) wahan root ke baghair koi rasta nahi — sirf
-    preview/export. Root ho to Magisk module asli replacement karta hai.
-  </blockquote>
 
   <h2>Android — manual</h2>
   <ol>

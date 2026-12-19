@@ -4,6 +4,11 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
+**Version 1.7** — app sirf **apni file add** karti hai (Milkota/Jameel Noori ko
+chhooti nahi), koi naya store download nahi chahiye, aur folder ke andar tak
+khud search karti hai (har woh folder dikhati hai jahan .ttf hain). “Share folder
+report” se phone ka asli structure bhi bhej sakte hain. Icon: **ہاشمی**.
+
 **Version 1.6** — **ek app, koi doosri app nahi**: Infinix / Tecno / itel par app
 khud phone ke font folder (SAF) mein font likh deti hai — zFont ko jo kaam
 **zFile / Shizuku** ke baghair nahi hota, woh yahan seedha ho jata hai. Folder
