@@ -3,7 +3,8 @@
 **اردو کے لیے ایک نستعلیق فونٹ — مکمل OpenType shaping کے ساتھ۔**
 
 **Website:** [mrghalibspcpu.github.io/Hashminastaleeq](https://mrghalibspcpu.github.io/Hashminastaleeq/) ·
-**all fonts on one page:** [fonts.html](https://mrghalibspcpu.github.io/Hashminastaleeq/fonts.html)
+**all fonts on one page:** [fonts.html](https://mrghalibspcpu.github.io/Hashminastaleeq/fonts.html) ·
+**how they are made and how to check they are not copies:** [proof.html](https://mrghalibspcpu.github.io/Hashminastaleeq/proof.html)
 
 **Download:** [TTF](fonts/HashmiNastaleeq-Regular.ttf) ·
 [WOFF2](fonts/HashmiNastaleeq-Regular.woff2) ·
@@ -197,6 +198,7 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/evidence.py` | compare / zoom / diff sheets (`--ref --new --tag`) |
 | `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version --set`) |
 | `tools/tester_data.py` | tester data (samples, letters, glyph map) from a font's cmap |
+| `tools/provenance.py` | proof-of-origin numbers: identical outlines, names, tables, sha256 |
 
 Build ke waqt `update_metrics()` Windows ka clipping box (`usWinAscent`/`usWinDescent`)
 har font ke asli glyph bounds se nikalta hai (kam se kam 2570/900), is liye
@@ -239,8 +241,10 @@ hai — maksad hi yahi tha ke text bilkul waisa hi dikhe. Is liye:
 
 - outlines **naye** hain: apni sampling (12-unit grid), apna error-controlled
   spline fit, apna point order aur apni on/off-curve placement — reference ki
-  koi outline data copy nahi hui; point count bhi mukhtalif hai
-  (3,556,636 vs 8,725,863),
+  koi outline data copy nahi hui. `tools/provenance.py` yeh naap kar dikhata hai:
+  **0 of 345** drawn outlines byte-identical (Kasheeda 0/345, Qalmi Arabic
+  0/475), **0** glyph names shared, hinting (`cvt `/`fpgm`/`prep`) dropped;
+  points 3.36 M → 8.73 M, file 10.8 MB → 26.9 MB,
 - lekin **design** kisi nayi, mustaqil typeface ki tarah bilkul naya nahi —
   yeh usi calligraphic letterform ka redraw hai,
 - Nastaleeq ki calligraphic tradition aur reference face ke musannif ka ehsaan
@@ -506,6 +510,7 @@ Hashminastaleeq/
 │   ├── fonts.html                       ← all Hashmi fonts, one page
 │   ├── kasheeda.html                    ← Kasheeda style
 │   ├── qalmi.html                       ← Qalmi Arabic
+│   ├── proof.html                       ← how the fonts are made, with numbers
 │   ├── install.html · web.html · compare.html · 404.html
 │   └── sitemap.xml · robots.txt
 ├── tester/                              ← React preview app

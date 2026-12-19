@@ -107,6 +107,7 @@
   <div class="wrap">
     <a class="brand" href="index.html">Hashmi Nastaleeq</a>
     <a href="fonts.html">Fonts</a>
+    <a href="proof.html">How it’s made</a>
     <a href="install.html">Install</a>
     <a href="web.html">For websites</a>
     <a href="compare.html">Compare</a>
@@ -293,6 +294,25 @@
     </div>
   </section>
 
+  <section id="proof">
+    <h2>Copy nahi — numbers dekh lein</h2>
+    <p>
+      Yeh fonts reference se milte julte hain, magar file copy nahi hai. Farq
+      naap se zahir hota hai — reference ki `.ttf` aur hamari `.ttf` dono kholein:
+    </p>
+    <ul class="facts">
+      <li><b>0 of 345</b> drawn glyphs byte-identical to the reference (Kasheeda: 0 of 345 · Qalmi Arabic: 0 of 475)</li>
+      <li><b>0 glyph names</b> shared — hamare naam <code>uniXXXX</code> / <code>hashmi.NNNNN</code></li>
+      <li>Outlines dobara bane: <b>3.36 M → 8.73 M</b> points (Nastaleeq), <b>265 k → 668 k</b> (Qalmi Arabic)</li>
+      <li>Reference ki hinting (<code>cvt </code>, <code>fpgm</code>, <code>prep</code>) shamil nahi — 17–19 tables ki jagah <b>14</b></li>
+      <li>Advance widths <b>jaan boojh kar</b> same hain — isi liye line-breaking bilkul match karta hai</li>
+      <li>Look bhi jaan boojh kar match kiya gaya: <b>99.3%</b> (Nastaleeq/Kasheeda), <b>99.1%</b> (Qalmi Arabic)</li>
+    </ul>
+    <p class="cta">
+      <a class="btn" href="proof.html">Poora saboot aur check karne ke commands</a>
+    </p>
+  </section>
+
   <section id="what">
     <h2>What is inside</h2>
     <ul class="facts">
@@ -340,6 +360,8 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
       tester app are MIT.
     </p>
     <p class="small">
+      How these files differ from the references — point by point — is on
+      <a href="proof.html">How it’s made</a>.
       Provenance: the letterforms were re-drawn with this project's own engine
       from the Nastaleeq design of <i>Jameel Noori Nastaleeq</i> (whose metadata
       says “This Font Is Free Of Charge For Urdu Lovers”). The outlines here are
@@ -493,7 +515,8 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
       <a href="index.html">Regular</a> ·
       <a href="kasheeda.html">Kasheeda</a> ·
       <a href="qalmi.html">Qalmi Arabic</a> ·
-      <a href="fonts.html">All fonts</a>
+      <a href="fonts.html">All fonts</a> ·
+      <a href="proof.html">How it’s made</a>
     </p>
     <p>Hashmi Nastaleeq · Version 1.002 · SIL OFL 1.1 · Typeface by <b>Syed Sakhir Hashmi</b> · Made for Urdu lovers.</p>
   </div>

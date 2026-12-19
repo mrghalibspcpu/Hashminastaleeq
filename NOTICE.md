@@ -64,6 +64,25 @@ Web*: 1,981 glyphs re-drawn by the engine (286,256 reference points fitting
 coverage, 100% identical advances, 99.1% letter and 99.6% whole-word ink
 overlap — see `analysis/qalmi_similarity.png` and `analysis/qalmi_diff.png`.
 
+### Verified, not just stated
+
+`tools/provenance.py` reads each pair of files (reference and ours) and prints
+the numbers behind the paragraph above:
+
+- **0 of 345** drawn outlines byte-identical (Kasheeda **0 of 345**, Qalmi
+  Arabic **0 of 475** — the only exact matches are blank glyphs such as space,
+  ZWJ and the bidi marks, which have no outline),
+- **0** glyph names shared with any reference,
+- the reference hinting tables (`cvt `, `fpgm`, `prep`) are not present; ours
+  carry 14 tables where the references carry 17–19,
+- advance widths are equal on purpose (352/352 and 618/618), which is why
+  line-breaking matches,
+- outline points grow from 3.36 M to 8.73 M (Nastaleeq), 3.04 M to 8.03 M
+  (Kasheeda) and 265 k to 668 k (Qalmi Arabic).
+
+The same numbers are published at `docs/proof.html` on the project site, with
+copy-paste commands so anyone can re-run the check.
+
 ## The one honest caveat
 
 The OFL grant above is given by the authors **of this file** — the outlines,

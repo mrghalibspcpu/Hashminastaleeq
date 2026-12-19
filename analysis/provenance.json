@@ -1,0 +1,228 @@
+[
+  {
+    "name": "Hashmi Nastaleeq",
+    "reference": "Jameel Noori Nastaleeq Regular.ttf",
+    "ours": "fonts/HashmiNastaleeq-Regular.ttf",
+    "reference_stats": {
+      "path": "/home/user/Hashminastaleeq/Jameel Noori Nastaleeq Regular.ttf",
+      "bytes": 10784980,
+      "sha256": "39c54f1646a6a4f68408f3a26400e457cb1e52226c284d8c4ab36a3363520e0f",
+      "glyphs": 19658,
+      "cmap": 352,
+      "points": 3358893,
+      "contours": 79261,
+      "tables": [
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "cvt ",
+        "fpgm",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "upem": 2048
+    },
+    "our_stats": {
+      "path": "/home/user/Hashminastaleeq/fonts/HashmiNastaleeq-Regular.ttf",
+      "bytes": 26902736,
+      "sha256": "b7aceadcf6f595155b3a56f18ae5b16b8afba0e04b539a04161ebc425e59998f",
+      "glyphs": 19658,
+      "cmap": 352,
+      "points": 8725863,
+      "contours": 79239,
+      "tables": [
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post"
+      ],
+      "upem": 2048
+    },
+    "comparison": {
+      "shared_codepoints": 352,
+      "drawn_glyphs": 345,
+      "identical_outlines": 7,
+      "identical_drawn_outlines": 0,
+      "same_advance": 352,
+      "shared_glyph_names": 0,
+      "only_in_reference_tables": [
+        "cvt ",
+        "fpgm",
+        "prep"
+      ],
+      "only_in_ours_tables": []
+    }
+  },
+  {
+    "name": "Hashmi Nastaleeq Kasheeda",
+    "reference": "Jameel-Noori-Nastaleeq-Kasheeda.ttf",
+    "ours": "fonts/HashmiNastaleeqKasheeda-Regular.ttf",
+    "reference_stats": {
+      "path": "/home/user/Hashminastaleeq/Jameel-Noori-Nastaleeq-Kasheeda.ttf",
+      "bytes": 10109628,
+      "sha256": "401bd13f3c5f9278fe54fa22e3177a20984f5881df74ac234a33d566c24da67b",
+      "glyphs": 19671,
+      "cmap": 352,
+      "points": 3039153,
+      "contours": 79100,
+      "tables": [
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "cvt ",
+        "fpgm",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "upem": 2048
+    },
+    "our_stats": {
+      "path": "/home/user/Hashminastaleeq/fonts/HashmiNastaleeqKasheeda-Regular.ttf",
+      "bytes": 24956448,
+      "sha256": "73fb5103d08277c497e4c55c9ec041c78af3d5465168655ae1cb84f57caeec5d",
+      "glyphs": 19671,
+      "cmap": 352,
+      "points": 8025253,
+      "contours": 79096,
+      "tables": [
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post"
+      ],
+      "upem": 2048
+    },
+    "comparison": {
+      "shared_codepoints": 352,
+      "drawn_glyphs": 345,
+      "identical_outlines": 7,
+      "identical_drawn_outlines": 0,
+      "same_advance": 352,
+      "shared_glyph_names": 0,
+      "only_in_reference_tables": [
+        "cvt ",
+        "fpgm",
+        "prep"
+      ],
+      "only_in_ours_tables": []
+    }
+  },
+  {
+    "name": "Hashmi Qalmi Arabic",
+    "reference": "Al Qalam Quran Majeed Web.ttf",
+    "ours": "fonts/HashmiQalmiArabic-Regular.ttf",
+    "reference_stats": {
+      "path": "/home/user/Hashminastaleeq/Al Qalam Quran Majeed Web.ttf",
+      "bytes": 878824,
+      "sha256": "25197d7254eae3c449d637f5d162c205252be854b4dc2e6eb1eb746eb0c47633",
+      "glyphs": 2188,
+      "cmap": 618,
+      "points": 264938,
+      "contours": 9508,
+      "tables": [
+        "DSIG",
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "PCLT",
+        "cmap",
+        "cvt ",
+        "fpgm",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "upem": 2048
+    },
+    "our_stats": {
+      "path": "/home/user/Hashminastaleeq/fonts/HashmiQalmiArabic-Regular.ttf",
+      "bytes": 2100736,
+      "sha256": "0d6da0c47ffb799627e7723826e007b697ba8855653b440003209b9278e77ad9",
+      "glyphs": 2188,
+      "cmap": 618,
+      "points": 668320,
+      "contours": 9427,
+      "tables": [
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post"
+      ],
+      "upem": 2048
+    },
+    "comparison": {
+      "shared_codepoints": 618,
+      "drawn_glyphs": 475,
+      "identical_outlines": 143,
+      "identical_drawn_outlines": 0,
+      "same_advance": 618,
+      "shared_glyph_names": 0,
+      "only_in_reference_tables": [
+        "DSIG",
+        "PCLT",
+        "cvt ",
+        "fpgm",
+        "prep"
+      ],
+      "only_in_ours_tables": []
+    }
+  }
+]
