@@ -64,16 +64,17 @@ class FontListActivity : AppCompatActivity() {
                 val pm = packageManager
                 for (info in pm.getInstalledPackages(0)) {
                     val pkg = info.packageName
-                    val label = runCatching {
-                        pm.getApplicationLabel(info).toString()
-                    }.getOrDefault(pkg)
+                    val app = info.applicationInfo
+                    val label = app?.let {
+                        runCatching { pm.getApplicationLabel(it).toString() }.getOrDefault(pkg)
+                    } ?: pkg
                     val looksLikeFont = pkg.contains("font", true) ||
                         label.contains("font", true) ||
                         pkg.startsWith("com.monotype") ||
                         pkg.startsWith("com.transsion.magicfont")
-                    val assets = fontAssetsOf(info.applicationInfo?.sourceDir)
+                    val assets = fontAssetsOf(app?.sourceDir)
                     if (!looksLikeFont && assets.isEmpty()) continue
-                    val size = info.applicationInfo?.let { File(it.sourceDir).length() / 1024 } ?: 0
+                    val size = app?.let { File(it.sourceDir).length() / 1024 } ?: 0
                     result += Entry(pkg, label, assets.isNotEmpty(), assets, size)
                 }
             } catch (e: Exception) {
