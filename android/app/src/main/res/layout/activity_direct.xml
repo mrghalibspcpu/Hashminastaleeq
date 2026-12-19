@@ -102,12 +102,12 @@
                     android:orientation="vertical" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCopyNew"
+                    android:id="@+id/btnReport"
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="invisible"
-                    android:text="@string/direct_copy_new" />
+                    android:visibility="gone"
+                    android:text="@string/direct_report" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
