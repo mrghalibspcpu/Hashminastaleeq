@@ -43,7 +43,18 @@ jobs:
           gradle --version
 
       - name: Assemble debug APK
-        run: gradle -p android assembleDebug --no-daemon --stacktrace
+        run: |
+          set +e
+          gradle -p android assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            # Surface the compiler's own words as annotations (the raw log is not
+            # always readable from every client).
+            grep -E "^e: |error:|FAILURE:|Unresolved|Execution failed" /tmp/build.log \
+              | head -25 | sed 's/%/%25/g; s/\r//g' \
+              | while IFS= read -r line; do echo "::error::$line"; done
+            exit "$code"
+          fi
 
       - name: Collect the APK
         run: |
