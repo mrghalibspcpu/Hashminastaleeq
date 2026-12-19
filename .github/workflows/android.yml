@@ -26,9 +26,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # The Gradle cache is a nicety, not a requirement: GitHub's cache service
+      # intermittently answers 400 and that must never block a release build.
       - uses: gradle/actions/setup-gradle@v3
+        continue-on-error: true
         with:
           gradle-version: '8.7'
+
+      - name: Make sure Gradle is installed
+        run: |
+          if ! command -v gradle >/dev/null 2>&1; then
+            curl -sSLo /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+            unzip -q /tmp/gradle.zip -d /opt
+            echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
+          fi
+          gradle --version
 
       - name: Assemble debug APK
         run: gradle -p android assembleDebug --no-daemon --stacktrace
