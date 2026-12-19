@@ -8,6 +8,8 @@
 [WOFF2](fonts/HashmiNastaleeq-Regular.woff2) ·
 **Kasheeda** [TTF](fonts/HashmiNastaleeqKasheeda-Regular.ttf) /
 [WOFF2](fonts/HashmiNastaleeqKasheeda-Regular.woff2) ·
+**Qalmi Arabic** [TTF](fonts/HashmiQalmiArabic-Regular.ttf) /
+[WOFF2](fonts/HashmiQalmiArabic-Regular.woff2) ·
 [latest release](https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest) ·
 [web page](https://mrghalibspcpu.github.io/Hashminastaleeq/)
 
@@ -23,6 +25,7 @@ and commercial use: install it, embed it in websites and apps, print with it.
 | **Font file** | `fonts/HashmiNastaleeq-Regular.ttf` (26.9 MB) |
 | **Web file** | `fonts/HashmiNastaleeq-Regular.woff2` (10.7 MB) |
 | **Second style** | **Hashmi Nastaleeq Kasheeda** — `fonts/HashmiNastaleeqKasheeda-Regular.ttf` (25.0 MB), 19,671 glyphs, v1.003 |
+| **Arabic font** | **Hashmi Qalmi Arabic** — `fonts/HashmiQalmiArabic-Regular.ttf` (2.1 MB), 2,188 glyphs, 618 characters, v1.000 |
 | **Glyphs** | 19,658 (79,239 contours) |
 | **Mapped characters** | 352 |
 | **Units per em** | 2048 |
@@ -191,7 +194,8 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/ft_render.py` | **independent** renderer: HarfBuzz + FreeType |
 | `tools/similarity.py` | measured match (`--ref --new --out --prefix`) |
 | `tools/evidence.py` | compare / zoom / diff sheets (`--ref --new --tag`) |
-| `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version`) |
+| `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version --set`) |
+| `tools/tester_data.py` | tester data (samples, letters, glyph map) from a font's cmap |
 
 Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
 (gitignored) — parameters badalne par cache khud invalid ho jata hai.
@@ -419,7 +423,55 @@ style par switch ho jata hai.
 
 ---
 
-## 12. Repository layout
+## 12. Qalmi Arabic — ہاشمی قلمی عربی
+
+Family ka teesra font, is baar **arabi** (naskh) — Qur'anic text ke liye.
+Reference: `Al Qalam Quran Majeed Web.ttf` (2,188 glyphs, 618 mapped characters,
+upem 2048). Isi tarah banaya gaya: har outline `hashmi_engine.Qalam` se dobara,
+naye glyph naam, GSUB/GPOS dobara point, nayi `name`/`OS-2` tables.
+
+| | Qalmi Arabic | Al Qalam Quran Majeed |
+|---|---|---|
+| File | `fonts/HashmiQalmiArabic-Regular.ttf` (2.1 MB) / `.woff2` (0.6 MB) | `Al Qalam Quran Majeed Web.ttf` (0.86 MB) |
+| Glyphs / characters | 2,188 / 618 | 2,188 / 618 |
+| Version | 1.000 | 2.00 (2010) |
+| Naap | **100%** coverage, **100%** advances (12/12 lines), **99.1%** harf, **99.6%** jumla ink overlap, 300 px/em par **99.52%** | — |
+
+![qalmi specimen](analysis/specimen_qalmi.png)
+
+**170 px zoom** (upar reference, neeche Hashmi Qalmi Arabic):
+
+![qalmi zoom](analysis/qalmi_zoom.png)
+
+```bash
+env PYTHONPATH=tools python3 tools/build.py \
+  --reference "Al Qalam Quran Majeed Web.ttf" \
+  --family "Hashmi Qalmi Arabic" --version "Version 1.000" \
+  --ps-name "HashmiQalmiArabic-Regular" \
+  --out fonts/HashmiQalmiArabic-Regular.ttf \
+  --cache analysis/reauthor_cache_qalmi.pkl \
+  --report analysis/build_report_qalmi.json
+
+python3 tools/similarity.py --ref "Al Qalam Quran Majeed Web.ttf" \
+  --new fonts/HashmiQalmiArabic-Regular.ttf --prefix qalmi_
+python3 tools/evidence.py --ref "Al Qalam Quran Majeed Web.ttf" \
+  --new fonts/HashmiQalmiArabic-Regular.ttf --tag qalmi_ --set arabic \
+  --ref-label "Al Qalam Quran Majeed" --new-label "Hashmi Qalmi Arabic"
+python3 tools/specimen.py --set arabic --font fonts/HashmiQalmiArabic-Regular.ttf \
+  --out analysis/specimen_qalmi.png
+```
+
+Tester app ka teesra face **Qalmi Arabic** hai; us ke samples, harfon ki table
+aur glyph map `tools/tester_data.py` se is font ki apni cmap se bante hain
+(`tester/src/data-qalmi.js`), is liye tester koi aisa character nahi dikhata jo
+font mein maujood na ho.
+
+> Note: yeh Qur'anic Arabic ka set hai (618 characters) — modern standard
+> Arabic ki har shakl ke liye koi mukammal naskh font istemal karein.
+
+---
+
+## 13. Repository layout
 
 ```
 Hashminastaleeq/
@@ -427,7 +479,9 @@ Hashminastaleeq/
 │   ├── HashmiNastaleeq-Regular.ttf       ← the font
 │   ├── HashmiNastaleeq-Regular.woff2     ← web build
 │   ├── HashmiNastaleeqKasheeda-Regular.ttf   ← the kasheeda style
-│   └── HashmiNastaleeqKasheeda-Regular.woff2 ← kasheeda web build
+│   ├── HashmiNastaleeqKasheeda-Regular.woff2 ← kasheeda web build
+│   ├── HashmiQalmiArabic-Regular.ttf         ← the Arabic font
+│   └── HashmiQalmiArabic-Regular.woff2       ← Arabic web build
 ├── tools/                               ← font pipeline
 │   ├── hashmi_engine.py
 │   ├── build.py
@@ -456,10 +510,15 @@ Hashminastaleeq/
 │   ├── kasheeda_zoom.png                ← kasheeda large-size comparison
 │   ├── kasheeda_diff.png                ← kasheeda 300 px difference map
 │   ├── specimen_kasheeda.png            ← kasheeda specimen sheet
+│   ├── specimen_qalmi.png               ← Arabic specimen sheet
+│   ├── qalmi_zoom.png                   ← Arabic large-size comparison
+│   ├── qalmi_diff.png                   ← Arabic 300 px difference map
+│   ├── qalmi_similarity.json
 │   ├── build_report.json
 │   └── build_report_kasheeda.json
 ├── Jameel Noori Nastaleeq Regular.ttf   ← reference (for comparison only)
-└── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← kasheeda reference (for comparison only)
+├── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← kasheeda reference (for comparison only)
+└── Al Qalam Quran Majeed Web.ttf        ← Arabic reference (for comparison only)
 ```
 
 ---
@@ -470,7 +529,7 @@ code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
 
 ---
 
-## 13. Android par kaise lagaayein
+## 14. Android par kaise lagaayein
 
 Android system font read-only partition par rakhta hai, is liye **koi aam app
 poore phone ka font khud nahi badal sakti**. Bina root sirf do cheezein chalti
@@ -501,7 +560,7 @@ Isi liye is repo mein koi Android app shamil nahi: font file hi kaafi hai.
 
 ---
 
-## 14. Credits (shukriya)
+## 15. Credits (shukriya)
 
 - **Typeface design, idea aur project:** **Syed Sakhir Hashmi** — font unhi ke
   naam par hai, aur is font software ke copyright holder bhi wohi hain
@@ -516,7 +575,7 @@ Agar aap font aage share karein to credit line sath rakhein:
 
 ---
 
-## 15. Licence (khulasa)
+## 16. Licence (khulasa)
 
 - **Font** (`fonts/*.ttf`, `*.woff2`) — **SIL Open Font License 1.1**.
   Use, embed, modify, redistribute, commercial projects: sab allowed.

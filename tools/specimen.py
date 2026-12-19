@@ -22,6 +22,33 @@ TITLE = "ہاشمی نستعلیق"
 LATIN = "Hashmi Nastaleeq"
 TAGLINE = "اردو کے لیے ایک نیا نستعلیق فونٹ"
 VERSION = "v1.000"
+BISMILLAH = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+ALPHABET = ("ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ "
+            "ل م ن و ہ ھ ء ی ے")
+PARA = ("اردو دنیا کی خوبصورت زبانوں میں سے ایک ہے۔ اس کی خوبصورتی کا ایک بڑا حصہ "
+        "نستعلیق خطاطی ہے، جو کاغذ پر سیاہی کی لہروں کی طرح بہتی ہے۔")
+POETRY = ("ستاروں سے آگے جہاں اور بھی ہیں",
+          "ابھی عشق کے امتحان اور بھی ہیں")
+NUMERALS_AR = "۱۲۳۴۵۶۷۸۹۰"
+NUMERALS_PS = "0123456789"
+LABEL_POETRY = "POETRY"
+
+SETS = {
+    "urdu": {},
+    "arabic": dict(
+        TITLE="هاشمي قلمي عربي",
+        LATIN="Hashmi Qalmi Arabic",
+        TAGLINE="خط عربي لمصحفٍ شريف",
+        BISMILLAH="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        ALPHABET=("ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي"),
+        PARA=("الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ "
+              "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"),
+        POETRY=("وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ",
+                "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ"),
+        NUMERALS_AR="١٢٣٤٥٦٧٨٩٠",
+        LABEL_POETRY="QUR'AN",
+    ),
+}
 
 W = 1500
 PAD = 56
@@ -123,38 +150,35 @@ def main():
     y = rule(canvas, y + 4)
     y += 34
 
-    y = text_block(canvas, ttf, "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", y, 96)
+    y = text_block(canvas, ttf, BISMILLAH, y, 96)
     y += 26
     y = rule(canvas, y)
     y += 30
 
     y = label(canvas, y, "ALPHABET")
-    for line in wrap("ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ہ ھ ء ی ے",
-                     52, ttf, W - 2 * PAD):
+    for line in wrap(ALPHABET, 52, ttf, W - 2 * PAD):
         y = text_block(canvas, ttf, line, y, 52) + 2
     y += 24
 
     y = label(canvas, y, "TEXT — 40 / 28 / 20 px")
-    para = ("اردو دنیا کی خوبصورت زبانوں میں سے ایک ہے۔ اس کی خوبصورتی کا ایک بڑا حصہ "
-            "نستعلیق خطاطی ہے، جو کاغذ پر سیاہی کی لہروں کی طرح بہتی ہے۔")
     for size in (40, 28, 20):
-        for line in wrap(para, size, ttf, W - 2 * PAD):
+        for line in wrap(PARA, size, ttf, W - 2 * PAD):
             y = text_block(canvas, ttf, line, y, size) + 2
         y += 12
     y += 20
 
     y = rule(canvas, y)
     y += 26
-    y = label(canvas, y, "POETRY")
-    y = text_block(canvas, ttf, "ستاروں سے آگے جہاں اور بھی ہیں", y, 44)
-    y = text_block(canvas, ttf, "ابھی عشق کے امتحاں اور بھی ہیں", y, 44)
+    y = label(canvas, y, LABEL_POETRY)
+    for line in POETRY:
+        y = text_block(canvas, ttf, line, y, 44)
     y += 22
 
     y = rule(canvas, y)
     y += 26
     y = label(canvas, y, "NUMERALS & PUNCTUATION")
-    y = text_block(canvas, ttf, "۱۲۳۴۵۶۷۸۹۰  ! ، ۔ ؟ ؛ : ( )", y, 42)
-    y = text_block(canvas, ttf, "0123456789  Aa Bb Cc  ( ) « »", y, 36,
+    y = text_block(canvas, ttf, NUMERALS_AR + "  ! ، ۔ ؟ ؛ : ( )", y, 42)
+    y = text_block(canvas, ttf, NUMERALS_PS + "  Aa Bb Cc  ( ) « »", y, 36,
                    direction="ltr")
     y += 22
 
@@ -181,6 +205,8 @@ def parse_args(argv=None):
     ap.add_argument("--latin", default=LATIN)
     ap.add_argument("--tagline", default=TAGLINE)
     ap.add_argument("--version", default=VERSION)
+    ap.add_argument("--set", default="urdu", choices=sorted(SETS),
+                    help="sample text set: urdu or arabic")
     return ap.parse_args(argv)
 
 
@@ -188,4 +214,6 @@ if __name__ == "__main__":
     _a = parse_args()
     FONT, OUT = _a.font, _a.out
     TITLE, LATIN, TAGLINE, VERSION = _a.title, _a.latin, _a.tagline, _a.version
+    for _k, _v in SETS[_a.set].items():
+        globals()[_k] = _v
     main()

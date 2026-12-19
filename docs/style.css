@@ -55,6 +55,13 @@ h1 {
 }
 
 @font-face {
+  font-family: "Hashmi Qalmi Arabic";
+  src: url("https://cdn.jsdelivr.net/gh/mrghalibspcpu/Hashminastaleeq@main/fonts/HashmiQalmiArabic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Hashmi Nastaleeq Kasheeda";
   src: url("https://cdn.jsdelivr.net/gh/mrghalibspcpu/Hashminastaleeq@main/fonts/HashmiNastaleeqKasheeda-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -91,6 +98,21 @@ h1 {
   line-height: 2.2;
 }
 
+.u-qalmi {
+  direction: rtl;
+  font-family: "Hashmi Qalmi Arabic", "Amiri", "Traditional Arabic", serif;
+  line-height: 2.1;
+}
+
+.qalmi-line {
+  direction: rtl;
+  font-family: "Hashmi Qalmi Arabic", "Amiri", "Traditional Arabic", serif;
+  font-size: clamp(24px, 3.6vw, 38px);
+  line-height: 2.1;
+  color: #14171f;
+  margin: 16px 0;
+}
+
 .style-switch {
   display: inline-flex;
   gap: 2px;
@@ -123,7 +145,9 @@ h1 {
 
 /* only the chosen style's copy is rendered */
 body[data-style="kasheeda"] [data-face="regular"],
-body:not([data-style="kasheeda"]) [data-face="kasheeda"] { display: none !important; }
+body[data-style="qalmi"] [data-face="regular"],
+body:not([data-style="kasheeda"]) [data-face="kasheeda"],
+body:not([data-style="qalmi"]) [data-face="qalmi"] { display: none !important; }
 
 .styles-rows { margin: 18px 0 8px; }
 .styles-row {

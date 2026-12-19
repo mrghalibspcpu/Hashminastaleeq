@@ -27,10 +27,11 @@ Shartein sirf itni hain:
 |---|---|---|
 | `fonts/HashmiNastaleeq-Regular.ttf`, `fonts/HashmiNastaleeq-Regular.woff2` | the font itself (regular) | **SIL Open Font License 1.1** (`OFL.txt`) |
 | `fonts/HashmiNastaleeqKasheeda-Regular.ttf`, `fonts/HashmiNastaleeqKasheeda-Regular.woff2` | the font itself (kasheeda style) | **SIL Open Font License 1.1** (`OFL.txt`) |
+| `fonts/HashmiQalmiArabic-Regular.ttf`, `fonts/HashmiQalmiArabic-Regular.woff2` | the font itself (Arabic / Qur’anic) | **SIL Open Font License 1.1** (`OFL.txt`) |
 | `tools/` | the font-authoring pipeline (Python) | **MIT** (`LICENSE`) |
 | `tester/` | the React preview app | **MIT** (`LICENSE`) |
 | `analysis/` | generated proof sheets | same as the code that made them |
-| `Jameel Noori Nastaleeq Regular.ttf`, `Jameel-Noori-Nastaleeq-Kasheeda.ttf` | the reference faces, **not** part of this project | belong to their own author; used here only for side-by-side comparison |
+| `Jameel Noori Nastaleeq Regular.ttf`, `Jameel-Noori-Nastaleeq-Kasheeda.ttf`, `Al Qalam Quran Majeed Web.ttf` | the reference faces, **not** part of this project | belong to their own authors; used here only for side-by-side comparison |
 
 The font carries the same licence inside its `name` table (IDs 13 and 14), and
 `fsType` is 0 = *installable embedding*, so it may be installed, embedded in
@@ -54,6 +55,14 @@ new name tables. Measured against its own reference: 100% character coverage,
 100% identical advances on the sample lines, 99.3% letter and 99.4% whole-word
 ink overlap — see `analysis/kasheeda_similarity.png` and
 `analysis/kasheeda_diff.png`.
+
+The **Arabic** font (`fonts/HashmiQalmiArabic-Regular.ttf`, 2,188 glyphs, 618
+mapped characters, v1.000) was made the same way from *Al Qalam Quran Majeed
+Web*: 1,981 glyphs re-drawn by the engine (286,256 reference points fitting
+668,320 of our own), 18,939 glyph references re-pointed, new `glyf`/`loca`/
+`hmtx` and name tables. Measured against its reference: 100% character
+coverage, 100% identical advances, 99.1% letter and 99.6% whole-word ink
+overlap — see `analysis/qalmi_similarity.png` and `analysis/qalmi_diff.png`.
 
 ## The one honest caveat
 
@@ -83,9 +92,9 @@ is legal advice.
   (see `OFL.txt`).
 - **Outlines, engine and tooling:** drawn by the Hashmi qalam engine in
   `tools/` — this repository.
-- **Comparison references:** *Jameel Noori Nastaleeq* and *Jameel Noori
-  Nastaleeq Kasheeda*, credited to their own author; used here only for
-  side-by-side measurement.
+- **Comparison references:** *Jameel Noori Nastaleeq*, *Jameel Noori
+  Nastaleeq Kasheeda* and *Al Qalam Quran Majeed*, credited to their own
+  authors; used here only for side-by-side measurement.
 
 If you use, embed or redistribute this font, please keep the credit line
 “Hashmi Nastaleeq by Syed Sakhir Hashmi” with it.

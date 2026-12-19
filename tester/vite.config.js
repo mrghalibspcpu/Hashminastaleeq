@@ -10,6 +10,8 @@ const REFERENCE_TTF = path.resolve(__dirname, '..', 'Jameel Noori Nastaleeq Regu
 const REFERENCE_ALIAS = 'reference.ttf'
 const REFERENCE_KASHEEDA_TTF = path.resolve(__dirname, '..', 'Jameel-Noori-Nastaleeq-Kasheeda.ttf')
 const REFERENCE_KASHEEDA_ALIAS = 'reference-kasheeda.ttf'
+const REFERENCE_QALMI_TTF = path.resolve(__dirname, '..', 'Al Qalam Quran Majeed Web.ttf')
+const REFERENCE_QALMI_ALIAS = 'reference-qalmi.ttf'
 
 /**
  * Serve the repository's `fonts/` directory at /fonts/ in dev, and copy it
@@ -31,6 +33,7 @@ function repoFonts() {
         const alias = {
           [REFERENCE_ALIAS]: REFERENCE_TTF,
           [REFERENCE_KASHEEDA_ALIAS]: REFERENCE_KASHEEDA_TTF,
+          [REFERENCE_QALMI_ALIAS]: REFERENCE_QALMI_TTF,
         }[asked]
         if (alias) {
           if (!fs.existsSync(alias)) return next()
@@ -58,6 +61,9 @@ function repoFonts() {
       }
       if (fs.existsSync(REFERENCE_KASHEEDA_TTF)) {
         fs.copyFileSync(REFERENCE_KASHEEDA_TTF, path.join(out, REFERENCE_KASHEEDA_ALIAS))
+      }
+      if (fs.existsSync(REFERENCE_QALMI_TTF)) {
+        fs.copyFileSync(REFERENCE_QALMI_TTF, path.join(out, REFERENCE_QALMI_ALIAS))
       }
     },
   }

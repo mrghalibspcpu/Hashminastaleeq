@@ -36,6 +36,19 @@ def _out(name):
     return os.path.join(OUT, TAG + name)
 
 
+SETS = {
+    "urdu": None,   # filled in below
+    "arabic": [
+        ("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", 60),
+        ("الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ", 46),
+        ("اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ", 46),
+        ("إِنَّ مَعَ الْعُسْرِ يُسْرًا وَقُل رَّبِّ زِدْنِي عِلْمًا", 46),
+        ("وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", 46),
+    ],
+}
+ZOOM_TEXT = "کتاب طوطا ھمارا محبت"
+DIFF_TEXT = "کتاب طوطا ھمارا محبت"
+
 LINES = [
     ("بسم اللہ الرحمن الرحیم", 60),
     ("حمد و ثنا ہے اس ذاتِ پاک کے لیے جو تمام جہانوں کا رب ہے", 46),
@@ -43,6 +56,7 @@ LINES = [
     ("پاکستان کی قومی زبان اردو ہے", 46),
     ("آج کا دن بہت خوبصورت ہے، دوستو!", 46),
 ]
+SETS["urdu"] = LINES
 
 
 def _ink(path, text, size, direction="rtl"):
@@ -90,7 +104,7 @@ def compare():
 
 
 def zoom():
-    text = "کتاب طوطا ھمارا محبت"
+    text = ZOOM_TEXT
     top = _ink(REF, text, 170)
     bot = _ink(NEW, text, 170)
     W = max(top.shape[1], bot.shape[1]) + 24
@@ -106,7 +120,7 @@ def zoom():
 
 
 def diff():
-    text = "کتاب طوطا ھمارا محبت"
+    text = DIFF_TEXT
     a = _ink(REF, text, 300)
     b = _ink(NEW, text, 300)
     h = max(a.shape[0], b.shape[0])
@@ -163,14 +177,19 @@ def parse_args(argv=None):
     ap.add_argument("--new", help="our font (default: fonts/HashmiNastaleeq-Regular.ttf)")
     ap.add_argument("--out", help="output directory (default: analysis)")
     ap.add_argument("--tag", default="", help="filename prefix, e.g. 'kasheeda_'")
+    ap.add_argument("--set", default="urdu", choices=sorted(SETS),
+                    help="sample text set the sheets are drawn with")
     ap.add_argument("--ref-label", default="Jameel Noori")
     ap.add_argument("--new-label", default="Hashmi")
     return ap.parse_args(argv)
 
 
 def main(argv=None):
-    global REF, NEW, OUT, TAG, REF_LABEL, NEW_LABEL
+    global REF, NEW, OUT, TAG, REF_LABEL, NEW_LABEL, LINES, ZOOM_TEXT, DIFF_TEXT
     args = parse_args(argv)
+    if args.set != "urdu":
+        LINES = SETS[args.set]
+        ZOOM_TEXT = DIFF_TEXT = LINES[0][0]
     if args.ref:
         REF = os.path.abspath(args.ref)
     if args.new:
