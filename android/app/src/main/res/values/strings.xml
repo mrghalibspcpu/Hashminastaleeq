@@ -83,4 +83,10 @@
     <string name="sec_more">Agar one tap se kaam na bane</string>
     <string name="sec_more_body">Yahan wohi raste hain, tafseel ke sath — phone ka apna font list, direct install, aur rooted phones ke liye system font.</string>
     <string name="btn_phone_list">Open my phone font list</string>
+    <string name="btn_check">Check what this phone can do</string>
+    <string name="check_title">This phone</string>
+    <string name="check_yes">✔</string>
+    <string name="check_no">✘</string>
+    <string name="check_maybe">·</string>
+    <string name="check_verdict">Sab se behtar rasta: %1$s</string>
 </resources>

@@ -210,6 +210,14 @@
                     android:textColor="#4A4F5C" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCheck"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/btn_check" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPhoneFont"
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"

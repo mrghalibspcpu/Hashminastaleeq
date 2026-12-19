@@ -92,6 +92,8 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, DirectInstallActivity::class.java))
         }
 
+        findViewById<MaterialButton>(R.id.btnCheck).setOnClickListener { showPhoneCheck() }
+
         findViewById<MaterialButton>(R.id.btnPhoneFont).setOnClickListener {
             addToPhoneFonts()
         }
@@ -124,6 +126,32 @@ class MainActivity : AppCompatActivity() {
             }
             else -> addToPhoneFonts()
         }
+    }
+
+    /**
+     * Says honestly what this particular phone can do — the fonts screen on a
+     * Tecno is nothing like the one on a Pixel, and pretending otherwise just
+     * wastes the user's time.
+     */
+    private fun showPhoneCheck() {
+        val report = PhoneProbe.report(this)
+        val body = StringBuilder()
+        body.appendLine(report.device).appendLine()
+        for (f in report.findings) {
+            val mark = when (f.ok) {
+                true -> getString(R.string.check_yes)
+                false -> getString(R.string.check_no)
+                else -> getString(R.string.check_maybe)
+            }
+            body.appendLine("$mark  ${f.title}").appendLine("      ${f.detail}").appendLine()
+        }
+        body.append(getString(R.string.check_verdict, report.verdict))
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.check_title)
+            .setMessage(body.toString().trim())
+            .setPositiveButton(R.string.close, null)
+            .show()
     }
 
     /**
