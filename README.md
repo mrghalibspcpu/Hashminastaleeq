@@ -2,7 +2,8 @@
 
 **اردو کے لیے ایک نستعلیق فونٹ — مکمل OpenType shaping کے ساتھ۔**
 
-**Website:** [mrghalibspcpu.github.io/Hashminastaleeq](https://mrghalibspcpu.github.io/Hashminastaleeq/)
+**Website:** [mrghalibspcpu.github.io/Hashminastaleeq](https://mrghalibspcpu.github.io/Hashminastaleeq/) ·
+**all fonts on one page:** [fonts.html](https://mrghalibspcpu.github.io/Hashminastaleeq/fonts.html)
 
 **Download:** [TTF](fonts/HashmiNastaleeq-Regular.ttf) ·
 [WOFF2](fonts/HashmiNastaleeq-Regular.woff2) ·
@@ -196,6 +197,12 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/evidence.py` | compare / zoom / diff sheets (`--ref --new --tag`) |
 | `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version --set`) |
 | `tools/tester_data.py` | tester data (samples, letters, glyph map) from a font's cmap |
+
+Build ke waqt `update_metrics()` Windows ka clipping box (`usWinAscent`/`usWinDescent`)
+har font ke asli glyph bounds se nikalta hai (kam se kam 2570/900), is liye
+nastaleeq aur arabic ke oonche marks kisi app mein katte nahi; `name` ID 3 mein
+version khud `CONFIG["version"]` se aata hai, aur `macStyle` kabhi italic bit
+set nahi karta.
 
 Re-authoring ka nateeja `analysis/reauthor_cache.pkl` mein cache hota hai
 (gitignored) — parameters badalne par cache khud invalid ho jata hai.
@@ -494,6 +501,13 @@ Hashminastaleeq/
 │   ├── evidence.py                       ← compare / zoom / diff sheets
 │   ├── specimen.py
 │   └── requirements.txt
+├── docs/                                ← the website (GitHub Pages)
+│   ├── index.html                       ← landing page, Regular + hero switch
+│   ├── fonts.html                       ← all Hashmi fonts, one page
+│   ├── kasheeda.html                    ← Kasheeda style
+│   ├── qalmi.html                       ← Qalmi Arabic
+│   ├── install.html · web.html · compare.html · 404.html
+│   └── sitemap.xml · robots.txt
 ├── tester/                              ← React preview app
 │   ├── src/
 │   ├── index.html

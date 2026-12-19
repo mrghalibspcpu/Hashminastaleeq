@@ -85,6 +85,103 @@ h1 {
   margin: 18px 0;
 }
 
+/* ---- font collection ---- */
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 22px 0 10px;
+}
+
+.font-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.font-card h3 {
+  margin: 0;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.font-card .native {
+  font-size: 15px;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid #bfe0d3;
+  color: #0e745c;
+  background: #eefaf5;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-weight: 600;
+}
+
+.font-card .sample {
+  direction: rtl;
+  margin: 2px 0 0;
+  font-size: 28px;
+  line-height: 2;
+  color: #14171f;
+}
+
+.font-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #4b5262;
+  display: grid;
+  gap: 2px;
+}
+
+.font-card .links {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.font-card .links a {
+  font-size: 13.5px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 13px;
+  text-decoration: none;
+  color: #14171f;
+}
+
+.font-card .links a.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.family-strip {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: #5d6472;
+}
+
+.family-strip a { color: #14171f; }
+
 /* the two styles live on one site; the hero can show either one */
 .u-regular {
   direction: rtl;
