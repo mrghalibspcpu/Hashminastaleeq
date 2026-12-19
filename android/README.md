@@ -4,6 +4,11 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
+**Version 1.8** — **“Check what this phone can do”**: app probe karti hai ke is
+phone par kaun sa rasta maujood hai (font folder / store / installer / root) aur
+seedha ek verdict deti hai — stock Android par wohi sach kehta hai ke baghair
+root system font nahi badalta.
+
 **Version 1.7** — app sirf **apni file add** karti hai (Milkota/Jameel Noori ko
 chhooti nahi), koi naya store download nahi chahiye, aur folder ke andar tak
 khud search karti hai (har woh folder dikhati hai jahan .ttf hain). “Share folder
