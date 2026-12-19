@@ -112,24 +112,76 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Urdu Nastaleeq typeface · SIL Open Font License 1.1</p>
+    <p class="eyebrow">Urdu Nastaleeq typeface · two styles · SIL Open Font License 1.1</p>
     <h1>Hashmi Nastaleeq</h1>
-    <p class="urdu" dir="rtl" lang="ur">اردو کے لیے ایک نستعلیق فونٹ</p>
-    <p class="lede">
+
+    <div class="style-switch" role="group" aria-label="Choose a style">
+      <button type="button" class="style-btn is-active" data-style="regular"
+              aria-pressed="true">Regular</button>
+      <button type="button" class="style-btn" data-style="kasheeda"
+              aria-pressed="false">Kasheeda</button>
+    </div>
+
+    <p class="urdu" data-face="regular" dir="rtl" lang="ur">اردو کے لیے ایک نستعلیق فونٹ</p>
+    <p class="kasheeda-line" data-face="kasheeda" dir="rtl" lang="ur">اردو کے لیے ایک نستعلیق فونٹ</p>
+
+    <p class="lede" data-face="regular">
       A free Urdu Nastaleeq font with <b>19,658 glyphs</b>, full OpenType shaping
       and a measured <b>99.3% letter match</b> with Jameel Noori Nastaleeq —
       available as TTF and WOFF2, free for any use.
     </p>
-    <p class="cta">
+    <p class="lede" data-face="kasheeda">
+      The <b>Kasheeda</b> cut of the same typeface: <b>19,671 glyphs</b>, the
+      connecting strokes drawn out the way a calligrapher fills a line, a
+      measured <b>99.3% letter match</b> with Jameel Noori Nastaleeq Kasheeda —
+      TTF and WOFF2, free for any use.
+    </p>
+
+    <p class="cta" data-face="regular">
       <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest">Download the font</a>
       <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq">Source, tests and docs</a>
     </p>
-    <p class="meta">TTF 26.9 MB · WOFF2 10.7 MB · Version 1.002 · OFL 1.1 · by Syed Sakhir Hashmi</p>
-    <p class="meta">Also available: <a href="#kasheeda"><b>Hashmi Nastaleeq Kasheeda</b></a> — the stretched calligraphic cut.</p>
+    <p class="cta" data-face="kasheeda">
+      <a class="btn" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.ttf">Download Kasheeda .ttf</a>
+      <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.woff2">Kasheeda WOFF2</a>
+    </p>
+
+    <p class="meta" data-face="regular">TTF 26.9 MB · WOFF2 10.7 MB · Version 1.002 · OFL 1.1 · by Syed Sakhir Hashmi</p>
+    <p class="meta" data-face="kasheeda">TTF 25.0 MB · WOFF2 7.1 MB · Version 1.003 · OFL 1.1 · by Syed Sakhir Hashmi</p>
+    <p class="small" data-face="regular">Stretched headlines too? <a href="#kasheeda">Kasheeda style</a> is part of this family.</p>
+    <p class="small" data-face="kasheeda"><a href="#kasheeda">Kasheeda ki poori tafseel</a> · <a href="index.html#specimen">Regular style</a></p>
   </div>
 </header>
 
 <main class="wrap">
+
+  <section id="styles">
+    <h2>Ek hi family, do styles</h2>
+    <p>
+      Hashmi Nastaleeq do shaklon mein aata hai — dono isi site se, dono ek hi
+      qalam se. Neeche wahi ek jumla dono mein, seedha aap ke browser mein:
+    </p>
+    <div class="styles-rows">
+      <div class="styles-row">
+        <span class="styles-tag">Regular</span>
+        <p class="u-regular" dir="rtl" lang="ur">ستاروں سے آگے جہاں اور بھی ہیں</p>
+      </div>
+      <div class="styles-row">
+        <span class="styles-tag">Kasheeda</span>
+        <p class="u-kasheeda" dir="rtl" lang="ur">ستاروں سے آگے جہاں اور بھی ہیں</p>
+      </div>
+    </div>
+    <p class="small">
+      Regular rozmarra ke text, UI aur websites ke liye; Kasheeda headings,
+      poetry, posters aur un jagahon ke liye jahan line khinch kar bharni ho.
+      Dono ek sath install ho sakte hain.
+    </p>
+    <p class="cta">
+      <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf">Regular .ttf</a>
+      <a class="btn ghost" href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeqKasheeda-Regular.ttf">Kasheeda .ttf</a>
+      <a class="btn ghost" href="kasheeda.html">Kasheeda ki page</a>
+    </p>
+  </section>
 
   <section id="specimen">
     <h2>Specimen</h2>
@@ -349,5 +401,31 @@ p.urdu { font-family: "Hashmi Nastaleeq", serif; direction: rtl; }</code></pre>
   </div>
 </footer>
 
+<script>
+/* The hero shows whichever style is selected; both are the same family. */
+(function () {
+  var KEY = 'hashmi-style';
+  var body = document.body;
+  function apply(style) {
+    body.setAttribute('data-style', style);
+    var buttons = document.querySelectorAll('.style-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute('data-style') === style;
+      buttons[i].classList.toggle('is-active', on);
+      buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    try { localStorage.setItem(KEY, style); } catch (e) {}
+  }
+  var buttons = document.querySelectorAll('.style-btn');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      apply(this.getAttribute('data-style'));
+    });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved === 'kasheeda' ? 'kasheeda' : 'regular');
+})();
+</script>
 </body>
 </html>

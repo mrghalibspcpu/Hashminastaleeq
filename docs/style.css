@@ -78,6 +78,77 @@ h1 {
   margin: 18px 0;
 }
 
+/* the two styles live on one site; the hero can show either one */
+.u-regular {
+  direction: rtl;
+  font-family: "Hashmi Nastaleeq", "Noto Nastaliq Urdu", serif;
+  line-height: 2;
+}
+
+.u-kasheeda {
+  direction: rtl;
+  font-family: "Hashmi Nastaleeq Kasheeda", "Hashmi Nastaleeq", "Noto Nastaliq Urdu", serif;
+  line-height: 2.2;
+}
+
+.style-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin: 14px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.style-btn {
+  border: 0;
+  background: transparent;
+  color: #5d6472;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 7px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.style-btn:hover { color: #14171f; }
+
+.style-btn.is-active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* only the chosen style's copy is rendered */
+body[data-style="kasheeda"] [data-face="regular"],
+body:not([data-style="kasheeda"]) [data-face="kasheeda"] { display: none !important; }
+
+.styles-rows { margin: 18px 0 8px; }
+.styles-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.styles-row:last-child { border-bottom: 1px solid var(--line); }
+.styles-row p {
+  margin: 0;
+  font-size: clamp(22px, 3.2vw, 34px);
+  flex: 1;
+}
+.styles-tag {
+  flex: 0 0 auto;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  min-width: 84px;
+}
+
 .lede {
   margin: 18px 0 0;
   max-width: 46em;
