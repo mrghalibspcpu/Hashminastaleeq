@@ -25,7 +25,7 @@
   "step": [
     { "@type": "HowToStep", "name": "Download the font", "text": "Download HashmiNastaleeq-Regular.ttf (26.9 MB) from the releases page." },
     { "@type": "HowToStep", "name": "Install on Windows", "text": "Right-click the .ttf file and choose Install for all users, then restart Word." },
-    { "@type": "HowToStep", "name": "Install on Android", "text": "Use the companion app: on Infinix/Tecno/itel its Direct apply writes the font into the phone font folder, which the built-in My fonts screen then applies. Otherwise hand the .ttf to an installer app such as zFont." },
+    { "@type": "HowToStep", "name": "Install on Android", "text": "Open Settings > Display > Font and use Add font if the phone offers it, otherwise import the .ttf in a font installer such as zFont (set its file handler to SAF so zFile or Shizuku are not needed). Rooted phones can flash a systemless module that replaces the system Urdu font." },
     { "@type": "HowToStep", "name": "Install on iPhone", "text": "Save the .ttf to Files, tap it, then install the profile from Settings." },
     { "@type": "HowToStep", "name": "Use it in Word", "text": "Select the text and choose Hashmi Nastaleeq in the font list; set the paragraph direction to right-to-left." }
   ]
@@ -81,145 +81,56 @@
     <li>Font list mein <b>Hashmi Nastaleeq</b> chunein.</li>
   </ol>
 
-  <h2>Android — companion app (no root needed on most phones)</h2>
+  <h2 id="android">Android — bina root</h2>
   <p>
-    <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk">HashmiNastaleeq.apk</a>
-    (32 MB) download karein → browser mein “Install unknown apps” allow karein →
-    install. Phir:
+    Android system font read-only partition par rakhta hai, is liye <b>koi aam app
+    poore phone ka font khud nahi badal sakti</b>. Bina root sirf do darwaze
+    hain: phone banane wale ka apna font screen, ya koi font installer app.
   </p>
-  <h3>Ek app, koi doosri app nahi (Infinix / Tecno / itel)</h3>
   <p>
-    App apni file phone ke apne font folder mein rakhti hai. <b>Aap ka mojooda font
-    (Milkota / Jameel Noori) waisa hi rehta hai</b> — app usay chhooti nahi, sirf
-    apni alag <code>HashmiNastaleeq.ttf</code> add karti hai. Is liye
-    <b>na root, na zFont, na zFile, na Shizuku</b>, aur na hi koi naya font
-    download karna.
-  </p>
-  <ol>
-    <li>App khol kar bara button <b>“Apply on this phone”</b> dabayein — folder
-      picker khud khul jata hai.</li>
-    <li>Picker mein: Internal storage → Android → data → com.transsion.magicfont
-      → files → <b>MagicFonts</b> → <b>Use this folder</b> → <b>Allow</b>. (Agar
-      Android/data na khule to jo folder aap chun sakein — app andar tak khud
-      dhoond leti hai.)</li>
-    <li>App har woh folder dikha degi jahan fonts hain (jaise
-      <code>fonts/en</code>), aur wahan apni file add kar degi.</li>
-    <li>Phir: Hi Theme → menu → <b>My fonts</b>. Agar “HashmiNastaleeq” list mein
-      aaye to tap → <b>Apply</b>.</li>
-  </ol>
-  <p>
-    List mein nazar na aaye? Usi folder ke neeche <b>“Replace one of these
-    instead”</b> dabayein — asli file ka backup app ke andar reh jata hai aur
-    <b>“Restore the original font file”</b> se wapas aa jati hai.
-    Phir bhi kuch ajeeb ho to <b>“Share folder report”</b> bhej dein — us se
-    aap ke phone ka asli folder structure pata chal jata hai.
+    Font file:
+    <a href="https://github.com/mrghalibspcpu/Hashminastaleeq/raw/main/fonts/HashmiNastaleeq-Regular.ttf"><code>HashmiNastaleeq-Regular.ttf</code></a>
+    (26.9 MB).
   </p>
 
-  <h3>“Sirf Tecno wala tareeqa nahi chahiye” — koi bhi phone</h3>
-  <p>
-    Phone ka font folder har brand ka apna hota hai (Tecno/Infinix: MagicFonts,
-    Xiaomi: MIUI/theme, Samsung: SamsungFonts…). Is liye app mein rasta ab
-    brand-neutral hai: aap apne phone ka folder chunte hain, app wahan apni file
-    rakhti hai. Magar **har brand par yeh kaam nahi karta** — jo brands apna
-    folder/font engine hi nahi rakhte, wahan koi rasta nahi.
-  </p>
-  <p>Do raste hamesha, har phone par chalte hain:</p>
+  <h3>1 · Phone ke apne font screen se</h3>
   <ol>
-    <li><b>Tasveer (100%):</b> app → <b>“Share your text as image”</b> — ya kisi
-      bhi app (WhatsApp, browser) mein text select karke <b>Share → Hashmi
-      Nastaleeq</b> — text seedha nastaliq tasveer ban kar wapas aata hai.</li>
-    <li><b>Root:</b> app → <b>Set up system font</b> → ek tap module install
-      (Magisk / KernelSU / APatch) → reboot → poore phone par Har app mein.</li>
+    <li><b>Settings → Display → Font</b> (Samsung, Xiaomi, Realme, Oppo, Vivo)
+      ya Theme app → <b>Fonts</b> kholein.</li>
+    <li>Agar wahan <b>“+ / Add font / Import”</b> ka option hai to
+      <code>HashmiNastaleeq-Regular.ttf</code> chunein → <b>Apply</b>.</li>
+  </ol>
+  <p class="small">
+    Bohat se phones par wahan sirf store ke fonts hote hain — aap ki apni
+    <code>.ttf</code> list nahi hoti. Us soorat mein neeche wala rasta.
+  </p>
+
+  <h3>2 · zFont se</h3>
+  <ol>
+    <li>Play Store se <b>zFont 3</b> install karein.</li>
+    <li>zFont → <b>Downloads</b> → <b>+</b> → <b>Add file</b> →
+      <code>HashmiNastaleeq-Regular.ttf</code> chunein.</li>
+    <li><b>Apply</b> dabayein → apna phone model chunein (Infinix / Tecno,
+      Samsung, Xiaomi, Oppo…) → zFont ki hidayat follow karein.</li>
+    <li><b>“Failed to copy font” aa jaye?</b> zFont → <b>Settings</b> tab →
+      <b>File handler / File method</b> → <b>SAF</b> (ya “Legacy file”) chunein —
+      phir <b>zFile ya Shizuku ki zaroorat nahi</b> padti. Us ke baad Apply dobara
+      dabayein aur picker mein phone ka font folder chunein.</li>
   </ol>
 
-  <h3>“Mere phone par na folder hai na kuch” — app khud banati hai</h3>
+  <h3>3 · Rooted phone</h3>
   <p>
-    Jis phone par kabhi koi font download/apply nahi hua, wahan
-    <code>MagicFonts</code> ka folder hota hi nahi. App ab woh khud banati hai:
+    Magisk / KernelSU / APatch par systemless module asli tabdeeli karta hai:
+    module ke andar <code>system/fonts/NotoNastaliqUrdu-Regular.ttf</code> ki
+    jagah yeh font rakh kar flash karein, phir reboot. Us ke baad poore phone par
+    Urdu Hashmi Nastaleeq mein.
   </p>
-  <ol>
-    <li>App → bara button → picker mein <b>Android → data</b> (ya
-      <code>com.transsion.magicfont → files</code>) chun kar <b>Use this folder</b>.</li>
-    <li>App ko koi font na mile to woh khud
-      <code>MagicFonts/download/fonts/en</code> bana kar us mein
-      <b>HashmiNastaleeq.ttf</b> rakh deti hai.</li>
-    <li>Hi Theme → menu → <b>My fonts</b> → naya font → <b>Apply</b>.</li>
-  </ol>
-  <p>
-    Aur ek aakhri tareeqa jo kabhi kabhi chalta hai: app ka button
-    <b>“Hi Theme mein font khol kar import karein”</b> — agar aap ke phone ka
-    theme app font file qabool karta hai to seedha wahan import ho jata hai.
-  </p>
+
   <blockquote>
-    <b>Seedha sach:</b> Android 11 se Google ne doosri app ke
-    <code>Android/data</code> folder par likhna band kar diya. Is liye agar phone
-    ka font engine apna folder khud na bana raha ho, aur theme app bhi font file
-    na leta ho, to <b>koi bhi app — zFont bhi nahi — bina root ya Shizuku ke
-    system font nahi laga sakti</b>. Aap ke apne screenshot mein zFont ne bhi
-    yahi kaha tha (“Failed to copy font… Shizuku”). Us soorat mein do pakke raste
-    bachte hain: <b>tasveer</b> (har phone par) aur <b>root + module</b>.
-  </blockquote>
-
-  <h3>“Mere phone par to koi font folder hi nahi” — pakka rasta</h3>
-  <p>
-    Aisa phone (stock Android, Pixel, ya jis par kabhi font nahi lagaya) ke paas
-    <b>font engine hi nahi</b> hota — na folder, na My fonts. Us par baghair root
-    <b>koi bhi app</b> system font nahi badal sakti: yeh Android ka rule hai.
-    Magar aap ka font phir bhi <b>har jagah</b> kaam kar sakta hai, do tareeqon se:
-  </p>
-  <ol>
-    <li><b>Tasveer bana kar share karein (har phone par 100% chalta hai):</b> app
-      → <b>“Share your text as image”</b> → Urdu likhein → colour (White / Cream /
-      Dark) → <b>Share image</b>. Text bilkul Hashmi Nastaleeq mein PNG banti hai —
-      WhatsApp, Instagram, Facebook, Canva, kahin bhi. Phone ka font chhune ki
-      zaroorat hi nahi.</li>
-    <li><b>Root ho to asli system-wide:</b> app → <b>Set up system font</b> → ek
-      tap par module install (Magisk / KernelSU / APatch) → reboot. Us ke baad
-      poore phone par Urdu Hashmi Nastaleeq mein.</li>
-  </ol>
-  <p>
-    Aur agar aap ka phone Infinix/Tecno/itel/Xiaomi jaisa hai (font engine
-    maujood), to upar wala <b>folder</b> rasta bhi chalega — app apni file add
-    karti hai, aap ka purana font bacha rehta hai.
-  </p>
-
-  <h3>Kaun sa phone, kaun sa rasta</h3>
-  <p>
-    Android har phone par ek jaisa nahi chalta. App mein
-    <b>“Check what this phone can do”</b> ka button bilkul yahi batata hai ke aap
-    ke phone par kya mumkin hai. Aam tor par:
-  </p>
-  <table>
-    <tr><th>Phone</th><th>Kya hota hai</th></tr>
-    <tr><td><b>Infinix / Tecno / itel</b></td><td>Apna font folder + My fonts —
-      app file wahan rakh deti hai, phir My fonts se Apply.
-      <b>Koi doosri app nahi.</b> Aap ka mojooda font (jaise Milkota) bacha rehta
-      hai.</td></tr>
-    <tr><td><b>Xiaomi / Redmi</b></td><td>Themes → Fonts — wahan aksar sirf store
-      ke fonts aate hain; import ka option ho to try karein, warna file apps mein
-      istemal karein.</td></tr>
-    <tr><td><b>Samsung</b></td><td>Settings → Display → Font size and style —
-      sirf store ke fonts (Samsung apni signature ke baghair font install nahi
-      karta).</td></tr>
-    <tr><td><b>Oppo / Realme / Vivo / OnePlus</b></td><td>Display → Font — store ke
-      fonts; apni file aksar nahi lagti.</td></tr>
-    <tr><td><b>Stock Android (Pixel, Motorola, Nokia)</b></td><td>Koi font engine
-      nahi hota. <b>Bina root system font badalna mumkin nahi.</b> Font phir bhi
-      kaam ka hai: app mein preview, aur <code>.ttf</code> kisi bhi app (Canva,
-      Word, video editor) mein.</td></tr>
-    <tr><td><b>Rooted (Magisk / KernelSU)</b></td><td>App ek Magisk module banati
-      hai jo system ka Urdu font asli mein replace karta hai — poore phone
-      par.</td></tr>
-  </table>
-
-  <h2>Android — manual</h2>
-  <ol>
-    <li>Play Store se <b>zFont 3</b> ya koi bhi font-installer app lein.</li>
-    <li>TTF ko <b>zFont → Fonts → Add / Local</b> se import karein.</li>
-    <li>App ke hidayat ke mutabiq font apply karein (kuch phones par root ya app-specific support chahiye hota hai).</li>
-  </ol>
-  <blockquote>
-    Android par sirf kuch apps (jaise Instagram stickers, Canva, ya koi app jo apna font load karta ho) hi system font change kar sakte hain. Browser mein Urdu text ke liye font ki zaroorat nahi — Android ka apna Nastaliq (Noto Nastaliq Urdu) pehle se hota hai.
+    <b>Imaandari se:</b> stock Android (Pixel, Motorola, Nokia) par font engine
+    hota hi nahi — wahan bina root koi rasta nahi, aur duniya ki koi app isay
+    badal nahi sakti. Wahan font phir bhi kaam ka hai: Word, Canva, InShot,
+    PicsArt aur websites (WOFF2) mein.
   </blockquote>
 
   <h2>iPhone / iPad</h2>

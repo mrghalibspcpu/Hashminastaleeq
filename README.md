@@ -391,51 +391,33 @@ code under **MIT** (`LICENSE`), provenance and the one caveat in `NOTICE.md`.
 
 ---
 
-## 12. Android app (`android/`)
+## 12. Android par kaise lagaayein
 
-Phone par font kaise dekhein aur lagaayein — is ke liye chhoti si app:
+Android system font read-only partition par rakhta hai, is liye **koi aam app
+poore phone ka font khud nahi badal sakti**. Bina root sirf do cheezein chalti
+hain — phone ka apna font engine (uska folder ya store) ya koi installer app.
+Isi liye is repo mein koi Android app shamil nahi: font file hi kaafi hai.
 
-**[APK download](https://github.com/mrghalibspcpu/Hashminastaleeq/releases/download/android-latest/HashmiNastaleeq.apk)** (32 MB) ·
-source: [`android/`](android/) · CI: [`.github/workflows/android.yml`](.github/workflows/android.yml)
+**Font file:**
+[`fonts/HashmiNastaleeq-Regular.ttf`](fonts/HashmiNastaleeq-Regular.ttf) (26.9 MB)
 
-App kya karti hai:
+1. **Phone ka apna font screen** — Settings → Display → Font (Samsung, Xiaomi,
+   Realme, Oppo, Vivo) ya Theme app → Fonts. Agar wahan **“+ / Add font /
+   Import”** ka option hai to yeh `.ttf` chunein aur **Apply**.
+2. **zFont se** — zFont → **Downloads** → **+** → **Add file** → yeh `.ttf` →
+   **Apply** → apna phone model chunein. Agar zFont “Failed to copy font” kahe
+   aur zFile/Shizuku maange, to zFont ke **Settings** tab mein **File handler**
+   ko **SAF** (ya “Legacy file”) par set karein — us ke baad bina extra app kaam
+   ho jata hai.
+3. **Rooted phone (Magisk / KernelSU / APatch)** — system Urdu font
+   (`system/fonts/NotoNastaliqUrdu-Regular.ttf`) ki jagah yeh `.ttf` rakhne wala
+   systemless module asli system-wide change karta hai.
+4. **Kuch bhi na chale** — font phir bhi kaam ka hai: Word, Canva, InShot,
+   PicsArt, video editors aur websites (WOFF2) mein istemal karein.
 
-- **Ek tap — “Apply on this phone”** (app ka sab se upar wala button): font
-  khud Downloads mein save hota hai aur seedha **zFont** khul jata hai (package
-  par aim, koi chooser nahi) — wahan sirf **Apply** dabana hai; zFont na ho to
-  wohi tap folder route khol deta hai,
-- **Ek app, koi doosri app nahi** (Infinix / Tecno / itel): app khud phone ke font
-  folder mein **apni alag file add** karti hai (mojooda font, jaise Milkota/Jameel
-  Noori, ko chhooti nahi) — zFont ko jo kaam zFile/Shizuku ke baghair
-  nahi hota woh yahan SAF se ho jata hai; picker khud khulta hai aur naya file
-  khud likh diya jata hai — phone ka apna font
-  screen jo fonts download karta hai, unhein
-  `Android/data/com.transsion.magicfont/files/MagicFonts/download/fonts/en` mein
-  rakhta hai. App us folder ko Android ke apne folder picker se khol kar aap ke
-  download kiye font ki jagah **Hashmi Nastaleeq** likh deti hai (asli file ka
-  backup app ke andar), phir **My fonts → Apply** — **na root, na zFont**,
-- **“Add to phone fonts (no root)”** — font ko Downloads mein save karke
-  seedha phone ke font screen par le jati hai (Xiaomi *Themes → Fonts*,
-  Realme/Oppo/Vivo *Display → Font*, aur woh phones jahan “+” file browser
-  kholta hai); wahan “+” tile se file chun kar apply,
-- apna Urdu text **Hashmi Nastaleeq** mein preview (size slider + samples),
-- `.ttf` ko **Downloads** mein save karna aur doosri apps ke sath share karna,
-- **“Share your text as image”** — Urdu likhein, Hashmi Nastaleeq mein PNG ban
-  kar share/save; **har phone par chalta hai** (font engine ya root ki zaroorat
-  nahi),
-- **“Check what this phone can do”** — is phone par kaun sa rasta chalta hai
-  (font folder / store / installer app / root) aur ek saaf verdict,
-- **rooted phone**: ek tap par **Magisk module** banati hai jo Android ka system
-  Urdu (Nastaliq) font replace kar deta hai — reboot ke baad poore phone par.
-
-**Imaandaar baat:** Android system fonts read-only partition mein hote hain, is
-liye **koi aam app unhein khud replace nahi kar sakti**. Bina root jo kaam karta
-hai woh sirf do cheezein hain: phone ka apna font engine (uska folder ya store) —
-jise yeh app seedha istemal karti hai — ya koi installer app (zFont). Root ke
-sath Magisk module asli system-wide replacement karta hai.
-
-APK GitHub Actions se banti hai (JDK 17 + Android SDK), is liye har change par
-nayi build automatically release `android-latest` mein aa jati hai.
+> Imaandari se: stock Android (Pixel, Motorola, Nokia) par na font engine hota
+> hai na allow karta hai — wahan bina root koi rasta nahi, aur koi app isay badal
+> nahi sakti.
 
 ---
 
