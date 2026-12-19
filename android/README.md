@@ -4,6 +4,12 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
+**Version 1.9** — **“Share your text as image”**: Urdu likhein, tasveer (PNG) ban
+kar WhatsApp/Instagram par share ya gallery mein save — **har phone par chalti
+hai**, font engine ho ya na ho, root ho ya na ho. Rooted phones par module ab
+**ek tap** mein install hota hai (Magisk / KernelSU / APatch) aur reboot ka
+option aata hai.
+
 **Version 1.8** — **“Check what this phone can do”**: app probe karti hai ke is
 phone par kaun sa rasta maujood hai (font folder / store / installer / root) aur
 seedha ek verdict deti hai — stock Android par wohi sach kehta hai ke baghair
@@ -44,6 +50,7 @@ mein aa jati hai (workflow: `.github/workflows/android.yml`).
 |---|---|
 | Home (sab se upar) | **“Apply on this phone”** — ek tap: phone ka font folder ho to wahan seedha likhna, warna zFont handover, warna font list |
 | Home | apna Urdu text Hashmi Nastaleeq mein likhein/dekhein, size slider, 3 sample buttons |
+| Home → **Share your text as image** | Urdu text Hashmi Nastaleeq mein PNG — White/Cream/Dark, share ya gallery mein save |
 | Home → Export | `.ttf` ko **Downloads** mein save, ya `Share` se kisi bhi app (Canva, Word, WhatsApp) ko bhejna |
 | Home → **Advanced: direct apply** | Infinix/Tecno/itel: phone ka font folder chun kar us mein font likh deti hai (asli file ka backup, “Restore” se wapas) — phir My fonts apply karta hai |
 | Home → **Add to phone fonts (no root)** | font ko Downloads mein save karta hai, steps dikhata hai, aur seedha phone ke font screen par le jata hai |

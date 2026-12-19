@@ -102,6 +102,10 @@ class MainActivity : AppCompatActivity() {
             exportToDownloads()
         }
 
+        findViewById<MaterialButton>(R.id.btnImage).setOnClickListener {
+            startActivity(Intent(this, ShareImageActivity::class.java))
+        }
+
         findViewById<MaterialButton>(R.id.btnShare).setOnClickListener {
             shareFont()
         }
