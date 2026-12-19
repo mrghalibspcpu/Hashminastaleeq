@@ -115,6 +115,34 @@
     aap ke phone ka asli folder structure pata chal jata hai.
   </p>
 
+  <h3>“Mere phone par na folder hai na kuch” — app khud banati hai</h3>
+  <p>
+    Jis phone par kabhi koi font download/apply nahi hua, wahan
+    <code>MagicFonts</code> ka folder hota hi nahi. App ab woh khud banati hai:
+  </p>
+  <ol>
+    <li>App → bara button → picker mein <b>Android → data</b> (ya
+      <code>com.transsion.magicfont → files</code>) chun kar <b>Use this folder</b>.</li>
+    <li>App ko koi font na mile to woh khud
+      <code>MagicFonts/download/fonts/en</code> bana kar us mein
+      <b>HashmiNastaleeq.ttf</b> rakh deti hai.</li>
+    <li>Hi Theme → menu → <b>My fonts</b> → naya font → <b>Apply</b>.</li>
+  </ol>
+  <p>
+    Aur ek aakhri tareeqa jo kabhi kabhi chalta hai: app ka button
+    <b>“Hi Theme mein font khol kar import karein”</b> — agar aap ke phone ka
+    theme app font file qabool karta hai to seedha wahan import ho jata hai.
+  </p>
+  <blockquote>
+    <b>Seedha sach:</b> Android 11 se Google ne doosri app ke
+    <code>Android/data</code> folder par likhna band kar diya. Is liye agar phone
+    ka font engine apna folder khud na bana raha ho, aur theme app bhi font file
+    na leta ho, to <b>koi bhi app — zFont bhi nahi — bina root ya Shizuku ke
+    system font nahi laga sakti</b>. Aap ke apne screenshot mein zFont ne bhi
+    yahi kaha tha (“Failed to copy font… Shizuku”). Us soorat mein do pakke raste
+    bachte hain: <b>tasveer</b> (har phone par) aur <b>root + module</b>.
+  </blockquote>
+
   <h3>“Mere phone par to koi font folder hi nahi” — pakka rasta</h3>
   <p>
     Aisa phone (stock Android, Pixel, ya jis par kabhi font nahi lagaya) ke paas

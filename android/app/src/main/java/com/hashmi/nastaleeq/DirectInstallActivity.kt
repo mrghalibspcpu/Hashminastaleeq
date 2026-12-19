@@ -46,6 +46,14 @@ class DirectInstallActivity : AppCompatActivity() {
 
         // Where the Transsion (Infinix/Tecno/itel) font engine keeps its fonts.
         // Widest first — we search inside whatever the user picks.
+        val THEME_APPS = listOf(
+            "com.transsion.magicfont",
+            "com.transsion.hithemes",
+            "com.transsion.theme",
+            "com.transsion.font",
+            "com.android.thememanager"
+        )
+
         val CANDIDATES = listOf(
             "primary:Android/data/com.transsion.magicfont/files/MagicFonts",
             "primary:Android/data/com.transsion.magicfont/files",
@@ -100,6 +108,7 @@ class DirectInstallActivity : AppCompatActivity() {
             if (!FontPickerHelper.open(this)) toast(getString(R.string.no_font_screen))
         }
         btnReport.setOnClickListener { shareReport() }
+        findViewById<MaterialButton>(R.id.btnThemeFont).setOnClickListener { openWithThemeApp() }
         btnRestore.setOnClickListener { restoreOriginal() }
 
         prefs().getString(KEY_TREE, null)?.let { saved ->
@@ -166,6 +175,14 @@ class DirectInstallActivity : AppCompatActivity() {
 
         if (folders.isEmpty()) {
             status.append("\n\n" + getString(R.string.direct_empty))
+            // No fonts yet — maybe the engine has never written here. Build the
+            // folder tree it expects and drop our file in.
+            list.addView(MaterialButton(this).apply {
+                text = getString(R.string.direct_create)
+                isAllCaps = false
+                textSize = 13f
+                setOnClickListener { createTree(root) }
+            })
             return
         }
 
@@ -210,6 +227,89 @@ class DirectInstallActivity : AppCompatActivity() {
             folders.maxByOrNull { it.fonts.size }?.let { addNew(it.dir) }
         }
     }
+
+    /**
+     * Creates MagicFonts/download/fonts/en under whatever folder was granted and
+     * writes the font there. This is the shot a phone gets when nobody ever
+     * downloaded a font, so the folder does not exist yet.
+     */
+    private fun createTree(root: DocumentFile) {
+        val name = root.name?.lowercase().orEmpty()
+        val path = when {
+            name == "android" || name == "data" ->
+                listOf("com.transsion.magicfont", "files", "MagicFonts", "download", "fonts", "en")
+            name == "files" ->
+                listOf("MagicFonts", "download", "fonts", "en")
+            name == "magicfonts" ->
+                listOf("download", "fonts", "en")
+            name == "fonts" ->
+                listOf("en")
+            name == "en" -> emptyList()
+            else -> listOf("MagicFonts", "download", "fonts", "en")
+        }
+        try {
+            var dir = root
+            for (part in path) {
+                dir = dir.findFile(part) ?: dir.createDirectory(part) ?: run {
+                    toast(getString(R.string.direct_create_failed, part))
+                    return
+                }
+            }
+            addNew(dir)
+            scan()
+        } catch (e: Exception) {
+            toast(getString(R.string.direct_create_failed, e.message ?: "error"))
+        }
+    }
+
+    /**
+     * Last idea worth trying without root: hand the .ttf to the phone's own theme
+     * app and let it import it. Some builds accept a font this way, some do not —
+     * the app says so instead of pretending.
+     */
+    private fun openWithThemeApp() {
+        val uri = try {
+            sharedFontUri()
+        } catch (e: Exception) {
+            toast("Font share failed: ${e.message}")
+            return
+        }
+        var opened = false
+        for (pkg in THEME_APPS) {
+            val view = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "font/ttf")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                setPackage(pkg)
+            }
+            if (view.resolveActivity(packageManager) != null) {
+                startActivity(view)
+                opened = true
+                break
+            }
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "font/ttf"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                setPackage(pkg)
+            }
+            if (send.resolveActivity(packageManager) != null) {
+                startActivity(send)
+                opened = true
+                break
+            }
+        }
+        if (!opened) toast(getString(R.string.direct_theme_no))
+    }
+
+    private fun sharedFontUri() = FileProvider.getUriForFile(
+        this, "$packageName.files", File(cacheDir, "share").apply { mkdirs() }.let { dir ->
+            File(dir, "HashmiNastaleeq-Regular.ttf").also { file ->
+                if (!file.exists()) {
+                    FileOutputStream(file).use { out -> assets.open(fontAsset).use { it.copyTo(out) } }
+                }
+            }
+        }
+    )
 
     /** DocumentFile has no tree walk, and the trees here are small. */
     private fun walk(

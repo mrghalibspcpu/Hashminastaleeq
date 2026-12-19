@@ -4,6 +4,10 @@ Ek chhoti native app (Kotlin, Material 3) jo Urdu text ko **Hashmi Nastaleeq**
 mein dikhati hai, font file export/share karti hai, aur rooted phone par system
 Urdu font replace karne ke liye **Magisk module** bana deti hai.
 
+**Version 1.10** — agar granted folder khaali ho to app khud
+`MagicFonts/download/fonts/en` bana kar font wahan rakhti hai, aur ek button
+phone ke theme app mein font import karne ki koshish karta hai.
+
 **Version 1.9** — **“Share your text as image”**: Urdu likhein, tasveer (PNG) ban
 kar WhatsApp/Instagram par share ya gallery mein save — **har phone par chalti
 hai**, font engine ho ya na ho, root ho ya na ho. Rooted phones par module ab
