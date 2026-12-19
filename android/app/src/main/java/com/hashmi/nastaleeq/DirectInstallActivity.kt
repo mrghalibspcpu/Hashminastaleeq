@@ -57,9 +57,7 @@ class DirectInstallActivity : AppCompatActivity() {
 
     private val fontAsset = "fonts/HashmiNastaleeq-Regular.ttf"
 
-    private class Folder(val path: String, val dir: DocumentFile, val fonts: List<DocumentFile>) {
-        val newest: Long get() = fonts.maxOf { it.lastModified() }
-    }
+    private class Folder(val path: String, val dir: DocumentFile, val fonts: List<DocumentFile>)
 
     private lateinit var status: TextView
     private lateinit var list: LinearLayout
@@ -193,7 +191,7 @@ class DirectInstallActivity : AppCompatActivity() {
                 setOnClickListener { addNew(folder.dir) }
             })
 
-            list.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonTextButtonStyle).apply {
+            list.addView(MaterialButton(this, null, android.R.attr.borderlessButtonStyle).apply {
                 text = getString(R.string.direct_replace_hint)
                 isAllCaps = false
                 textSize = 12f
