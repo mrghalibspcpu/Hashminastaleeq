@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FBFBFC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/share_image_title"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#0E745C" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/share_image_lead"
+            android:textSize="13sp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="#3A3F4C" />
+
+        <EditText
+            android:id="@+id/shareText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:minLines="4"
+            android:gravity="top|right"
+            android:textDirection="rtl"
+            android:textAlignment="viewStart"
+            android:hint="@string/share_image_hint"
+            android:padding="18dp"
+            android:background="#FFFFFF"
+            android:inputType="textMultiLine"
+            android:importantForAutofill="no"
+            android:textSize="26sp"
+            android:lineSpacingExtra="8dp"
+            android:text="@string/sample_default" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWhite"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:textSize="12sp"
+                android:text="@string/image_theme_white" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCream"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:textSize="12sp"
+                android:text="@string/image_theme_cream" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDark"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:textSize="12sp"
+                android:text="@string/image_theme_dark" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareImage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/image_share" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveImage"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/image_save" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/share_image_note"
+            android:textSize="12sp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="#6B7080" />
+
+    </LinearLayout>
+</ScrollView>

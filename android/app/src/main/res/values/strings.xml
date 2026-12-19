@@ -34,7 +34,7 @@
     <string name="ok">Done</string>
     <string name="exported">Font saved to Downloads</string>
     <string name="module_ready">Module saved — open it with the Magisk app</string>
-      <string name="steps_root">1. Tap “Create Magisk module” and save or share the zip.\n2. Open the Magisk app → Modules → Install from storage.\n3. Pick hashmi-nastaleeq-magisk.zip, flash it, then reboot.\n4. Urdu text everywhere on the phone now uses Hashmi Nastaleeq.\n\nTo undo: remove the module in Magisk and reboot.\n\nTip: take a screenshot of your home screen before and after — it is the easiest way to see the change.</string>
+      <string name="steps_root">1. Tap “Create Magisk module” — on Magisk, KernelSU or APatch the module installs by itself.\n2. Reboot (the app offers it).\n3. Bas — poore phone par Urdu Hashmi Nastaleeq mein: settings, WhatsApp, har app.\n\nUndo: root manager mein module hata kar reboot.\n\nTip: reboot se pehle home screen ka screenshot le lein — farq turant nazar aata hai.</string>
     <string name="steps_noroot">Every phone is different. Read the middle tile of “My Fonts” first:\n\n• If it is a “+” or “Add font” that opens a file browser, that phone accepts a local .ttf — tap “Add to phone fonts”, then “Open font settings”, pick HashmiNastaleeq-Regular.ttf and apply.\n\n• If it is a “More” tile that opens a font store (Infinix, Tecno, itel, many Realme/Oppo units), the phone only installs fonts from that store. Use a font installer app — the same way your previous font was installed: tap “Send to zFont”, then in zFont open My Fonts → Import / Add local font → pick HashmiNastaleeq-Regular.ttf → Apply. Our app only hands the file over; it cannot install it for you there.\n\n• Rooted phone (Magisk): use “Create Magisk module” above — that one really replaces the system Urdu font.\n\nHonest note: Android gives no ordinary app the right to set the system font. Anything that works without root is either the phone maker’s own font store or an installer app that uses its own trick.</string>
 
     <!-- Direct apply (Infinix / Tecno / itel) -->
@@ -89,4 +89,25 @@
     <string name="check_no">✘</string>
     <string name="check_maybe">·</string>
     <string name="check_verdict">Sab se behtar rasta: %1$s</string>
+    <!-- Share as image (works on every phone) -->
+    <string name="share_image_title">Share as image</string>
+    <string name="share_image_lead">Aap ka text Hashmi Nastaleeq mein, tasveer ki shakl mein — WhatsApp, Instagram, Facebook, kahin bhi. Is ke liye phone ka font badalna zaroori nahi, is liye yeh har phone par chalta hai.</string>
+    <string name="share_image_hint">Yahan Urdu likhein…</string>
+    <string name="image_theme_white">White</string>
+    <string name="image_theme_cream">Cream</string>
+    <string name="image_theme_dark">Dark</string>
+    <string name="image_share">Share image</string>
+    <string name="image_save">Save to gallery</string>
+    <string name="image_saved">Picture saved</string>
+    <string name="share_image_note">Tasveer app ke andar banti hai (phone ka font istemal nahi hota), is liye har Android par ek jaisi nazar aati hai.</string>
+    <string name="image_footer">Hashmi Nastaleeq · by Syed Sakhir Hashmi</string>
+    <string name="btn_image">Share your text as image</string>
+
+    <!-- Root module -->
+    <string name="root_yes_manager">Root mila: %1$s. Neeche se module ek tap mein install ho jayega, phir reboot.</string>
+    <string name="module_installed_title">Module install ho gaya</string>
+    <string name="module_installed_body">Hashmi Nastaleeq ka system module install ho gaya hai.\n\nAb reboot karein — us ke baad poore phone par Urdu Hashmi Nastaleeq mein hoga (settings, WhatsApp, har app).\n\nWapas default chahiye? Root manager (Magisk/KernelSU/APatch) mein module hata kar reboot kar dein.</string>
+    <string name="module_failed_title">Module khud install nahi ho saka</string>
+    <string name="module_failed_body">Root manager ne jawab nahi diya. Neeche “Share module” se zip root manager ko bhej dein aur wahan se install karein.\n\nJawab: %1$s</string>
+    <string name="reboot_now">Abhi reboot karein</string>
 </resources>
