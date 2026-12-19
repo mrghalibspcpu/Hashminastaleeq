@@ -63,16 +63,16 @@ class ShareImageActivity : AppCompatActivity() {
         val cream = findViewById<MaterialButton>(R.id.btnCream)
         val dark = findViewById<MaterialButton>(R.id.btnDark)
 
-        white.setOnClickListener { setTheme(0) }
-        cream.setOnClickListener { setTheme(1) }
-        dark.setOnClickListener { setTheme(2) }
-        setTheme(0)
+        white.setOnClickListener { applyTheme(0) }
+        cream.setOnClickListener { applyTheme(1) }
+        dark.setOnClickListener { applyTheme(2) }
+        applyTheme(0)
 
         findViewById<MaterialButton>(R.id.btnShareImage).setOnClickListener { shareImage() }
         findViewById<MaterialButton>(R.id.btnSaveImage).setOnClickListener { saveImage() }
     }
 
-    private fun setTheme(index: Int) {
+    private fun applyTheme(index: Int) {
         theme = index
         val t = themes[index]
         input.setBackgroundColor(t.bg)
@@ -83,7 +83,8 @@ class ShareImageActivity : AppCompatActivity() {
     /** Draws the text with our own typeface — no system font involved. */
     private fun render(): Bitmap {
         val t = themes[theme]
-        val text = input.text?.toString()?.trim().ifNullOrBlank { getString(R.string.sample_default) }
+        val typed = input.text?.toString()?.trim()
+        val text = if (typed.isNullOrBlank()) getString(R.string.sample_default) else typed
 
         val paint = TextPaint().apply {
             typeface = this@ShareImageActivity.typeface
@@ -181,7 +182,4 @@ class ShareImageActivity : AppCompatActivity() {
     }
 
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
-
-    private fun String?.ifNullOrBlank(fallback: String): String =
-        if (this == null || this.isBlank()) fallback else this
 }
