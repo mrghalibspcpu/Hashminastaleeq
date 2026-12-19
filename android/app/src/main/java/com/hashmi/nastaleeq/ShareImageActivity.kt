@@ -59,6 +59,15 @@ class ShareImageActivity : AppCompatActivity() {
         input.typeface = typeface
         input.textDirection = EditText.TEXT_DIRECTION_RTL
 
+        // Shared text from WhatsApp / Chrome / any app lands here ready to draw.
+        if (intent?.action == Intent.ACTION_SEND && intent.type?.startsWith("text/") == true) {
+            val shared = intent.getStringExtra(Intent.EXTRA_TEXT)
+            if (!shared.isNullOrBlank()) {
+                input.setText(shared)
+                input.setSelection(input.text.length)
+            }
+        }
+
         val white = findViewById<MaterialButton>(R.id.btnWhite)
         val cream = findViewById<MaterialButton>(R.id.btnCream)
         val dark = findViewById<MaterialButton>(R.id.btnDark)
