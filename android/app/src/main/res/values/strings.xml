@@ -38,12 +38,12 @@
     <string name="steps_noroot">Every phone is different. Read the middle tile of “My Fonts” first:\n\n• If it is a “+” or “Add font” that opens a file browser, that phone accepts a local .ttf — tap “Add to phone fonts”, then “Open font settings”, pick HashmiNastaleeq-Regular.ttf and apply.\n\n• If it is a “More” tile that opens a font store (Infinix, Tecno, itel, many Realme/Oppo units), the phone only installs fonts from that store. Use a font installer app — the same way your previous font was installed: tap “Send to zFont”, then in zFont open My Fonts → Import / Add local font → pick HashmiNastaleeq-Regular.ttf → Apply. Our app only hands the file over; it cannot install it for you there.\n\n• Rooted phone (Magisk): use “Create Magisk module” above — that one really replaces the system Urdu font.\n\nHonest note: Android gives no ordinary app the right to set the system font. Anything that works without root is either the phone maker’s own font store or an installer app that uses its own trick.</string>
 
     <!-- Direct apply (Infinix / Tecno / itel) -->
-    <string name="btn_direct">Direct install — koi doosri app nahi (Infinix / Tecno)</string>
-    <string name="direct_title">Direct install</string>
-    <string name="direct_lead">App apni file phone ke apne font folder mein rakhti hai, phir phone ka My fonts usay laga deta hai. Aap ka mojooda font (jaise Milkota) waisa hi rehta hai — hum usay chhoote nahi, sirf apni alag file rakhte hain.</string>
+    <string name="btn_direct">Install into my phone font folder</string>
+    <string name="direct_title">Install into the phone font folder</string>
+    <string name="direct_lead">Har brand ka font screen apna folder istemal karta hai. App usi folder mein sirf apni alag file rakhti hai (aap ka mojooda font chhoota nahi), phir phone ka font screen usay dikha sakta hai. Folder ka pata ho to seedha chun lein; na ho to app “Check what this phone can do” se pata kar leti hai.</string>
     <string name="direct_step1">1 · Koi naya font download karne ki zaroorat nahi. Agar folder mein pehle se ek font hai (Milkota, ya jo bhi aap ne kabhi lagaya), bas usi ka folder chun lein.</string>
     <string name="direct_open_theme">Open the phone font screen</string>
-    <string name="direct_step2">2 · “Select the folders” dabayein. Picker mein: Internal storage → Android → data → com.transsion.magicfont → files → MagicFonts → <b>Use this folder</b> → Allow. (Agar Android/data na khule, to jo folder aap chun sakein — app khud andar tak dhoond leti hai.)</string>
+    <string name="direct_step2">2 · “Select the folders” dabayein aur apne phone ka font folder chunein. Misaal: Tecno/Infinix → Android/data/com.transsion.magicfont/files/MagicFonts; Xiaomi → MIUI/theme; Samsung → SamsungFonts; Oppo/Realme/Vivo → app ka font folder. Pata na ho to koi bhi folder chun lein — app khud MagicFonts wala structure bana deti hai. <b>Use this folder</b> → Allow.</string>
     <string name="direct_pick_folder">Select the folders</string>
     <string name="direct_no_folder">No folder chosen yet. Tap “Select the folders”.</string>
     <string name="direct_folder">Checked: %1$s\n\nApp ne neeche har woh folder dikhaya hai jahan fonts milte hain.</string>

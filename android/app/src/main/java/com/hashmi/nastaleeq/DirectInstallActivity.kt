@@ -245,7 +245,9 @@ class DirectInstallActivity : AppCompatActivity() {
             name == "fonts" ->
                 listOf("en")
             name == "en" -> emptyList()
-            else -> listOf("MagicFonts", "download", "fonts", "en")
+            // Other brands keep their own layout; the safe move there is to put
+            // the file straight into the folder the user picked.
+            else -> if (transsion()) listOf("MagicFonts", "download", "fonts", "en") else emptyList()
         }
         try {
             var dir = root
@@ -310,6 +312,17 @@ class DirectInstallActivity : AppCompatActivity() {
             }
         }
     )
+
+    private fun transsion(): Boolean = listOf(
+        "com.transsion.magicfont", "com.transsion.hithemes", "com.transsion.theme", "com.transsion.font"
+    ).any {
+        try {
+            packageManager.getPackageInfo(it, 0)
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
 
     /** DocumentFile has no tree walk, and the trees here are small. */
     private fun walk(

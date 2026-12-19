@@ -30,8 +30,15 @@
 
         <activity
             android:name=".ShareImageActivity"
-            android:exported="false"
-            android:label="@string/share_image_title" />
+            android:exported="true"
+            android:label="@string/share_image_title">
+            <!-- Share text from any app: it comes back as a Hashmi Nastaleeq image. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".DirectInstallActivity"
