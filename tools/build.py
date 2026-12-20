@@ -29,6 +29,7 @@ from fontTools.misc.arrayTools import unionRect
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hashmi_engine import ContourPen, Qalam, reauthor_glyph  # noqa: E402
+import refs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -508,6 +509,7 @@ def main(argv=None):
     CONFIG["keep_vertical_metrics"] = bool(args.keep_vertical_metrics)
     CONFIG["pen"] = {"spacing": args.spacing, "tol": args.tol, "sigma": args.sigma}
 
+    refs.need(CONFIG["reference"])
     reference = CONFIG["reference"]
     out_ttf = CONFIG["out_ttf"]
     out_woff2 = CONFIG["out_woff2"]

@@ -193,11 +193,18 @@
 
   <section id="check">
     <h2>Check it yourself</h2>
-    <p>Everything below runs on a laptop; no accounts, no downloads beyond this repository.</p>
+    <p>
+      Everything below runs on a laptop: no accounts, no service, no network. Both
+      checks read the reference face as well as ours, and the reference face is
+      <b>not</b> shipped here — it belongs to its own authors. Put your own copy of
+      <code>Jameel Noori Nastaleeq Regular.ttf</code> at the repository root (the
+      <code>REFERENCE-FONTS.md</code> file in the repository lists it, with its
+      sha256), then run the commands.
+    </p>
     <pre><code>git clone https://github.com/mrghalibspcpu/Hashminastaleeq
 cd Hashminastaleeq
 pip install fonttools
-python3 tools/provenance.py        # ~25 s, prints all three comparisons</code></pre>
+python3 tools/provenance.py        # ~25 s, prints all four comparisons</code></pre>
     <p>One glyph, by hand, if you prefer:</p>
     <pre><code>python3 - &lt;&lt;'PY'
 from fontTools.ttLib import TTFont

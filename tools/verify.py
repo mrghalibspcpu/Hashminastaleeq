@@ -8,6 +8,7 @@ import uharfbuzz as hb
 
 sys.path.insert(0, "tools")
 from render import render_text
+import refs
 
 REF = "Jameel Noori Nastaleeq Regular.ttf"
 NEW = "fonts/HashmiNastaleeq-Regular.ttf"
@@ -35,6 +36,7 @@ def shapes(font_path, text):
 
 
 def main():
+    refs.need(os.path.join(refs.ROOT, REF))
     print("== structure ==")
     f = TTFont(NEW, recalcTimestamp=False)
     for tag in sorted(f.keys()):

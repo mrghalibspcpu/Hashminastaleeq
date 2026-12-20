@@ -32,6 +32,7 @@ import freetype
 
 from hashmi_engine import ContourPen, Qalam, reauthor_glyph
 import similarity as sim
+import refs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "Jameel Noori Nastaleeq Regular.ttf")
@@ -47,6 +48,7 @@ _BUILDER = None
 def ref_font():
     global _REF_FONT, _FT_REF
     if _REF_FONT is None:
+        refs.need(REF)
         _REF_FONT = TTFont(REF, lazy=True)
         _FT_REF = freetype.Face(REF)
         _FT_REF.set_pixel_sizes(0, EM)

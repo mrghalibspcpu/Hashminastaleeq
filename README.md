@@ -204,11 +204,20 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version --set`) |
 | `tools/tester_data.py` | tester data (samples, letters, glyph map) from a font's cmap |
 | `tools/provenance.py` | proof-of-origin numbers: identical outlines, names, tables, sha256 |
+| `tools/refs.py` | the one message a tool prints when a reference face is missing |
 | `tools/similarity.py --set latin` | the same measurement for a Latin face (`--ref-label/--new-label`) |
 | `tools/evidence.py --set latin` | compare / zoom / diff sheets for a Latin face |
 | `tools/specimen.py --set latin` | specimen sheet for a Latin face |
 | `tools/tester_data.py --latin` | tester data for a Latin face (samples + glyph map, no forms table) |
 | `tools/package.py` | the download bundle: every font, licence, CSS and checksums in one ZIP |
+
+**The reference faces are not in this repository.** *Jameel Noori Nastaleeq*,
+*Jameel Noori Nastaleeq Kasheeda*, *Al Qalam Quran Majeed Web* and the uploaded
+Helvetica package belong to their own authors and were removed on 2026-12-20;
+only the measurements taken against them are committed. `REFERENCE-FONTS.md`
+lists each file with its sha256, and every tool takes `--reference` / `--ref`, so
+a local copy anywhere on disk is enough to rebuild or re-measure. Without one the
+tools stop with a clear sentence instead of a traceback.
 
 `tools/build.py` takes `--keep-vertical-metrics` when the face is not Nastaleeq
 (the ascent/descent then come from the reference instead of the Nastaleeq
@@ -504,7 +513,7 @@ kerning — re-drawn by the same engine, on a 1000-unit grid.
 
 | | Hashmi Grotesk | The reference it tracks |
 |---|---|---|
-| File | `fonts/HashmiGrotesk-Regular.ttf` (64 KB) / `.woff2` (25 KB) | the TTF inside `helvetica-sans-serif-font.zip` (26 KB) |
+| File | `fonts/HashmiGrotesk-Regular.ttf` (64 KB) / `.woff2` (25 KB) | a 26 KB TTF, supplied locally — see `REFERENCE-FONTS.md` |
 | Glyphs / characters | 115 / 173 | 115 / 173 |
 | Units per em | 1,000 | 1,000 |
 | Outline points | **16,905** | 4,903 |
@@ -519,8 +528,9 @@ released under the SIL OFL, and the reference font is used only to measure — i
 is not part of what this project ships.
 
 ```bash
-# unpack the reference, then build
-unzip -o helvetica-sans-serif-font.zip -d /tmp/helv
+# the reference is not shipped: put your own copy of the 26 KB TTF at
+# /tmp/helv/Helvetica-BF6a1d3eb74f83d.ttf first (REFERENCE-FONTS.md has its
+# sha256), then build
 env PYTHONPATH=tools python3 tools/build.py \
   --reference "/tmp/helv/Helvetica-BF6a1d3eb74f83d.ttf" \
   --family "Hashmi Grotesk" --version "Version 1.000" \
@@ -611,10 +621,7 @@ Hashminastaleeq/
 │   ├── specimen_grotesk.png             ← Grotesk specimen sheet
 │   ├── build_report.json
 │   └── build_report_kasheeda.json
-├── Jameel Noori Nastaleeq Regular.ttf   ← reference (comparison only)
-├── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← Kasheeda reference (comparison only)
-├── Al Qalam Quran Majeed Web.ttf        ← Arabic reference (comparison only)
-├── helvetica-sans-serif-font.zip        ← Latin reference, as uploaded (comparison only)
+├── REFERENCE-FONTS.md                   ← the reference faces: not shipped, listed with sha256
 └── docs/downloads/Hashmi-Fonts.zip      ← the published bundle (built by tools/package.py)
 ```
 
