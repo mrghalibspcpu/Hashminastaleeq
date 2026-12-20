@@ -17,6 +17,8 @@ import zipfile
 
 from fontTools.ttLib import TTFont
 
+import refs
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FONTS = [
@@ -41,7 +43,7 @@ def resolve(path):
     if "#" not in path:
         return os.path.join(ROOT, path)
     archive, member = path.split("#", 1)
-    archive = os.path.join(ROOT, archive)
+    archive = refs.need(os.path.join(ROOT, archive))
     tmp = os.path.join(tempfile.gettempdir(), "hashmi-ref-" + os.path.basename(member))
     if not os.path.exists(tmp):
         with zipfile.ZipFile(archive) as zf:
@@ -139,7 +141,7 @@ def main():
         print(name)
         print("  reference:", ref_rel)
         print("  ours:     ", new_rel)
-        ref = stats(resolve(ref_rel))
+        ref = stats(refs.need(resolve(ref_rel)))
         new = stats(os.path.join(ROOT, new_rel))
         diff = compare(ref, new)
 

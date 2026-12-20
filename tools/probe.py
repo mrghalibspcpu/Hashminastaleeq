@@ -1,4 +1,5 @@
 """Probe: reference vs Hashmi-engine outline, side by side."""
+import os
 import sys
 import numpy as np
 from PIL import Image
@@ -6,6 +7,7 @@ from fontTools.ttLib import TTFont
 sys.path.insert(0, "tools")
 from hashmi_engine import ContourPen, flatten_contours, reauthor_glyph, Qalam
 from render import rasterize
+import refs
 
 
 def draw(contours, height=230, pad=16):
@@ -23,7 +25,8 @@ def draw(contours, height=230, pad=16):
 
 
 def main():
-    ttf = TTFont("Jameel Noori Nastaleeq Regular.ttf")
+    ref = refs.need(os.path.join(refs.ROOT, "Jameel Noori Nastaleeq Regular.ttf"))
+    ttf = TTFont(ref)
     cmap = ttf.getBestCmap()
     specs = sys.argv[1:] or ["U+0628", "U+0627", "U+0633", "U+062F", "U+0639", "U+06AF"]
     q = Qalam()

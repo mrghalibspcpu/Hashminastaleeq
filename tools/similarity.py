@@ -24,6 +24,8 @@ import uharfbuzz as hb
 
 import argparse
 
+import refs
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "Jameel Noori Nastaleeq Regular.ttf")
 NEW = os.path.join(ROOT, "fonts", "HashmiNastaleeq-Regular.ttf")
@@ -394,6 +396,7 @@ def main(argv=None):
         NEW = os.path.abspath(args.new)
     if args.out:
         OUT = os.path.abspath(args.out)
+    refs.need(REF)
     prefix = args.prefix
     os.makedirs(OUT, exist_ok=True)
     ref_cmap, new_cmap = cmap_of(REF), cmap_of(NEW)

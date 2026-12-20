@@ -32,7 +32,16 @@ The conditions are only these:
 | `tools/` | the font-authoring pipeline (Python) | **MIT** (`LICENSE`) |
 | `tester/` | the React preview app | **MIT** (`LICENSE`) |
 | `analysis/` | generated proof sheets | same as the code that made them |
-| `Jameel Noori Nastaleeq Regular.ttf`, `Jameel-Noori-Nastaleeq-Kasheeda.ttf`, `Al Qalam Quran Majeed Web.ttf`, `helvetica-sans-serif-font.zip` | the reference faces, **not** part of this project | belong to their own authors; used here only for side-by-side comparison |
+| `analysis/`, `REFERENCE-FONTS.md` | the measurements taken against the reference faces | same as the code that made them |
+
+The four reference faces those measurements were taken against — *Jameel Noori
+Nastaleeq*, *Jameel Noori Nastaleeq Kasheeda*, *Al Qalam Quran Majeed Web* and
+the uploaded Helvetica package — **are not distributed with this repository**.
+They belong to their own authors, were removed on 2026-12-20, and appear here by
+name only, for identification and comparison. `REFERENCE-FONTS.md` lists them
+with their sha256 and explains how to supply one locally if you want to re-run a
+measurement. No outline, table or glyph name from any of them is present in the
+Hashmi fonts.
 
 The font carries the same licence inside its `name` table (IDs 13 and 14), and
 `fsType` is 0 = *installable embedding*, so it may be installed and embedded in

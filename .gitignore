@@ -22,6 +22,14 @@ analysis/_b.png
 analysis/_*.png
 analysis/*.ttx
 
+# reference faces — not ours to redistribute, never committed
+# (see REFERENCE-FONTS.md; drop them here locally to re-run a measurement)
+Jameel Noori Nastaleeq Regular.ttf
+Jameel-Noori-Nastaleeq-Kasheeda.ttf
+Al Qalam Quran Majeed Web.ttf
+helvetica-sans-serif-font.zip
+Helvetica-*.ttf
+
 # editor / OS
 .DS_Store
 .idea/

@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ft_render
+import refs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "Jameel Noori Nastaleeq Regular.ttf")
@@ -206,6 +207,7 @@ def main(argv=None):
         NEW = os.path.abspath(args.new)
     if args.out:
         OUT = os.path.abspath(args.out)
+    refs.need(REF)
     TAG, REF_LABEL, NEW_LABEL = args.tag, args.ref_label, args.new_label
     os.makedirs(OUT, exist_ok=True)
     compare()
