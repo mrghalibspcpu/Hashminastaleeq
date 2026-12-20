@@ -224,5 +224,75 @@
       ],
       "only_in_ours_tables": []
     }
+  },
+  {
+    "name": "Hashmi Grotesk",
+    "reference": "helvetica-sans-serif-font.zip#Helvetica-BF6a1d3eb74f83d.ttf",
+    "ours": "fonts/HashmiGrotesk-Regular.ttf",
+    "reference_stats": {
+      "path": "/tmp/hashmi-ref-Helvetica-BF6a1d3eb74f83d.ttf",
+      "bytes": 26008,
+      "sha256": "21dbdee73e6c2a3960369b8812b027930f1991e60faa96724a9c8deaddcbf758",
+      "glyphs": 115,
+      "cmap": 173,
+      "points": 4903,
+      "contours": 169,
+      "tables": [
+        "FFTM",
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post"
+      ],
+      "upem": 1000
+    },
+    "our_stats": {
+      "path": "/home/user/Hashminastaleeq/fonts/HashmiGrotesk-Regular.ttf",
+      "bytes": 64340,
+      "sha256": "2851aaf44c4b64a4435d0a5725c289ea455e3ff658bcb26f8375be8de9c8d8b0",
+      "glyphs": 115,
+      "cmap": 173,
+      "points": 16905,
+      "contours": 168,
+      "tables": [
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post"
+      ],
+      "upem": 1000
+    },
+    "comparison": {
+      "shared_codepoints": 173,
+      "drawn_glyphs": 167,
+      "identical_outlines": 6,
+      "identical_drawn_outlines": 0,
+      "same_advance": 173,
+      "shared_glyph_names": 0,
+      "only_in_reference_tables": [
+        "FFTM"
+      ],
+      "only_in_ours_tables": []
+    }
   }
 ]

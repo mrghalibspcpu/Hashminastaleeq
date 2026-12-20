@@ -12,6 +12,8 @@ import argparse
 import hashlib
 import json
 import os
+import tempfile
+import zipfile
 
 from fontTools.ttLib import TTFont
 
@@ -24,9 +26,32 @@ FONTS = [
      "fonts/HashmiNastaleeqKasheeda-Regular.ttf"),
     ("Hashmi Qalmi Arabic", "Al Qalam Quran Majeed Web.ttf",
      "fonts/HashmiQalmiArabic-Regular.ttf"),
+    # The Helvetica reference travels inside the zip that was uploaded for the
+    # Latin build, so nothing extra is committed; `<zip>#<member>` unpacks it to
+    # a temporary file for the measurement.
+    ("Hashmi Grotesk", "helvetica-sans-serif-font.zip#Helvetica-BF6a1d3eb74f83d.ttf",
+     "fonts/HashmiGrotesk-Regular.ttf"),
 ]
 
 IGNORED_TABLES = {"GlyphOrder"}
+
+
+def resolve(path):
+    """Return a real file for `path`, unpacking `<zip>#<member>` if needed."""
+    if "#" not in path:
+        return os.path.join(ROOT, path)
+    archive, member = path.split("#", 1)
+    archive = os.path.join(ROOT, archive)
+    tmp = os.path.join(tempfile.gettempdir(), "hashmi-ref-" + os.path.basename(member))
+    if not os.path.exists(tmp):
+        with zipfile.ZipFile(archive) as zf:
+            names = [n for n in zf.namelist() if n.endswith(".ttf")]
+            pick = member if member in zf.namelist() else (names[0] if names else None)
+            if pick is None:
+                raise SystemExit("no .ttf inside %s" % archive)
+            with open(tmp, "wb") as fh:
+                fh.write(zf.read(pick))
+    return tmp
 
 
 def sha256(path):
@@ -114,7 +139,7 @@ def main():
         print(name)
         print("  reference:", ref_rel)
         print("  ours:     ", new_rel)
-        ref = stats(os.path.join(ROOT, ref_rel))
+        ref = stats(resolve(ref_rel))
         new = stats(os.path.join(ROOT, new_rel))
         diff = compare(ref, new)
 

@@ -5,9 +5,15 @@ import {
   LETTERS as LETTERS_AR,
   MAPPED as MAPPED_AR,
 } from './data-qalmi.js'
+import {
+  SAMPLES as SAMPLES_LA,
+  LETTERS as LETTERS_LA,
+  MAPPED as MAPPED_LA,
+} from './data-latin.js'
 
 const URDU_DATA = { samples: SAMPLES, letters: LETTERS, mapped: MAPPED }
 const ARABIC_DATA = { samples: SAMPLES_AR, letters: LETTERS_AR, mapped: MAPPED_AR }
+const LATIN_DATA = { samples: SAMPLES_LA, letters: LETTERS_LA, mapped: MAPPED_LA }
 
 const FACES = {
   regular: {
@@ -27,6 +33,8 @@ const FACES = {
     letterIoU: '99.3%',
     wordIoU: '99.4%',
     covered: '352/352',
+    defaultSize: 52,
+    defaultLineHeight: 2.1,
     data: URDU_DATA,
   },
   kasheeda: {
@@ -46,6 +54,8 @@ const FACES = {
     letterIoU: '99.3%',
     wordIoU: '99.4%',
     covered: '352/352',
+    defaultSize: 52,
+    defaultLineHeight: 2.1,
     data: URDU_DATA,
   },
   qalmi: {
@@ -66,7 +76,38 @@ const FACES = {
     letterIoU: '99.1%',
     wordIoU: '99.6%',
     covered: '618/618',
+    defaultSize: 46,
+    defaultLineHeight: 2.0,
     data: ARABIC_DATA,
+  },
+  grotesk: {
+    key: 'grotesk',
+    label: 'Grotesk',
+    urdu: 'Hashmi Grotesk',
+    script: 'a neo-grotesque Latin typeface',
+    name: 'Hashmi Grotesk',
+    refName: 'Helvetica (if installed)',
+    cssFamily: "'Hashmi Grotesk'",
+    cssRef: "'Helvetica Neue', Helvetica, 'Nimbus Sans', Arial",
+    localRef: true,
+    ttf: '/fonts/HashmiGrotesk-Regular.ttf',
+    woff2: '/fonts/HashmiGrotesk-Regular.woff2',
+    dir: 'ltr',
+    lang: 'en',
+    glyphs: '115',
+    version: 'v1.000',
+    ttfSize: '64 KB',
+    woff2Size: '25 KB',
+    letterIoU: '99.4%',
+    wordIoU: '99.3%',
+    covered: '173/173',
+    defaultSize: 64,
+    defaultLineHeight: 1.35,
+    upem: '1,000',
+    contours: '168',
+    mapped: 173,
+    features: ['kern', 'GDEF classes'],
+    data: LATIN_DATA,
   },
 }
 
@@ -179,7 +220,7 @@ function SampleBar({ text, setText, samples }) {
 
 /* ------------------------------------------------------------------ */
 function TextPane({ text, onChange, font, size, lineHeight, theme, weight,
-  justify, editable }) {
+  justify, editable, face }) {
   const t = THEMES[theme]
   const style = {
     fontFamily: font,
@@ -188,14 +229,15 @@ function TextPane({ text, onChange, font, size, lineHeight, theme, weight,
     fontWeight: weight,
     background: t.bg,
     color: t.fg,
-    textAlign: justify ? 'justify' : 'right',
+    textAlign: justify ? 'justify' : (rtl ? 'right' : 'left'),
     textJustify: 'inter-word',
   }
+  const rtl = !(face && face.dir === 'ltr')
   return (
     <div className="pane" style={{ borderColor: t.border }}>
       <textarea
-        dir="rtl"
-        lang="ur"
+        dir={rtl ? 'rtl' : 'ltr'}
+        lang={rtl ? 'ur' : 'en'}
         spellCheck={false}
         readOnly={!editable}
         value={text}
@@ -209,15 +251,20 @@ function TextPane({ text, onChange, font, size, lineHeight, theme, weight,
 
 /* ------------------------------------------------------------------ */
 function Preview(props) {
+  const face = props.face
   return (
     <section className="stack">
       <SampleBar text={props.text} setText={props.setText}
         samples={props.face.data.samples} />
-      <TextPane {...props} font={props.face.cssFamily} editable />
+      <TextPane {...props} face={face} font={face.cssFamily} editable />
       <p className="hint">
-        Type above — the panel uses <b>{props.face.name}</b> with the same
-        OpenType shaping features (curs, init/medi/fina, rlig, calt) as a
-        professional Nastaleeq face.
+        {face.dir === 'ltr'
+          ? <>Type above — the panel uses <b>{face.name}</b> at {face.upem} units per em
+              with class kerning from its <code>GPOS</code> table (the <code>kern</code>
+              feature), so pairs such as AV, Ta and r, close up the way the reference does.</>
+          : <>Type above — the panel uses <b>{face.name}</b> with the same
+              OpenType shaping features (curs, init/medi/fina, rlig, calt) as a
+              professional Nastaleeq face.</>}
       </p>
     </section>
   )
@@ -233,7 +280,7 @@ function Compare(props) {
     fontWeight: props.weight,
     background: t.bg,
     color: t.fg,
-    textAlign: props.justify ? 'justify' : 'right',
+    textAlign: props.justify ? 'justify' : (face.dir === 'ltr' ? 'left' : 'right'),
   }
   return (
     <section className="stack">
@@ -255,7 +302,7 @@ function Compare(props) {
             {face.name}
             <span className="tag">this font</span>
           </div>
-          <div className="compare-body" dir="rtl" lang="ur"
+          <div className="compare-body" dir={face.dir || 'rtl'} lang={face.lang || 'ur'}
             style={{ ...shared, fontFamily: face.cssFamily }}>{props.text}</div>
         </div>
         <div className="compare-col">
@@ -264,9 +311,14 @@ function Compare(props) {
             {face.refName}
             <span className="tag tag-ref">reference</span>
           </div>
-          <div className="compare-body" dir="rtl" lang="ur"
+          <div className="compare-body" dir={face.dir || 'rtl'} lang={face.lang || 'ur'}
             style={{ ...shared, fontFamily: face.cssRef }}>{props.text}</div>
-          {props.refReady === false && (
+          {face.localRef ? (
+            <p className="compare-note">
+              This column uses the Helvetica on your own machine — the reference
+              font is not bundled, because it is not ours to redistribute.
+            </p>
+          ) : props.refReady === false && (
             <p className="compare-note">
               The reference face is not available in this build, so this column
               falls back to a system font.
@@ -283,7 +335,35 @@ function Compare(props) {
 }
 
 /* ------------------------------------------------------------------ */
+function LatinForms({ size, face }) {
+  const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+  const lower = 'abcdefghijklmnopqrstuvwxyz'.split('')
+  const digits = '0123456789'.split('')
+  const row = (chars, s) => (
+    <div className="alphabet-row" dir="ltr" style={{ fontFamily: face.cssFamily, fontSize: s }}>
+      {chars.map((c) => <span key={c}>{c}</span>)}
+    </div>
+  )
+  return (
+    <section className="stack">
+      <h2 className="section-title">Glyph set</h2>
+      <p className="section-sub">
+        A Latin face has one form per letter, so there are no positional forms to
+        show. These are the drawn shapes, capitals, lower case and figures.
+      </p>
+      {row(upper, Math.max(22, size * 0.8))}
+      {row(lower, Math.max(22, size * 0.8))}
+      {row(digits, Math.max(22, size * 0.7))}
+      <p className="hint">
+        Kerning pairs worth a look: <b>AV</b>, <b>AW</b>, <b>Ta</b>, <b>Yo</b>,
+        <b>r,</b> and <b>P.</b> Turn the size up in the Preview tab to see them.
+      </p>
+    </section>
+  )
+}
+
 function Forms({ size, face }) {
+  if (!face.data.letters) return <LatinForms size={size} face={face} />
   return (
     <section className="stack">
       <h2 className="section-title">Contextual forms</h2>
@@ -329,11 +409,20 @@ function GlyphMap({ size, face }) {
   const [filter, setFilter] = useState('all')
 
   const mapped = face.data.mapped
+  const latinFace = face.dir === 'ltr'
   const list = useMemo(() => {
+    if (latinFace && filter === 'letters') {
+      return mapped.filter((c) => [9, 10, 13, 32].indexOf(c) < 0 &&
+        /[A-Za-z\u00c0-\u024f]/.test(String.fromCharCode(c)))
+    }
+    if (latinFace && filter === 'symbols') {
+      return mapped.filter((c) => [9, 10, 13, 32].indexOf(c) < 0 &&
+        !/[A-Za-z\u00c0-\u024f]/.test(String.fromCharCode(c)))
+    }
     if (filter === 'urdu') return mapped.filter((c) => c >= 0x600 && c <= 0x6ff)
     if (filter === 'latin') return mapped.filter((c) => c < 0x600)
     return mapped
-  }, [filter, mapped])
+  }, [filter, mapped, latinFace])
 
   return (
     <section className="stack">
@@ -343,7 +432,9 @@ function GlyphMap({ size, face }) {
         to inspect it.
       </p>
       <div className="filter-bar">
-        {[['all', 'All'], ['urdu', 'Urdu / Arabic'], ['latin', 'Latin & symbols']]
+        {(latinFace
+          ? [['all', 'All'], ['letters', 'Letters'], ['symbols', 'Figures & symbols']]
+          : [['all', 'All'], ['urdu', 'Urdu / Arabic'], ['latin', 'Latin & symbols']])
           .map(([k, l]) => (
             <button key={k} className={'chip' + (filter === k ? ' is-active' : '')}
               onClick={() => setFilter(k)}>{l}</button>
@@ -367,8 +458,10 @@ function GlyphMap({ size, face }) {
             <div><b>Character</b> {ch(sel)}</div>
             <div><b>Code point</b> {hex(sel)}</div>
             <div><b>Decimal</b> {sel}</div>
-            <div><b>In context</b> <span dir="rtl" lang="ur">
-              {'ب' + ch(sel) + 'ب'}</span></div>
+            <div><b>In context</b>{' '}
+              {latinFace
+                ? <span dir="ltr" style={{ fontFamily: face.cssFamily }}>{'H' + ch(sel) + 'o'}</span>
+                : <span dir="rtl" lang="ur">{'ب' + ch(sel) + 'ب'}</span>}</div>
           </div>
           <button className="btn btn-ghost" onClick={() => setSel(null)}>Close</button>
         </div>
@@ -395,30 +488,37 @@ function About({ face }) {
         <div className="card">
           <h3>What it is</h3>
           <p>
-            {face.name} is an Urdu Nastaleeq typeface drawn with the
-            <b> Hashmi qalam engine</b>: every glyph outline in this font was
-            re-authored from the letterform’s structure — its own spacing, its
-            own smoothing, its own flat-nib contrast model and its own quadratic
-            spline encoding.
+            {face.dir === 'ltr'
+              ? <>{face.name} is {face.script}, drawn with the <b>Hashmi outline
+                  engine</b>: every glyph outline was re-authored from the
+                  letterform’s structure — its own sampling, its own smoothing and
+                  its own quadratic spline encoding. It is a re-drawing of a
+                  neo-grotesque, not a copy of anybody’s file, and it does not use
+                  the Helvetica name.</>
+              : <>{face.name} is an Urdu Nastaleeq typeface drawn with the
+                  <b> Hashmi outline engine</b>: every glyph outline in this font
+                  was re-authored from the letterform’s structure — its own
+                  spacing, its own smoothing, its own flat-nib contrast model and
+                  its own quadratic spline encoding.</>}
           </p>
         </div>
         <div className="card">
           <h3>Numbers</h3>
           <ul className="stats">
             <li><b>{face.glyphs}</b><span>glyphs</span></li>
-            <li><b>352</b><span>mapped characters</span></li>
-            <li><b>2,048</b><span>units per em</span></li>
-            <li><b>79,239</b><span>contours re-drawn</span></li>
+            <li><b>{face.mapped || 352}</b><span>mapped characters</span></li>
+            <li><b>{face.upem || '2,048'}</b><span>units per em</span></li>
+            <li><b>{face.contours || '79,239'}</b><span>contours re-drawn</span></li>
             <li><b>{face.ttfSize}</b><span>TTF</span></li>
             <li><b>{face.woff2Size}</b><span>WOFF2</span></li>
           </ul>
         </div>
         <div className="card">
           <h3>Shaping features</h3>
-          <p>Full OpenType Urdu shaping:</p>
+          <p>{face.dir === 'ltr' ? 'What the layout tables carry:' : 'Full OpenType Urdu shaping:'}</p>
           <div className="feature-list">
-            {['init', 'medi', 'fina', 'curs', 'rlig', 'calt', 'ccmp', 'mark',
-              'mkmk', 'kern'].map((f) => <code key={f}>{f}</code>)}
+            {(face.features || ['init', 'medi', 'fina', 'curs', 'rlig', 'calt',
+              'ccmp', 'mark', 'mkmk', 'kern']).map((f) => <code key={f}>{f}</code>)}
           </div>
         </div>
         <div className="card">
@@ -431,9 +531,13 @@ function About({ face }) {
             version, giving it a new name is recommended.
           </p>
           <p>
-            The code of this tester and of the font pipeline is MIT. The
-            reference face <i>Jameel Noori Nastaleeq</i> is used here only for
-            side-by-side comparison and is credited to its author.
+            The code of this tester and of the font pipeline is MIT.{' '}
+            {face.dir === 'ltr'
+              ? <>The reference face, <i>Helvetica</i>, belongs to its own owners:
+                  it is used here only to measure and to compare, it is not bundled,
+                  and this font is not called by its name.</>
+              : <>The reference face <i>Jameel Noori Nastaleeq</i> is used here only
+                  for side-by-side comparison and is credited to its author.</>}
           </p>
           <p className="hint">
             Full text: <code>OFL.txt</code> · code: <code>LICENSE</code> ·
@@ -475,6 +579,8 @@ export default function App() {
     setReady(false)
     setRefReady(null)
     setText(face.data.samples[0].text)
+    setSize(face.defaultSize || 52)
+    setLineHeight(face.defaultLineHeight || 2.1)
     if (document.fonts) {
       document.fonts.load('48px ' + face.cssFamily).finally(() => setReady(true))
       document.fonts.load('48px ' + face.cssRef)
@@ -497,11 +603,14 @@ export default function App() {
 
       <main className="main" ref={bodyRef}>
         <div className="hero">
-          <div className="hero-text" dir="rtl" lang="ur">
+          <div className="hero-text" dir={face.dir || 'rtl'} lang={face.lang || 'ur'}
+            style={face.dir === 'ltr' ? { fontFamily: face.cssFamily } : undefined}>
             {face.urdu}
           </div>
           <div className="hero-sub">
-            اردو کے لیے ایک نیا نستعلیق فونٹ — {face.glyphs} گلِف
+            {face.dir === 'ltr'
+              ? `${face.script} — ${face.glyphs} glyphs, ${face.covered} characters`
+              : `اردو کے لیے ایک نیا نستعلیق فونٹ — ${face.glyphs} گلِف`}
           </div>
         </div>
 
@@ -510,7 +619,7 @@ export default function App() {
             <button key={key}
               className={'tab' + (tab === key ? ' is-active' : '')}
               onClick={() => setTab(key)}>
-              {label}
+              {key === 'forms' && !face.data.letters ? 'Glyph set' : label}
             </button>
           ))}
           <span className={'status' + (ready ? ' is-ok' : '')}>
@@ -530,7 +639,9 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <span>{face.name} — free of charge for Urdu lovers.</span>
+        <span>{face.dir === 'ltr'
+          ? `${face.name} — SIL OFL 1.1, free for any use.`
+          : `${face.name} — free of charge for Urdu lovers.`}</span>
         <a href="https://github.com/mrghalibspcpu/Hashminastaleeq" target="_blank"
           rel="noreferrer">github.com/mrghalibspcpu/Hashminastaleeq</a>
       </footer>

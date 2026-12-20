@@ -1,0 +1,18 @@
+{
+  "glyphs": 108,
+  "empty": 7,
+  "fallback": 0,
+  "reauthored": 108,
+  "points_in": 6683,
+  "points_out": 16905,
+  "contours_in": 169,
+  "contours_out": 168,
+  "ttf_bytes": 64340,
+  "woff2_bytes": 25080,
+  "num_glyphs": 115,
+  "upem": 1000,
+  "cmap_codepoints": 173,
+  "family": "Hashmi Grotesk",
+  "style": "Regular",
+  "reference": "ref.ttf"
+}

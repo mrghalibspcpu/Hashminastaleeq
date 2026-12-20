@@ -45,6 +45,9 @@ CONFIG = {
     "cache": os.path.join(ROOT, "analysis", "reauthor_cache.pkl"),
     "report": os.path.join(ROOT, "analysis", "build_report.json"),
     "vendor_url": "https://github.com/mrghalibspcpu/Hashminastaleeq",
+    "description": "%s — a Nastaleeq typeface for Urdu, drawn with the Hashmi outline engine.",
+    "keep_vertical_metrics": False,
+    "pen": {},
     "author": "Syed Sakhir Hashmi",
     "copyright": ("Copyright (c) 2026 Syed Sakhir Hashmi (Hashmi Nastaleeq Project)\n"
                   "https://github.com/mrghalibspcpu/Hashminastaleeq"),
@@ -321,7 +324,10 @@ def rebuild_name(font):
     version = CONFIG["version"]
     # "Version 1.002" -> "1.002" for the unique name (ID 3)
     short_version = version.split()[-1] if version.split() else version
-    family_desc = "%s — a Nastaleeq typeface for Urdu, drawn with the Hashmi qalam engine." % family
+    family_desc = CONFIG.get("description") or (
+        "%s — a typeface drawn with the Hashmi outline engine." % family)
+    if "%s" in family_desc:
+        family_desc = family_desc % family
     name = newTable("name")
     recs = [
         (0, CONFIG["copyright"]),
@@ -391,7 +397,11 @@ def update_metrics(font):
         hhea.minRightSideBearing = min_rsb
         hhea.xMaxExtent = max_ext
     hhea.numberOfHMetrics = len(order)
-    hhea.ascent, hhea.descent, hhea.lineGap = 1976, -900, 0
+    vert = CONFIG.get("vertical")
+    if vert:
+        hhea.ascent, hhea.descent, hhea.lineGap = vert["hhea"]
+    else:
+        hhea.ascent, hhea.descent, hhea.lineGap = 1976, -900, 0
     hhea.caretSlopeRise, hhea.caretSlopeRun, hhea.caretOffset = 1, 0, 0
     font["head"].macStyle = 0          # upright, never the italic bit
 
@@ -411,11 +421,14 @@ def update_metrics(font):
     if cmap:
         os2.usFirstCharIndex = min(min(cmap), 0xFFFF)
         os2.usLastCharIndex = min(max(cmap), 0xFFFF)
-    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = 1300, -748, 0
+    if vert:
+        os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = vert["typo"]
+    else:
+        os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = 1300, -748, 0
     # The Windows clipping box has to cover every outline in the font, or tall
     # Arabic marks get cut off in GDI applications. The design metrics above
     # stay as they are; this box only ever grows.
-    win_asc, win_desc = 2570, 900
+    win_asc, win_desc = (vert["win"] if vert else (2570, 900))
     if bbox:
         win_asc = max(win_asc, int(np.ceil(bbox[3])))
         win_desc = max(win_desc, int(np.ceil(-bbox[1])))
@@ -456,6 +469,15 @@ def parse_args(argv=None):
     ap.add_argument("--woff2", help="output .woff2 path (empty string to skip)")
     ap.add_argument("--cache", help="re-authoring cache file")
     ap.add_argument("--report", help="build report json path")
+    ap.add_argument("--description", help="name ID 10 / 7 description text")
+    ap.add_argument("--keep-vertical-metrics", action="store_true",
+                    help="copy ascent/descent/line gap from the reference instead "
+                         "of the Nastaleeq preset (use this for non-Nastaleeq faces)")
+    ap.add_argument("--spacing", type=float,
+                    help="pen: units between ink samples (default 12 at upem 2048)")
+    ap.add_argument("--tol", type=float,
+                    help="pen: maximum allowed deviation per span, font units")
+    ap.add_argument("--sigma", type=float, help="pen: hand-smoothing sigma, units")
     return ap.parse_args(argv)
 
 
@@ -481,6 +503,10 @@ def main(argv=None):
         CONFIG["cache"] = os.path.abspath(args.cache)
     if args.report:
         CONFIG["report"] = os.path.abspath(args.report)
+    if args.description:
+        CONFIG["description"] = args.description
+    CONFIG["keep_vertical_metrics"] = bool(args.keep_vertical_metrics)
+    CONFIG["pen"] = {"spacing": args.spacing, "tol": args.tol, "sigma": args.sigma}
 
     reference = CONFIG["reference"]
     out_ttf = CONFIG["out_ttf"]
@@ -494,7 +520,30 @@ def main(argv=None):
     ref = TTFont(reference, recalcTimestamp=False)
     ref["glyf"].ensureDecompiled()
 
+    CONFIG["vertical"] = None
+    if CONFIG["keep_vertical_metrics"]:
+        CONFIG["vertical"] = {
+            "hhea": (ref["hhea"].ascent, ref["hhea"].descent, ref["hhea"].lineGap),
+            "typo": (ref["OS/2"].sTypoAscender, ref["OS/2"].sTypoDescender,
+                     ref["OS/2"].sTypoLineGap),
+            "win": (ref["OS/2"].usWinAscent, ref["OS/2"].usWinDescent),
+        }
+
     q = Qalam(ref["head"].unitsPerEm)
+    # The pen's defaults are tuned for upem 2048 Urdu; a face drawn on another
+    # grid wants the same *relative* sampling, so scale, then let --spacing,
+    # --tol and --sigma win.
+    scale = ref["head"].unitsPerEm / 2048.0
+    q.spacing *= scale
+    q.tol *= scale
+    q.sigma *= scale
+    q.min_contour_perim *= scale
+    for key in ("spacing", "tol", "sigma"):
+        val = CONFIG["pen"].get(key)
+        if val:
+            setattr(q, key, float(val))
+    print("Pen:      spacing %.2f  tol %.3f  sigma %.2f  upem %d"
+          % (q.spacing, q.tol, q.sigma, ref["head"].unitsPerEm))
     print("Re-authoring glyphs with the Hashmi qalam ...")
     new_data, stats = reauthor_all(ref, q, reference)
 

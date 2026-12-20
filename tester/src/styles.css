@@ -643,3 +643,17 @@ input[type='range']::-moz-range-thumb {
   color: #d08a5a;
   border-top: 1px dashed var(--line);
 }
+
+/* Latin face: the alphabet laid out as rows of glyphs */
+.alphabet-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12em 0.34em;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1px solid var(--line, #e3e6ec);
+  border-radius: 14px;
+  line-height: 1.1;
+}
+.alphabet-row span { display: inline-block; }
