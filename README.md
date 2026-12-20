@@ -2,6 +2,7 @@
 
 **A Nastaleeq font for Urdu — with complete OpenType shaping.**
 
+**Everything in one ZIP:** [Hashmi-Fonts.zip](docs/downloads/Hashmi-Fonts.zip) (45 MB — four fonts, TTF + WOFF2, licences, CSS, checksums)<br>
 **Website:** [mrghalibspcpu.github.io/Hashminastaleeq](https://mrghalibspcpu.github.io/Hashminastaleeq/) ·
 **all fonts on one page:** [fonts.html](https://mrghalibspcpu.github.io/Hashminastaleeq/fonts.html) ·
 **how they are made, and how to check they are not copies:** [proof.html](https://mrghalibspcpu.github.io/Hashminastaleeq/proof.html)
@@ -207,6 +208,7 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/evidence.py --set latin` | compare / zoom / diff sheets for a Latin face |
 | `tools/specimen.py --set latin` | specimen sheet for a Latin face |
 | `tools/tester_data.py --latin` | tester data for a Latin face (samples + glyph map, no forms table) |
+| `tools/package.py` | the download bundle: every font, licence, CSS and checksums in one ZIP |
 
 `tools/build.py` takes `--keep-vertical-metrics` when the face is not Nastaleeq
 (the ascent/descent then come from the reference instead of the Nastaleeq
@@ -582,6 +584,7 @@ Hashminastaleeq/
 │   ├── proof.html                       ← how the fonts are made, with numbers
 │   ├── install.html · web.html · compare.html · 404.html
 │   └── sitemap.xml · robots.txt
+├── dist/                                ← build scratch (the published ZIP lives in docs/downloads)
 ├── tester/                              ← React preview app
 │   ├── src/
 │   ├── index.html
@@ -611,8 +614,21 @@ Hashminastaleeq/
 ├── Jameel Noori Nastaleeq Regular.ttf   ← reference (comparison only)
 ├── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← Kasheeda reference (comparison only)
 ├── Al Qalam Quran Majeed Web.ttf        ← Arabic reference (comparison only)
-└── helvetica-sans-serif-font.zip        ← Latin reference, as uploaded (comparison only)
+├── helvetica-sans-serif-font.zip        ← Latin reference, as uploaded (comparison only)
+└── docs/downloads/Hashmi-Fonts.zip      ← the published bundle (built by tools/package.py)
 ```
+
+## 13b. The download bundle
+
+`python3 tools/package.py --out docs/downloads/Hashmi-Fonts.zip` assembles one
+ZIP from the files already in the repository — the four faces as TTF and WOFF2,
+`licence/OFL.txt`, `licence/NOTICE.md`, the MIT licence for the code,
+`web/fonts.css` (with the `unicode-range` that keeps the Urdu fonts off English
+pages), `FONTS.md` (every face, its counts, version and licence) and
+`SHA256SUMS.txt`. Nothing inside it is generated separately from the shipped
+fonts, so the download and the repository can never disagree. The ZIP is
+committed under `docs/downloads/` so GitHub Pages serves it directly, and every
+page links to it.
 
 ---
 
