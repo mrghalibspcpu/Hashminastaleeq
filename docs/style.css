@@ -62,6 +62,13 @@ h1 {
 }
 
 @font-face {
+  font-family: "Hashmi Grotesk";
+  src: url("https://cdn.jsdelivr.net/gh/mrghalibspcpu/Hashminastaleeq@main/fonts/HashmiGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Hashmi Nastaleeq Kasheeda";
   src: url("https://cdn.jsdelivr.net/gh/mrghalibspcpu/Hashminastaleeq@main/fonts/HashmiNastaleeqKasheeda-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -416,3 +423,37 @@ article blockquote {
 .card-link span { font-size: 14px; color: var(--dim); }
 .card-link:hover { border-color: #bfd8cf; }
 .note { font-size: 14px; color: var(--dim); }
+
+/* Hashmi Grotesk — a Latin face, so these lines run left to right */
+.u-grotesk,
+.grotesk-line,
+.font-card .sample.u-grotesk {
+  font-family: "Hashmi Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  direction: ltr;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.font-card .sample.u-grotesk {
+  direction: ltr;
+  text-align: left;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.grotesk-line {
+  font-size: 2.1rem;
+  margin: 18px 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.grotesk-line.small { font-size: 1.3rem; color: #4a4a52; }
+
+.grotesk-alphabet {
+  font-family: "Hashmi Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  direction: ltr;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}

@@ -57,6 +57,15 @@ LINES = [
     ("آج کا دن بہت خوبصورت ہے، دوستو!", 46),
 ]
 SETS["urdu"] = LINES
+SETS["latin"] = [
+    ("Handgloves Hamburgefonstiv", 64),
+    ("The quick brown fox jumps over the lazy dog", 46),
+    ("Typography is the craft of endowing human language with a durable visual form", 40),
+    ("Hashmi Grotesk Regular 2026  \u2014  aeiou AEIOU", 52),
+    ("Numbers 1,234.56 (78%) & [brackets] \u2014 Hashmi Grotesk", 40),
+]
+DIRECTIONS = {"urdu": "rtl", "arabic": "rtl", "latin": "ltr"}
+DIRECTION = "rtl"
 
 
 def _ink(path, text, size, direction="rtl"):
@@ -77,8 +86,8 @@ def _label(draw, xy, text, font, fill=(108, 112, 126)):
 def compare():
     tiles = []
     for text, size in LINES:
-        top = _ink(REF, text, size)
-        bot = _ink(NEW, text, size)
+        top = _ink(REF, text, size, DIRECTION)
+        bot = _ink(NEW, text, size, DIRECTION)
         w = max(top.shape[1], bot.shape[1])
         h = top.shape[0] + bot.shape[0] + 26
         rgb = np.ones((h, w + 20, 3), dtype=np.float32)
@@ -105,8 +114,8 @@ def compare():
 
 def zoom():
     text = ZOOM_TEXT
-    top = _ink(REF, text, 170)
-    bot = _ink(NEW, text, 170)
+    top = _ink(REF, text, 170, DIRECTION)
+    bot = _ink(NEW, text, 170, DIRECTION)
     W = max(top.shape[1], bot.shape[1]) + 24
     H = top.shape[0] + bot.shape[0] + 80
     img = Image.new("RGB", (W, H), "white")
@@ -121,8 +130,8 @@ def zoom():
 
 def diff():
     text = DIFF_TEXT
-    a = _ink(REF, text, 300)
-    b = _ink(NEW, text, 300)
+    a = _ink(REF, text, 300, DIRECTION)
+    b = _ink(NEW, text, 300, DIRECTION)
     h = max(a.shape[0], b.shape[0])
     w = max(a.shape[1], b.shape[1])
     A = np.zeros((h, w), np.float32); B = np.zeros((h, w), np.float32)
@@ -185,11 +194,12 @@ def parse_args(argv=None):
 
 
 def main(argv=None):
-    global REF, NEW, OUT, TAG, REF_LABEL, NEW_LABEL, LINES, ZOOM_TEXT, DIFF_TEXT
+    global REF, NEW, OUT, TAG, REF_LABEL, NEW_LABEL, LINES, ZOOM_TEXT, DIFF_TEXT, DIRECTION
     args = parse_args(argv)
+    DIRECTION = DIRECTIONS.get(args.set, "rtl")
     if args.set != "urdu":
         LINES = SETS[args.set]
-        ZOOM_TEXT = DIFF_TEXT = LINES[0][0]
+        ZOOM_TEXT = DIFF_TEXT = LINES[1][0]
     if args.ref:
         REF = os.path.abspath(args.ref)
     if args.new:

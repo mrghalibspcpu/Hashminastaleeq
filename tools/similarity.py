@@ -36,6 +36,10 @@ def parse_args(argv=None):
     ap.add_argument("--new", help="font to measure")
     ap.add_argument("--out", help="output directory")
     ap.add_argument("--prefix", default="", help="file-name prefix for the report")
+    ap.add_argument("--set", default="urdu", choices=sorted(SETS),
+                    help="sample text set: urdu (default) or latin")
+    ap.add_argument("--ref-label", default="Jameel Noori Nastaleeq")
+    ap.add_argument("--new-label", default="Hashmi Nastaleeq")
     return ap.parse_args(argv)
 
 EM = 128          # pixels per em for the glyph comparison
@@ -124,6 +128,29 @@ SAMPLES = [
 ]
 LTR = ["Hashmi Nastaleeq 2026", "The quick brown fox 0123456789"]
 
+# A Latin face is measured on Latin text: the same pipeline (HarfBuzz shaping,
+# FreeType rasterising) run left to right.
+LATIN_SAMPLES = [
+    "Hamburgefonstiv",
+    "The quick brown fox jumps over the lazy dog",
+    "Typography is the craft of endowing human language with a durable visual form",
+    "Hashmi Grotesk Regular 2026",
+    "Handgloves AVATAR Wayfarer 0123456789",
+    "Mixed case: Rijal, Muzakki, Qambar — and (brackets) [too] {all}",
+    "Numbers 1,234.56 / 7 890 / -42 +37 = 100%",
+    "x-height aeiou vs capitals AEIOU",
+]
+
+SETS = {"urdu": "rtl-samples", "latin": "latin-samples"}
+SAMPLE_SET = "urdu"
+
+
+def sample_pairs():
+    """[(text, direction)] for the active set."""
+    if SAMPLE_SET == "latin":
+        return [(t, "ltr") for t in LATIN_SAMPLES]
+    return [(t, "rtl") for t in SAMPLES] + [(t, "ltr") for t in LTR]
+
 
 def shape(font_path, text, direction="rtl"):
     blob = hb.Blob.from_file_path(font_path)
@@ -144,7 +171,7 @@ def shape(font_path, text, direction="rtl"):
 def advance_parity():
     same_run = same_pos = total = 0
     detail = []
-    for text, direction in [(t, "rtl") for t in SAMPLES] + [(t, "ltr") for t in LTR]:
+    for text, direction in sample_pairs():
         rg, rp = shape(REF, text, direction)
         ng, np_ = shape(NEW, text, direction)
         total += 1
@@ -214,7 +241,7 @@ def best_iou(a, b, radius=8):
 
 def word_similarity():
     out = []
-    for text, direction in [(t, "rtl") for t in SAMPLES] + [(t, "ltr") for t in LTR]:
+    for text, direction in sample_pairs():
         a = word_image(REF, text, direction=direction)
         b = word_image(NEW, text, direction=direction)
         v, shift = best_iou(a, b)
@@ -233,6 +260,10 @@ URDU_LETTERS = [(0x0621, 0x0652), (0x0679, 0x06D3), (0x06D5, 0x06D5)]
 
 
 def _is_letter(cp):
+    if SAMPLE_SET == "latin":
+        # ASCII letters only: the accented forms would repeat the same base
+        # letter eight times in the "weakest letters" row
+        return chr(cp).isalpha() and cp < 0x80
     return any(a <= cp <= b for a, b in URDU_LETTERS)
 
 
@@ -270,7 +301,7 @@ def sheet(rows, summary, words, path):
     f_small = ImageFont.truetype(FONT, 16)
     f_ch = ImageFont.truetype(REF, 30)
 
-    d.text((60, 42), "Hashmi Nastaleeq  vs  Jameel Noori Nastaleeq", font=f_title, fill=ink)
+    d.text((60, 42), "%s  vs  %s" % (NEW_LABEL, REF_LABEL), font=f_title, fill=ink)
     d.text((60, 96), "measured with the same pipeline a browser uses: Shaping by HarfBuzz, "
                      "rasterising by FreeType", font=f_sub, fill=dim)
 
@@ -295,7 +326,8 @@ def sheet(rows, summary, words, path):
 
     # histogram
     hy, hh = 352, 210
-    d.text((60, hy), "Ink overlap for every one of the 352 mapped characters", font=f_lbl, fill=ink)
+    d.text((60, hy), "Ink overlap for every one of the %d mapped characters" % len(rows),
+           font=f_lbl, fill=ink)
     vals = np.array([r["iou"] for r in rows]) * 100
     edges = np.arange(50, 101, 5)
     counts, _ = np.histogram(vals, bins=edges)
@@ -315,8 +347,8 @@ def sheet(rows, summary, words, path):
 
     # worst letters
     gy = 640
-    d.text((60, gy), "The eight weakest Urdu letters \u2014 Jameel Noori above, Hashmi below",
-           font=f_lbl, fill=ink)
+    d.text((60, gy), "The eight weakest letters \u2014 %s above, %s below"
+           % (REF_LABEL, NEW_LABEL), font=f_lbl, fill=ink)
     box, cw2, top = 150, 178, gy + 34
     for i, r in enumerate(worst):
         x = 60 + i * cw2
@@ -328,8 +360,9 @@ def sheet(rows, summary, words, path):
     wy = top + 2 * box + 76
     d.text((60, wy), "The same sentence, shaped and drawn by each font", font=f_lbl, fill=ink)
     sample = words[1]["text"]
-    for j, (fp, tag) in enumerate([(REF, "Jameel Noori"), (NEW, "Hashmi")]):
-        m = word_image(fp, sample, size=110)
+    for j, (fp, tag) in enumerate([(REF, REF_LABEL), (NEW, NEW_LABEL)]):
+        m = word_image(fp, sample, size=110,
+                       direction="ltr" if SAMPLE_SET == "latin" else "rtl")
         im = Image.fromarray(((1 - m) * 255).astype(np.uint8)).convert("L")
         h = 72
         wpx = min(940, max(1, int(round(im.width * h / im.height))))
@@ -351,8 +384,10 @@ def cmap_of_cached(path):
 
 
 def main(argv=None):
-    global REF, NEW, OUT
+    global REF, NEW, OUT, SAMPLE_SET, REF_LABEL, NEW_LABEL
     args = parse_args(argv)
+    SAMPLE_SET = args.set
+    REF_LABEL, NEW_LABEL = args.ref_label, args.new_label
     if args.ref:
         REF = os.path.abspath(args.ref)
     if args.new:
@@ -371,7 +406,10 @@ def main(argv=None):
     marks = [r for r in rows if r["mark"]]
 
     def stat(vals):
-        v = np.array(vals)
+        v = np.array(vals, dtype=float)
+        if v.size == 0:                     # e.g. a Latin face has no marks
+            return {"n": 0, "mean": 0.0, "median": 0.0, "p10": 0.0, "min": 0.0,
+                    "over_90": 0, "over_80": 0, "over_70": 0}
         return {
             "n": int(v.size),
             "mean": float(v.mean()),
@@ -400,6 +438,7 @@ def main(argv=None):
     words = word_similarity()
 
     summary = {
+        "sample_set": SAMPLE_SET,
         "fonts": {"reference": os.path.basename(REF), "hashmi": os.path.basename(NEW)},
         "coverage": {
             "ref_cmap": len(ref_cmap),

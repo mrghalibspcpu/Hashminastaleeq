@@ -12,6 +12,8 @@
 [WOFF2](fonts/HashmiNastaleeqKasheeda-Regular.woff2) ·
 **Qalmi Arabic** [TTF](fonts/HashmiQalmiArabic-Regular.ttf) /
 [WOFF2](fonts/HashmiQalmiArabic-Regular.woff2) ·
+**Grotesk** [TTF](fonts/HashmiGrotesk-Regular.ttf) /
+[WOFF2](fonts/HashmiGrotesk-Regular.woff2) ·
 [latest release](https://github.com/mrghalibspcpu/Hashminastaleeq/releases/latest) ·
 [web page](https://mrghalibspcpu.github.io/Hashminastaleeq/)
 
@@ -28,6 +30,7 @@ and commercial use: install it, embed it in websites and apps, print with it.
 | **Web file** | `fonts/HashmiNastaleeq-Regular.woff2` (10.7 MB) |
 | **Second style** | **Hashmi Nastaleeq Kasheeda** — `fonts/HashmiNastaleeqKasheeda-Regular.ttf` (25.0 MB), 19,671 glyphs, v1.003 |
 | **Arabic font** | **Hashmi Qalmi Arabic** — `fonts/HashmiQalmiArabic-Regular.ttf` (2.1 MB), 2,188 glyphs, 618 characters, v1.000 |
+| **Latin font** | **Hashmi Grotesk** — `fonts/HashmiGrotesk-Regular.ttf` (64 KB), 115 glyphs, 173 characters, v1.000 |
 | **Glyphs** | 19,658 (79,239 contours) |
 | **Mapped characters** | 352 |
 | **Units per em** | 2048 |
@@ -200,6 +203,16 @@ python3 tools/specimen.py   # analysis/specimen.png
 | `tools/specimen.py` | specimen sheet (`--font --out --title --latin --version --set`) |
 | `tools/tester_data.py` | tester data (samples, letters, glyph map) from a font's cmap |
 | `tools/provenance.py` | proof-of-origin numbers: identical outlines, names, tables, sha256 |
+| `tools/similarity.py --set latin` | the same measurement for a Latin face (`--ref-label/--new-label`) |
+| `tools/evidence.py --set latin` | compare / zoom / diff sheets for a Latin face |
+| `tools/specimen.py --set latin` | specimen sheet for a Latin face |
+| `tools/tester_data.py --latin` | tester data for a Latin face (samples + glyph map, no forms table) |
+
+`tools/build.py` takes `--keep-vertical-metrics` when the face is not Nastaleeq
+(the ascent/descent then come from the reference instead of the Nastaleeq
+preset), plus `--spacing`, `--tol` and `--sigma` to tune the pen. The pen's
+defaults are scaled by `upem / 2048`, so a 1000-unit Latin face samples on the
+same relative grid as the Urdu faces.
 
 At build time `update_metrics()` derives the Windows clipping box
 (`usWinAscent`/`usWinDescent`) from the real glyph bounds of each font (never
@@ -481,6 +494,59 @@ not contain.
 
 ---
 
+## 12b. Hashmi Grotesk — the Latin face
+
+The fourth face leaves the Arabic script behind: a **neo-grotesque Latin**
+typeface — one stroke weight, closed apertures, horizontal terminals, class
+kerning — re-drawn by the same engine, on a 1000-unit grid.
+
+| | Hashmi Grotesk | The reference it tracks |
+|---|---|---|
+| File | `fonts/HashmiGrotesk-Regular.ttf` (64 KB) / `.woff2` (25 KB) | the TTF inside `helvetica-sans-serif-font.zip` (26 KB) |
+| Glyphs / characters | 115 / 173 | 115 / 173 |
+| Units per em | 1,000 | 1,000 |
+| Outline points | **16,905** | 4,903 |
+| Contours | 168 | 169 |
+| Layout | `kern` (GPOS) with GDEF classes | same feature |
+| Measurement | **100%** coverage, **100%** advances (8/8 lines), **99.4%** letters, **99.3%** whole lines, **99.42%** at 300 px/em | — |
+
+No drawn outline is byte-identical (**0 of 167**), no glyph name is shared, and
+the six blank glyphs are the only exact matches. The name **Helvetica** is a
+trademark of its owner and is not used here: this is an independent re-drawing
+released under the SIL OFL, and the reference font is used only to measure — it
+is not part of what this project ships.
+
+```bash
+# unpack the reference, then build
+unzip -o helvetica-sans-serif-font.zip -d /tmp/helv
+env PYTHONPATH=tools python3 tools/build.py \
+  --reference "/tmp/helv/Helvetica-BF6a1d3eb74f83d.ttf" \
+  --family "Hashmi Grotesk" --version "Version 1.000" \
+  --ps-name "HashmiGrotesk-Regular" \
+  --out fonts/HashmiGrotesk-Regular.ttf \
+  --keep-vertical-metrics \
+  --description "%s — a neo-grotesque Latin face, re-drawn with the Hashmi outline engine." \
+  --cache analysis/reauthor_cache_grotesk.pkl \
+  --report analysis/build_report_grotesk.json
+
+python3 tools/similarity.py --set latin \
+  --ref "/tmp/helv/Helvetica-BF6a1d3eb74f83d.ttf" \
+  --new fonts/HashmiGrotesk-Regular.ttf --prefix grotesk_ \
+  --ref-label "the reference" --new-label "Hashmi Grotesk"
+python3 tools/evidence.py --set latin \
+  --ref "/tmp/helv/Helvetica-BF6a1d3eb74f83d.ttf" \
+  --new fonts/HashmiGrotesk-Regular.ttf --tag grotesk_ \
+  --ref-label "the reference" --new-label "Hashmi Grotesk"
+python3 tools/specimen.py --set latin --font fonts/HashmiGrotesk-Regular.ttf \
+  --out analysis/specimen_grotesk.png --version v1.000
+```
+
+The tester app's fourth face is **Grotesk**, with Latin sample text, a glyph-set
+view in place of the positional-form table, and the same measured-similarity
+strip.
+
+---
+
 ## 13. Repository layout
 
 ```
@@ -491,7 +557,9 @@ Hashminastaleeq/
 │   ├── HashmiNastaleeqKasheeda-Regular.ttf   ← the Kasheeda style
 │   ├── HashmiNastaleeqKasheeda-Regular.woff2 ← Kasheeda web build
 │   ├── HashmiQalmiArabic-Regular.ttf         ← the Arabic font
-│   └── HashmiQalmiArabic-Regular.woff2       ← Arabic web build
+│   ├── HashmiQalmiArabic-Regular.woff2       ← Arabic web build
+│   ├── HashmiGrotesk-Regular.ttf             ← the Latin font
+│   └── HashmiGrotesk-Regular.woff2           ← Latin web build
 ├── tools/                               ← font pipeline
 │   ├── hashmi_engine.py
 │   ├── build.py
@@ -510,6 +578,7 @@ Hashminastaleeq/
 │   ├── fonts.html                       ← all Hashmi fonts, one page
 │   ├── kasheeda.html                    ← Kasheeda style
 │   ├── qalmi.html                       ← Qalmi Arabic
+│   ├── grotesk.html                     ← the Latin face
 │   ├── proof.html                       ← how the fonts are made, with numbers
 │   ├── install.html · web.html · compare.html · 404.html
 │   └── sitemap.xml · robots.txt
@@ -533,11 +602,16 @@ Hashminastaleeq/
 │   ├── qalmi_zoom.png                   ← Arabic large-size comparison
 │   ├── qalmi_diff.png                   ← Arabic 300 px difference map
 │   ├── qalmi_similarity.json
+│   ├── grotesk_similarity.json          ← measured match, Grotesk
+│   ├── grotesk_zoom.png                 ← Grotesk large-size comparison
+│   ├── grotesk_diff.png                 ← Grotesk 300 px difference map
+│   ├── specimen_grotesk.png             ← Grotesk specimen sheet
 │   ├── build_report.json
 │   └── build_report_kasheeda.json
 ├── Jameel Noori Nastaleeq Regular.ttf   ← reference (comparison only)
 ├── Jameel-Noori-Nastaleeq-Kasheeda.ttf  ← Kasheeda reference (comparison only)
-└── Al Qalam Quran Majeed Web.ttf        ← Arabic reference (comparison only)
+├── Al Qalam Quran Majeed Web.ttf        ← Arabic reference (comparison only)
+└── helvetica-sans-serif-font.zip        ← Latin reference, as uploaded (comparison only)
 ```
 
 ---

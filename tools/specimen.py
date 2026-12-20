@@ -48,6 +48,22 @@ SETS = {
         NUMERALS_AR="١٢٣٤٥٦٧٨٩٠",
         LABEL_POETRY="QUR'AN",
     ),
+    "latin": dict(
+        TITLE="Hashmi Grotesk",
+        LATIN="Hashmi Grotesk / Regular",
+        TAGLINE="a neo-grotesque Latin face",
+        BISMILLAH="Hamburgefonstiv",
+        ALPHABET="ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz",
+        PARA=("Typography is the craft of endowing human language with a durable "
+              "visual form, and with so intrinsic a beauty that the eye takes "
+              "pleasure in reading it."),
+        POETRY=("The quick brown fox jumps over the lazy dog",
+                "Pack my box with five dozen liquor jugs"),
+        NUMERALS_AR="0123456789",
+        NUMERALS_PS="! ? & @ # % ( ) [ ] { } < > \" '",
+        LABEL_POETRY="LINES",
+        DIRECTION="ltr",
+    ),
 }
 
 W = 1500
@@ -82,6 +98,8 @@ def wrap(text, size, ttf, max_w, direction="rtl"):
 def text_block(canvas, ttf, text, y, size, color=INK, x=None, align="right",
                max_w=None, direction="rtl"):
     """Draw one line of shaped text; returns the new y."""
+    if direction == "ltr" and align == "right":
+        align = "left"
     buf, hbfont = shape_text(FONT, text, direction=direction)
     upem = ttf["head"].unitsPerEm
     scale = size / float(upem)
@@ -138,32 +156,33 @@ def rule(canvas, y, color=(214, 203, 184)):
 
 
 def main():
+    direction = globals().get("DIRECTION", "rtl")
     ttf = TTFont(FONT)
     canvas = np.ones((2600, W, 3), dtype=np.float32) * np.array(BG, dtype=np.float32)
 
     y = 46
-    y = text_block(canvas, ttf, TITLE, y, 150)
+    y = text_block(canvas, ttf, TITLE, y, 150, direction=direction)
     y = text_block(canvas, ttf, LATIN, y + 2, 30, MUTED,
                    direction="ltr", align="right")
-    y = text_block(canvas, ttf, TAGLINE, y, 30, ACCENT)
+    y = text_block(canvas, ttf, TAGLINE, y, 30, ACCENT, direction=direction)
     y += 18
     y = rule(canvas, y + 4)
     y += 34
 
-    y = text_block(canvas, ttf, BISMILLAH, y, 96)
+    y = text_block(canvas, ttf, BISMILLAH, y, 96, direction=direction)
     y += 26
     y = rule(canvas, y)
     y += 30
 
     y = label(canvas, y, "ALPHABET")
-    for line in wrap(ALPHABET, 52, ttf, W - 2 * PAD):
-        y = text_block(canvas, ttf, line, y, 52) + 2
+    for line in wrap(ALPHABET, 52, ttf, W - 2 * PAD, direction):
+        y = text_block(canvas, ttf, line, y, 52, direction=direction) + 2
     y += 24
 
     y = label(canvas, y, "TEXT — 40 / 28 / 20 px")
     for size in (40, 28, 20):
-        for line in wrap(PARA, size, ttf, W - 2 * PAD):
-            y = text_block(canvas, ttf, line, y, size) + 2
+        for line in wrap(PARA, size, ttf, W - 2 * PAD, direction):
+            y = text_block(canvas, ttf, line, y, size, direction=direction) + 2
         y += 12
     y += 20
 
@@ -171,13 +190,14 @@ def main():
     y += 26
     y = label(canvas, y, LABEL_POETRY)
     for line in POETRY:
-        y = text_block(canvas, ttf, line, y, 44)
+        y = text_block(canvas, ttf, line, y, 44, direction=direction)
     y += 22
 
     y = rule(canvas, y)
     y += 26
     y = label(canvas, y, "NUMERALS & PUNCTUATION")
-    y = text_block(canvas, ttf, NUMERALS_AR + "  ! ، ۔ ؟ ؛ : ( )", y, 42)
+    y = text_block(canvas, ttf, NUMERALS_AR + ("  ! ، ۔ ؟ ؛ : ( )" if direction == "rtl" else ""),
+                   y, 42, direction=direction)
     y = text_block(canvas, ttf, NUMERALS_PS + "  Aa Bb Cc  ( ) « »", y, 36,
                    direction="ltr")
     y += 22
@@ -206,7 +226,7 @@ def parse_args(argv=None):
     ap.add_argument("--tagline", default=TAGLINE)
     ap.add_argument("--version", default=VERSION)
     ap.add_argument("--set", default="urdu", choices=sorted(SETS),
-                    help="sample text set: urdu or arabic")
+                    help="sample text set: urdu, arabic or latin")
     return ap.parse_args(argv)
 
 

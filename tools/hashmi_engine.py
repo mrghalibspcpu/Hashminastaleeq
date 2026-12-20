@@ -381,13 +381,26 @@ def fit_arc(seg, tol, depth=0, max_depth=14, out=None):
 
 
 def _emit_fitted_loop(pts, q):
+    """Encode a closed loop as a chain of error-fitted quadratic spans.
+
+    Every span has to be emitted: a contour closes itself, so a dropped final
+    span does not disappear, it turns into a straight chord from the last
+    emitted point back to the first — which fills in whatever the outline was
+    doing in between (a V's inner notch, for instance).
+    """
     spans = fit_arc(np.vstack([pts, pts[:1]]), q.tol, max_depth=q.max_depth)
     if len(spans) < 2:
         return _emit_loop(pts, q)
     out = []
-    for start, ctrl in spans[:-1]:
+    for start, ctrl in spans:
         out.append((float(start[0]), float(start[1]), True))
         out.append((float(ctrl[0]), float(ctrl[1]), False))
+    # a control point sitting on the contour start would make an empty span
+    if len(out) > 3:
+        x0, y0, _ = out[0]
+        x1, y1, _ = out[-1]
+        if abs(x1 - x0) < 1e-6 and abs(y1 - y0) < 1e-6:
+            out.pop()
     return out
 
 
@@ -495,10 +508,13 @@ def reauthor_contour(dense, q, is_hole=False):
         base = _apply_nib(base, q, is_hole, closed=True)
         if q.encoding < 1.5:
             base = smooth_closed(base, 0.6)
-        if q.encoding >= 1.5:
-            return _emit_fitted_loop(base, q)
-        if q.encoding >= 0.5:
-            return _emit_tangent_loop(base, q)
+        for emit in ((_emit_fitted_loop, _emit_tangent_loop, _emit_loop)
+                     if q.encoding >= 1.5 else
+                     ((_emit_tangent_loop, _emit_loop) if q.encoding >= 0.5
+                      else (_emit_loop,))):
+            got = emit(base, q)
+            if got and coverage_ok(dense, got):
+                return got
         return _emit_loop(base, q)
 
     # split at corners, re-author each arc
@@ -544,7 +560,36 @@ def reauthor_contour(dense, q, is_hole=False):
 
     if len(out) < 3:
         return None
+    if not coverage_ok(dense, out):
+        # a span went missing between corners: draw the whole loop instead of
+        # shipping a shape with a chunk of its ink replaced by a chord
+        base = resample_adaptive(dense, n_total, closed=True, bias=q.detail_bias)
+        base = smooth_closed(base, q.sigma)
+        base = _apply_nib(base, q, is_hole, closed=True)
+        alt = _emit_fitted_loop(base, q) if q.encoding >= 1.5 else _emit_loop(base, q)
+        if alt and coverage_ok(dense, alt, tol=0.05):
+            return alt
     return out
+
+
+def _poly_area(contour):
+    pts = np.array([(x, y) for x, y, _ in contour], dtype=np.float64)
+    if len(pts) < 3:
+        return 0.0
+    return signed_area(pts)
+
+
+def coverage_ok(dense, contour, tol=0.02):
+    """Did the re-drawn contour keep the ink it was given?
+
+    A dropped span or a self-intersection shows up as an area mismatch; the
+    caller uses this to fall back to dense sampling instead of shipping a shape
+    with a corner cut off.
+    """
+    a_in, a_out = abs(signed_area(dense)), abs(_poly_area(contour))
+    if a_in < 1e-6:
+        return True
+    return abs(a_out - a_in) / a_in <= tol
 
 
 def quantize(contour):

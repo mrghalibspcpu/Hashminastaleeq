@@ -28,10 +28,11 @@ The conditions are only these:
 | `fonts/HashmiNastaleeq-Regular.ttf`, `fonts/HashmiNastaleeq-Regular.woff2` | the font itself (regular) | **SIL Open Font License 1.1** (`OFL.txt`) |
 | `fonts/HashmiNastaleeqKasheeda-Regular.ttf`, `fonts/HashmiNastaleeqKasheeda-Regular.woff2` | the font itself (Kasheeda style) | **SIL Open Font License 1.1** (`OFL.txt`) |
 | `fonts/HashmiQalmiArabic-Regular.ttf`, `fonts/HashmiQalmiArabic-Regular.woff2` | the font itself (Arabic / Qur’anic) | **SIL Open Font License 1.1** (`OFL.txt`) |
+| `fonts/HashmiGrotesk-Regular.ttf`, `fonts/HashmiGrotesk-Regular.woff2` | the font itself (Latin neo-grotesque) | **SIL Open Font License 1.1** (`OFL.txt`) |
 | `tools/` | the font-authoring pipeline (Python) | **MIT** (`LICENSE`) |
 | `tester/` | the React preview app | **MIT** (`LICENSE`) |
 | `analysis/` | generated proof sheets | same as the code that made them |
-| `Jameel Noori Nastaleeq Regular.ttf`, `Jameel-Noori-Nastaleeq-Kasheeda.ttf`, `Al Qalam Quran Majeed Web.ttf` | the reference faces, **not** part of this project | belong to their own authors; used here only for side-by-side comparison |
+| `Jameel Noori Nastaleeq Regular.ttf`, `Jameel-Noori-Nastaleeq-Kasheeda.ttf`, `Al Qalam Quran Majeed Web.ttf`, `helvetica-sans-serif-font.zip` | the reference faces, **not** part of this project | belong to their own authors; used here only for side-by-side comparison |
 
 The font carries the same licence inside its `name` table (IDs 13 and 14), and
 `fsType` is 0 = *installable embedding*, so it may be installed and embedded in
@@ -64,21 +65,35 @@ Web*: 1,981 glyphs re-drawn by the engine (264,938 reference points fitting
 coverage, 100% identical advances, 99.1% letter and 99.6% whole-word ink
 overlap — see `analysis/qalmi_similarity.png` and `analysis/qalmi_diff.png`.
 
+The **Latin** font (`fonts/HashmiGrotesk-Regular.ttf`, 115 glyphs, 173 mapped
+characters, 1000 units per em, v1.000) was made the same way from the
+neo-grotesque reference supplied as `helvetica-sans-serif-font.zip`: every
+outline re-drawn by the engine (4,903 reference points fitting 16,905 of our
+own), new glyph names, fresh `hmtx`/`name`/`OS/2`/`head`, `kern` kept. Measured
+against its reference: 100% character coverage, 100% identical advances on the
+sample lines, 99.4% letter and 99.3% whole-line ink overlap, 99.42% at 300 px
+per em — see `analysis/grotesk_similarity.png` and `analysis/grotesk_diff.png`.
+
+The Latin face is **not called Helvetica**, is not affiliated with that
+trademark's owner, and the commercial face's own licence is not used or relied
+on: what ships here is an independent re-drawing under the OFL. The reference
+file is used only to measure; it is not part of what this project distributes.
+
 ### Verified, not just stated
 
 `tools/provenance.py` reads each pair of files (reference and ours) and prints
 the numbers behind the paragraphs above:
 
 - **0 of 345** drawn outlines byte-identical (Kasheeda **0 of 345**, Qalmi
-  Arabic **0 of 475** — the only exact matches are blank glyphs such as space,
-  ZWJ and the bidi marks, which have no outline),
+  Arabic **0 of 475**, Grotesk **0 of 167** — the only exact matches are blank
+  glyphs such as space, ZWJ and the bidi marks, which have no outline),
 - **0** glyph names shared with any reference,
 - the reference hinting tables (`cvt `, `fpgm`, `prep`) are absent; our files
   carry 14 tables where the references carry 17–19,
 - advance widths are equal on purpose (352/352 and 618/618), which is why
   line-breaking matches,
 - outline points grow from 3.36 M to 8.73 M (Nastaleeq), 3.04 M to 8.03 M
-  (Kasheeda) and 265 k to 668 k (Qalmi Arabic).
+  (Kasheeda), 265 k to 668 k (Qalmi Arabic) and 4,903 to 16,905 (Grotesk).
 
 The same numbers are published at `docs/proof.html` on the project site, with
 copy-paste commands so anyone can re-run the check.
@@ -111,8 +126,9 @@ here is legal advice.
 - **Outlines, engine and tooling:** drawn by the Hashmi outline engine in
   `tools/` — this repository.
 - **Comparison references:** *Jameel Noori Nastaleeq*, *Jameel Noori Nastaleeq
-  Kasheeda* and *Al Qalam Quran Majeed*, credited to their own authors; used
-  here only for side-by-side measurement.
+  Kasheeda*, *Al Qalam Quran Majeed* and the neo-grotesque face supplied for the
+  Latin build, credited to their own authors; used here only for measurement and
+  side-by-side comparison.
 
 If you use, embed or redistribute this font, please keep the credit line
 “Hashmi Nastaleeq by Syed Sakhir Hashmi” with it.
